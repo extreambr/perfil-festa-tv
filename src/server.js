@@ -105,7 +105,9 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
   const server = http.createServer(app);
   const io = new Server(server, { maxHttpBufferSize: 6e6, pingInterval: 10000, pingTimeout: 8000 });
   const pub = path.join(__dirname, '..', 'public');
-  app.use(express.static(pub, { index: false }));
+  // sem cache: depois de atualizar o app, os celulares sempre recebem as telas novas
+  app.use((req, res, next) => { res.set('Cache-Control', 'no-store, must-revalidate'); next(); });
+  app.use(express.static(pub, { index: false, etag: false, lastModified: false }));
   app.get('/', (req, res) => res.sendFile(path.join(pub, 'player.html')));
   app.get('/screen', (req, res) => res.sendFile(path.join(pub, 'screen.html')));
   app.get('/qr.svg', async (req, res) => {

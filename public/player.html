@@ -5,8 +5,8 @@
 <title>Perfil Festa</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120a2e">
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/player.css">
+<link rel="stylesheet" href="/css/base.css?v=4">
+<link rel="stylesheet" href="/css/player.css?v=4">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
@@ -40,6 +40,18 @@
       <button class="ghost" id="editMe" style="margin-top:10px" type="button">✏️ Mudar bichinho, nome ou áreas</button>
     </div>
 
+    <h2>🎵 Música na TV</h2>
+    <div class="panel spotify">
+        <div class="sp-head"><span class="sp-logo">♫</span><div><b>Toque o Spotify na TV durante o jogo</b><small>O jogo continua na tela e a música toca junto.</small></div></div>
+        <ol class="steps">
+          <li>Na TV, instale o app <b>Spotify</b> e entre na sua conta <small>(só na primeira vez)</small>.</li>
+          <li>No celular, abra o Spotify e dê play numa música ou playlist.</li>
+          <li>Toque no ícone de <b>dispositivos</b> 🔈📺 (embaixo do player) e escolha a <b>TV / Fire TV</b>.</li>
+        </ol>
+        <a class="sp-btn" href="spotify:" id="spOpen">▶ Abrir o Spotify</a>
+        <small class="muted" style="display:block;text-align:center;margin-top:8px">O volume e as músicas são controlados pelo celular, no próprio Spotify.</small>
+    </div>
+
     <div id="hostPanel" class="hidden">
       <h2>👑 Você é o anfitrião</h2>
       <div class="panel">
@@ -63,18 +75,6 @@
         <label class="switch" style="margin-top:12px"><span>⚡ <b>Dicas especiais</b><br><small class="muted">"Perca a vez" e "Palpite a qualquer hora"</small></span><input type="checkbox" id="specials"></label>
         <label class="switch"><span>📺 <b>Dicas no telão</b><br><small class="muted">Desligado: só o leitor vê e lê em voz alta</small></span><input type="checkbox" id="showClue"></label>
         <label class="switch"><span>🔊 <b>Efeitos sonoros na TV</b><br><small class="muted">Desligue se preferir ouvir só a música</small></span><input type="checkbox" id="sfx"></label>
-      </div>
-
-      <h2>🎵 Música na TV</h2>
-      <div class="panel spotify">
-        <div class="sp-head"><span class="sp-logo">♫</span><div><b>Toque o Spotify na TV durante o jogo</b><small>O jogo continua na tela e a música toca junto.</small></div></div>
-        <ol class="steps">
-          <li>Na TV, instale o app <b>Spotify</b> e entre na sua conta <small>(só na primeira vez)</small>.</li>
-          <li>No celular, abra o Spotify e dê play numa música ou playlist.</li>
-          <li>Toque no ícone de <b>dispositivos</b> 🔈📺 (embaixo do player) e escolha a <b>TV / Fire TV</b>.</li>
-        </ol>
-        <a class="sp-btn" href="spotify:" id="spOpen">▶ Abrir o Spotify</a>
-        <small class="muted" style="display:block;text-align:center;margin-top:8px">O volume e as músicas são controlados pelo celular, no próprio Spotify.</small>
       </div>
 
       <h2>🃏 Baralho <span class="n" id="deckN"></span></h2>
@@ -157,6 +157,7 @@
       <div class="clues" id="clues"></div>
     </div>
 
+    <a href="spotify:" class="sp-btn sp-any" style="font-size:15px;padding:11px">🎵 Tocar música na TV pelo Spotify</a>
     <h2>🏁 Corrida <span class="muted" style="font-size:13px;font-weight:600" id="goal1"></span></h2>
     <div class="race" id="race1"></div>
   </section>
@@ -191,7 +192,7 @@
   </div>
 </main>
 <script src="/socket.io/socket.io.js"></script>
-<script src="/js/common.js"></script>
-<script src="/js/player.js"></script>
+<script src="/js/common.js?v=4"></script>
+<script src="/js/player.js?v=4"></script>
 </body>
 </html>

@@ -88,7 +88,7 @@ $('#specials').onchange = (e) => emit('host:settings', { specials: e.target.chec
 $('#showClue').onchange = (e) => emit('host:settings', { showClueOnTV: e.target.checked });
 $('#sfx').onchange = (e) => emit('host:settings', { sfx: e.target.checked });
 // abre o app do Spotify; se não abrir (iPhone sem o app, navegador que bloqueia), cai no site
-for (const a of [$('#spOpen'), $('#hMusic')]) a.addEventListener('click', () => { const t = Date.now(); setTimeout(() => { if (!document.hidden && Date.now() - t < 2500) location.href = 'https://open.spotify.com/'; }, 1500); });
+for (const a of [$('#spOpen'), $('#hMusic'), ...$$('.sp-any')]) a.addEventListener('click', () => { const t = Date.now(); setTimeout(() => { if (!document.hidden && Date.now() - t < 2500) location.href = 'https://open.spotify.com/'; }, 1500); });
 $('#startBtn').onclick = async () => { $('#startErr').textContent = ''; const r = await emit('host:start'); if (r.error) $('#startErr').textContent = r.error; };
 $('#goBtn').onclick = () => emit('host:go');
 $('#reshuffle').onclick = () => emit('host:start');
