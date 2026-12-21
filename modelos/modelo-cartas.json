@@ -1,0 +1,79 @@
+{
+  "_como_usar": "Modelo de cartas do Perfil Festa. Um arquivo = uma área (tema). Copie este formato, troque a área e as cartas, salve como .json e envie pelo celular do anfitrião (sala de espera > Baralho > Enviar arquivo de cartas). Campos que começam com _ são ignorados.",
+  "_campos": {
+    "area.nome": "Nome da área que aparece para os jogadores (ex.: Novelas, Animais, Futebol). Se for igual a uma área que já existe, as cartas entram nela.",
+    "area.emoji": "Um emoji que representa a área.",
+    "tipo": "pessoa, lugar, coisa ou ano (personagens = pessoa; animais, objetos, comidas, filmes, eventos = coisa).",
+    "dificuldade": "facil, medio ou dificil.",
+    "resposta": "A resposta que aparece no fim da carta.",
+    "outras_respostas": "Outros jeitos de escrever que também valem no palpite digitado (apelidos, sem sobrenome, em inglês). Acentos e maiúsculas já são ignorados.",
+    "dicas": "Exatamente 20 dicas, em primeira pessoa (Sou..., Nasci em..., Fico em...). Nenhuma dica pode conter a resposta. As dicas são embaralhadas no jogo."
+  },
+  "area": {
+    "nome": "Animais",
+    "emoji": "🐾"
+  },
+  "cartas": [
+    {
+      "tipo": "coisa",
+      "dificuldade": "facil",
+      "resposta": "Girafa",
+      "outras_respostas": [
+        "girafa"
+      ],
+      "dicas": [
+        "Sou um animal.",
+        "Sou o animal mais alto do mundo.",
+        "Vivo nas savanas da África.",
+        "Meu pescoço pode passar de 2 metros.",
+        "Tenho manchas marrons pelo corpo.",
+        "Como folhas de acácia.",
+        "Minha língua é escura e pode medir quase meio metro.",
+        "Tenho pequenos chifres cobertos de pele, chamados ossicones.",
+        "Durmo muito pouco, às vezes em pé.",
+        "Meu filhote cai de quase 2 metros de altura ao nascer.",
+        "Para beber água, preciso abrir bem as pernas da frente.",
+        "Meu coração é muito forte para levar o sangue até a cabeça.",
+        "Tenho sete vértebras no pescoço, como os humanos.",
+        "Sou herbívora.",
+        "Posso correr a mais de 50 km/h.",
+        "Meus coices conseguem afastar leões.",
+        "Sou mamífera.",
+        "Cada uma de nós tem um desenho de manchas único.",
+        "Meu nome tem seis letras.",
+        "Meu nome começa com a letra G."
+      ]
+    },
+    {
+      "tipo": "coisa",
+      "dificuldade": "medio",
+      "resposta": "Pinguim",
+      "outras_respostas": [
+        "pinguim",
+        "pinguin"
+      ],
+      "dicas": [
+        "Sou um animal.",
+        "Sou uma ave, mas não voo.",
+        "Nado muito bem.",
+        "Ando balançando de um lado para o outro.",
+        "Pareço estar de terno: costas pretas e barriga branca.",
+        "Quase todas as minhas espécies vivem no Hemisfério Sul.",
+        "Uma espécie minha, a imperador, vive na Antártida.",
+        "Como peixes, lulas e krill.",
+        "No inverno, às vezes apareço perdido no litoral brasileiro.",
+        "Desço de barriga no gelo, como num tobogã.",
+        "Vivo em grandes colônias.",
+        "Na espécie imperador, o macho choca o ovo em cima dos pés.",
+        "Tenho uma camada grossa de gordura contra o frio.",
+        "Minhas asas viraram nadadeiras.",
+        "Uma espécie minha leva o nome de um navegador português.",
+        "Alguns de nós mergulham centenas de metros.",
+        "Sou o mascote do sistema operacional Linux.",
+        "Não existo naturalmente no Polo Norte.",
+        "Meu nome tem sete letras.",
+        "Meu nome começa com a letra P."
+      ]
+    }
+  ]
+}

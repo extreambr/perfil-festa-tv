@@ -1,8 +1,19 @@
 {
-  "area": { "id": "musica", "name": "Música", "emoji": "🎵" },
+  "area": {
+    "id": "musica",
+    "name": "Música",
+    "emoji": "🎵"
+  },
   "cards": [
     {
-      "id": "mus-mj", "type": "pessoa", "answer": "Michael Jackson", "aliases": ["michael jackson", "jackson"],
+      "id": "mus-mj",
+      "type": "pessoa",
+      "difficulty": "facil",
+      "answer": "Michael Jackson",
+      "aliases": [
+        "michael jackson",
+        "jackson"
+      ],
       "clues": [
         "Sou chamado de Rei do Pop.",
         "Comecei criança, no grupo Jackson 5.",
@@ -27,7 +38,13 @@
       ]
     },
     {
-      "id": "mus-rc", "type": "pessoa", "answer": "Roberto Carlos", "aliases": ["roberto carlos"],
+      "id": "mus-rc",
+      "type": "pessoa",
+      "difficulty": "medio",
+      "answer": "Roberto Carlos",
+      "aliases": [
+        "roberto carlos"
+      ],
       "clues": [
         "Sou chamado de \"Rei\" da música brasileira.",
         "Fui um dos líderes da Jovem Guarda.",
@@ -52,7 +69,13 @@
       ]
     },
     {
-      "id": "mus-violao", "type": "coisa", "answer": "Violão", "aliases": ["violao"],
+      "id": "mus-violao",
+      "type": "coisa",
+      "difficulty": "medio",
+      "answer": "Violão",
+      "aliases": [
+        "violao"
+      ],
       "clues": [
         "Sou um instrumento musical.",
         "Tenho cordas.",
@@ -77,7 +100,13 @@
       ]
     },
     {
-      "id": "mus-samba", "type": "coisa", "answer": "Samba", "aliases": ["samba"],
+      "id": "mus-samba",
+      "type": "coisa",
+      "difficulty": "medio",
+      "answer": "Samba",
+      "aliases": [
+        "samba"
+      ],
       "clues": [
         "Sou um gênero musical.",
         "Nasci no Brasil, com raízes africanas.",
@@ -102,7 +131,14 @@
       ]
     },
     {
-      "id": "mus-rockinrio", "type": "coisa", "answer": "Rock in Rio", "aliases": ["rock in rio", "rock rio"],
+      "id": "mus-rockinrio",
+      "type": "coisa",
+      "difficulty": "dificil",
+      "answer": "Rock in Rio",
+      "aliases": [
+        "rock in rio",
+        "rock rio"
+      ],
       "clues": [
         "Sou um festival de música.",
         "Minha primeira edição foi em 1985.",

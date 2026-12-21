@@ -1,8 +1,18 @@
 {
-  "area": { "id": "cinema", "name": "Cinema & TV", "emoji": "🎬" },
+  "area": {
+    "id": "cinema",
+    "name": "Cinema & TV",
+    "emoji": "🎬"
+  },
   "cards": [
     {
-      "id": "cin-titanic", "type": "coisa", "answer": "Titanic", "aliases": ["titanic"],
+      "id": "cin-titanic",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Titanic",
+      "aliases": [
+        "titanic"
+      ],
       "clues": [
         "Sou um filme de 1997.",
         "Fui dirigido por James Cameron.",
@@ -27,7 +37,15 @@
       ]
     },
     {
-      "id": "cin-chaves", "type": "pessoa", "answer": "Chaves", "aliases": ["chaves", "el chavo", "chavo"],
+      "id": "cin-chaves",
+      "type": "pessoa",
+      "difficulty": "facil",
+      "answer": "Chaves",
+      "aliases": [
+        "chaves",
+        "el chavo",
+        "chavo"
+      ],
       "clues": [
         "Sou um personagem de TV.",
         "Fui criado por Roberto Gómez Bolaños.",
@@ -52,7 +70,13 @@
       ]
     },
     {
-      "id": "cin-hollywood", "type": "lugar", "answer": "Hollywood", "aliases": ["hollywood"],
+      "id": "cin-hollywood",
+      "type": "lugar",
+      "difficulty": "medio",
+      "answer": "Hollywood",
+      "aliases": [
+        "hollywood"
+      ],
       "clues": [
         "Sou um bairro famoso.",
         "Fico em Los Angeles, na Califórnia.",
@@ -77,7 +101,15 @@
       ]
     },
     {
-      "id": "cin-oscar", "type": "coisa", "answer": "Oscar", "aliases": ["oscar", "academy awards", "premio oscar"],
+      "id": "cin-oscar",
+      "type": "coisa",
+      "difficulty": "medio",
+      "answer": "Oscar",
+      "aliases": [
+        "oscar",
+        "academy awards",
+        "premio oscar"
+      ],
       "clues": [
         "Sou um prêmio.",
         "Sou entregue pela Academia de Artes e Ciências Cinematográficas.",
@@ -102,7 +134,15 @@
       ]
     },
     {
-      "id": "cin-harry", "type": "pessoa", "answer": "Harry Potter", "aliases": ["harry potter", "harry", "potter"],
+      "id": "cin-harry",
+      "type": "pessoa",
+      "difficulty": "facil",
+      "answer": "Harry Potter",
+      "aliases": [
+        "harry potter",
+        "harry",
+        "potter"
+      ],
       "clues": [
         "Sou um personagem de livros e filmes.",
         "Fui criado pela escritora J.K. Rowling.",

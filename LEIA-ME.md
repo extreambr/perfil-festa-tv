@@ -5,10 +5,12 @@ Funciona igual ao Karaokê Festa: o app roda sozinho na TV (Fire TV / Android TV
 
 ## Como se joga
 1. Abra o **Perfil Festa** na TV. Aparece o QR Code.
-2. Cada pessoa lê o QR Code, digita o nome e marca as **áreas de interesse** (Geografia, História, Esportes, Música, Cinema & TV, Ciência & Natureza, Brasil & Cultura, Comida & Bebida, Tecnologia). Quem não marcar nenhuma joga com todas.
+2. Cada pessoa lê o QR Code, escolhe um bichinho, digita o nome e marca as **áreas de interesse** (Geografia, História, Esportes, Música, Cinema & TV, Ciência & Natureza, Brasil & Cultura, Comida & Bebida, Tecnologia). Quem não marcar nenhuma joga com todas.
 3. Quem entrou primeiro vira o **anfitrião** (👑) e escolhe as regras no celular:
    - **Modo:** Individual, Duplas ou Grupos (de 2 a 8 grupos).
-   - **Meta de pontos** (30 a 150), **tempo por vez** (ou sem limite), **dicas especiais** e se as dicas aparecem no telão.
+   - **Duração:** Rápida (80 pontos), Normal (150), Longa (250) ou Maratona (400).
+   - **Dificuldade:** 🟢 Fácil (só cartas fáceis), 🟡 Médio (fáceis e médias), 🔴 Difícil (médias e difíceis) ou 🌈 Todas.
+   - **Tempo por vez** (ou sem limite), **dicas especiais** e se as dicas aparecem no telão.
 4. O anfitrião toca em **Sortear times e começar**. O sistema embaralha os jogadores, monta os times e mostra no telão. Dá para sortear de novo antes de começar.
 5. A cada carta, o sistema escolhe sozinho uma carta das áreas escolhidas pelo grupo (as áreas mais marcadas saem mais vezes) e um **leitor**, em rodízio entre os times.
    - O celular do leitor vira a **carta**: mostra o tipo (pessoa, lugar, coisa ou ano), a resposta (escondida até tocar nela) e as 20 dicas numeradas.
@@ -53,29 +55,17 @@ npm start
 ```
 Aparecem dois endereços: abra o do **telão** no navegador do PC e leia o QR Code com o celular (no mesmo Wi-Fi). Se o celular não abrir, libere a porta 3457 no firewall do Windows, como no Karaokê.
 
-## Adicionar cartas
-As cartas ficam em `src/cartas/`, um arquivo por área. Para criar outra área, copie um arquivo e mude o `area`:
-```json
-{
-  "area": { "id": "novelas", "name": "Novelas", "emoji": "📺" },
-  "cards": [
-    {
-      "id": "nov-exemplo",
-      "type": "pessoa",
-      "answer": "Nome que aparece como resposta",
-      "aliases": ["outros jeitos de escrever", "apelido"],
-      "clues": ["Dica 1", "Dica 2", "... até 20 dicas"]
-    }
-  ]
-}
-```
-- `type`: `pessoa`, `lugar`, `coisa` ou `ano`.
-- `aliases`: respostas que também valem no palpite digitado (o jogo já ignora acentos, maiúsculas e um errinho de digitação).
-- Use 20 dicas por carta, escritas na primeira pessoa ("Sou…", "Nasci em…").
+## Adicionar cartas (pelo celular, sem atualizar o app)
+1. Peça as cartas a uma IA usando o texto de `modelos/PROMPT-para-IA.md` junto com o arquivo `modelos/modelo-cartas.json`.
+2. Salve a resposta como um arquivo `.json`.
+3. No celular do anfitrião, na sala de espera, vá em **🃏 Baralho > Enviar arquivo de cartas**. O jogo mostra quantas cartas entraram e quais foram ignoradas.
+4. As cartas ficam guardadas na TV (também depois de atualizar o app). Para apagar, toque no 🗑️ ao lado do arquivo.
 
-Envie para o GitHub e instale o APK novo na TV. As cartas já jogadas não se repetem até o baralho daquelas áreas acabar.
+Se a área do arquivo tiver o mesmo nome de uma que já existe (por exemplo, "Música"), as cartas entram nela. O modelo também pode ser baixado pelo celular, pelo link "Baixe o modelo" na mesma tela.
 
-No computador, também dá para pôr arquivos extras na pasta `.devdata/cartas-extras/` sem mexer no código.
+Formato de cada carta: `tipo` (pessoa, lugar, coisa ou ano), `dificuldade` (facil, medio ou dificil), `resposta`, `outras_respostas` (outros jeitos de escrever que valem no palpite digitado) e 20 `dicas` em primeira pessoa. Cartas com menos de 10 dicas são ignoradas.
+
+Para cartas que devem vir em toda instalação, coloque o arquivo em `src/cartas/` e envie para o GitHub.
 
 ## Arquivos
 - `src/server.js`: regras do jogo, times, rodízio do leitor, pontuação e envio do estado para as telas (socket.io).

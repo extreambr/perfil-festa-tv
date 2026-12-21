@@ -5,179 +5,105 @@
 <title>Perfil Festa — Telão</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/css/base.css">
-<style>
-  html, body { height: 100%; overflow: hidden; }
-  body { background: radial-gradient(1100px 700px at 15% 0%, rgba(255,77,141,.35), transparent 60%), radial-gradient(900px 600px at 100% 100%, rgba(255,210,63,.18), transparent 60%), var(--bg); font-size: 2.2vh; }
-  .view { position: fixed; inset: 0; padding: 4vh 3.5vw; display: none; }
-  .view.on { display: flex; animation: fade .5s ease; }
-  @keyframes fade { from { opacity: 0; } }
-  .logo { font-size: 7vh; font-weight: 900; letter-spacing: .03em; line-height: 1; }
-  .logo span { color: var(--accent); }
-
-  /* Sala de espera */
-  #vLobby { gap: 4vw; align-items: center; }
-  #vLobby .left { width: 40%; text-align: center; }
-  .qrBig { background: #fff; border-radius: 3vh; padding: 2vh; width: 44vh; margin: 3vh auto 1.5vh; box-shadow: 0 2vh 6vh rgba(0,0,0,.45); }
-  .qrBig img { width: 100%; display: block; }
-  .url { font-size: 3vh; font-weight: 800; }
-  #vLobby .right { flex: 1; align-self: stretch; display: flex; flex-direction: column; }
-  #vLobby h2 { font-size: 3.4vh; margin: 2vh 0; }
-  .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vh; align-content: start; }
-  .pcard { background: var(--panel); border: 1px solid var(--line); border-radius: 2vh; padding: 1.4vh 1.2vw; display: flex; align-items: center; gap: 1vw; animation: pop .4s ease; }
-  .pcard .av { font-size: 5vh; }
-  .pcard b { font-size: 2.6vh; display: block; }
-  .pcard .ar { font-size: 2vh; letter-spacing: .2em; }
-  .pcard.off { opacity: .4; }
-  @keyframes pop { from { transform: scale(.8); opacity: 0; } }
-  .rules { margin-top: auto; display: flex; gap: 1vw; flex-wrap: wrap; font-size: 2.3vh; }
-  .rules .chip { font-size: 2.2vh; padding: .8vh 1.2vw; }
-  .crown { background: var(--accent); color: #3a2a00; border-radius: 99px; padding: .2vh .7vw; font-size: 1.6vh; font-weight: 800; }
-
-  /* Times */
-  #vTeams { flex-direction: column; align-items: center; justify-content: center; }
-  #vTeams h1 { font-size: 6vh; margin: 0 0 4vh; }
-  .tgrid { display: flex; gap: 2vw; flex-wrap: wrap; justify-content: center; max-width: 92vw; }
-  .tbox { border-radius: 2.6vh; padding: 2.4vh 2vw; min-width: 18vw; border: .5vh solid; animation: pop .5s ease both; }
-  .tbox h3 { margin: 0 0 1.4vh; font-size: 3.6vh; }
-  .tbox div { font-size: 2.8vh; line-height: 1.5; }
-
-  /* Partida */
-  #vCard { flex-direction: column; gap: 2vh; }
-  .head { display: flex; align-items: center; gap: 2vw; }
-  .head .type { font-size: 6.4vh; font-weight: 900; line-height: 1; }
-  .head .type span { color: var(--accent); }
-  .head .meta { font-size: 2.4vh; color: var(--muted); margin-top: 1vh; }
-  .head .worth { margin-left: auto; margin-right: 13vh; text-align: center; background: var(--panel2); border-radius: 2vh; padding: 1.2vh 1.6vw; }
-  .head .worth b { display: block; font-size: 6vh; line-height: 1; color: var(--accent); }
-  .body { flex: 1; display: grid; grid-template-columns: 30vh 1fr 26vw; gap: 2.4vw; min-height: 0; }
-  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1vh; align-content: start; }
-  .nums div { aspect-ratio: 1; border-radius: 1.4vh; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 3vh; background: linear-gradient(160deg, #3a2a78, #26195a); border: .3vh solid transparent; }
-  .nums div.used { opacity: .9; color: #fff; }
-  .nums div.cur { animation: blink 1s ease-in-out infinite; border-color: #fff; }
-  @keyframes blink { 50% { transform: scale(1.08); } }
-  .center { display: flex; flex-direction: column; min-height: 0; }
-  .now { background: var(--card); color: var(--ink); border-radius: 3vh; padding: 3vh 2.4vw; font-size: 4.6vh; font-weight: 800; line-height: 1.2; min-height: 22vh; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2vh 5vh rgba(0,0,0,.4); }
-  .now small { font-size: 2.2vh; text-transform: uppercase; letter-spacing: .15em; color: #a0105a; margin-bottom: 1vh; }
-  .now.sp { background: #ffe1ee; }
-  .history { margin-top: 2vh; overflow: hidden; display: flex; flex-direction: column; gap: .9vh; }
-  .history div { font-size: 2.5vh; padding: 1vh 1.2vw; border-radius: 1.4vh; background: var(--panel); border-left: .7vh solid; line-height: 1.25; }
-  .history b { color: var(--accent); margin-right: .6vw; }
-  .board { display: flex; flex-direction: column; gap: 1vh; }
-  .board h3 { margin: 0 0 .6vh; font-size: 2.4vh; color: var(--muted); text-transform: uppercase; letter-spacing: .15em; }
-  .tm { display: flex; align-items: center; gap: 1vw; padding: 1.3vh 1vw; border-radius: 1.6vh; background: var(--panel); border: .35vh solid transparent; transition: all .3s; }
-  .tm .nm { font-size: 2.7vh; font-weight: 800; }
-  .tm .mb { font-size: 1.8vh; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 17vw; }
-  .tm .sc { margin-left: auto; font-size: 4vh; font-weight: 900; }
-  .tm.turn { transform: scale(1.04); }
-  .tm .bar { height: .7vh; border-radius: 99px; background: rgba(255,255,255,.12); margin-top: .6vh; overflow: hidden; }
-  .tm .bar i { display: block; height: 100%; }
-  .foot { display: flex; align-items: center; gap: 2vw; background: var(--panel2); border-radius: 2.4vh; padding: 1.8vh 2vw; font-size: 3.4vh; font-weight: 800; }
-  .foot .tmr { margin-left: auto; width: 22vw; height: 1.6vh; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
-  .foot .tmr i { display: block; height: 100%; background: var(--accent); transform-origin: left; }
-  .foot .guess { color: var(--accent); }
-
-  /* Resultado e fim */
-  #vReveal, #vEnd, #vWait { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .kicker { font-size: 3vh; text-transform: uppercase; letter-spacing: .3em; color: var(--accent); font-weight: 800; }
-  .answer { font-size: 12vh; font-weight: 900; margin: 2vh 0; line-height: 1; text-shadow: 0 1vh 4vh rgba(0,0,0,.5); }
-  .who { font-size: 4vh; font-weight: 800; }
-  .mini { display: flex; gap: 1.4vw; margin-top: 5vh; flex-wrap: wrap; justify-content: center; }
-  .mini div { background: var(--panel); border-radius: 1.6vh; padding: 1.4vh 1.6vw; font-size: 2.8vh; border-top: .6vh solid; }
-  .mini b { font-size: 4vh; display: block; }
-  .podium { display: flex; align-items: flex-end; gap: 2vw; margin-top: 5vh; }
-  .podium .step { width: 20vw; border-radius: 2vh 2vh 0 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 2vh; font-weight: 900; }
-  .podium .step .n { font-size: 3.4vh; }
-  .podium .step .s { font-size: 5vh; }
-  .podium .medal { font-size: 7vh; margin-bottom: 1vh; }
-
-  /* QR pequeno e avisos */
-  #qrMini { position: fixed; top: 2.5vh; right: 2vw; background: #fff; color: #111; border-radius: 1.4vh; padding: .8vh; width: 11vh; text-align: center; z-index: 10; }
-  #qrMini img { width: 100%; display: block; }
-  #qrMini small { font-size: 1.1vh; font-weight: 800; display: block; line-height: 1.1; margin-top: .3vh; }
-  #fx { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 50; pointer-events: none; background: rgba(10,5,25,.55); }
-  #fx.on { display: flex; }
-  #fx .box { text-align: center; padding: 5vh 6vw; border-radius: 4vh; background: var(--bg2); border: .8vh solid var(--accent); animation: zoom .35s cubic-bezier(.2,1.6,.5,1); box-shadow: 0 3vh 8vh rgba(0,0,0,.6); max-width: 80vw; }
-  #fx .ic { font-size: 14vh; line-height: 1; }
-  #fx .t1 { font-size: 8vh; font-weight: 900; }
-  #fx .t2 { font-size: 3.6vh; margin-top: 1vh; }
-  @keyframes zoom { from { transform: scale(.4); opacity: 0; } }
-  #toastTv { position: fixed; left: 50%; top: 3vh; transform: translateX(-50%); background: var(--bg2); border: 1px solid var(--line); border-radius: 2vh; padding: 1.4vh 2vw; font-size: 3vh; font-weight: 700; z-index: 40; display: none; }
-  #menu { position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 60; display: none; align-items: center; justify-content: center; }
-  #menu.on { display: flex; }
-  #menu .box { background: var(--bg2); border-radius: 3vh; padding: 4vh 3vw; min-width: 40vw; text-align: center; }
-  #menu h2 { margin: 0 0 1vh; font-size: 4vh; }
-  #menu button { display: block; width: 100%; margin: 1.2vh 0; font-size: 3vh; padding: 1.6vh; }
-  #menu button.focus { outline: .6vh solid var(--accent); background: var(--primary); }
-  .conf { position: fixed; top: -5vh; font-size: 4vh; z-index: 45; animation: fall linear forwards; pointer-events: none; }
-  @keyframes fall { to { transform: translateY(115vh) rotate(540deg); } }
-</style>
+<link rel="stylesheet" href="/css/screen.css">
 </head>
 <body>
+  <!-- fundo animado -->
+  <div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="dots"></div></div>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <!-- SALA DE ESPERA -->
   <section class="view" id="vLobby">
-    <div class="left">
-      <div class="logo">PERFIL<span>FESTA</span></div>
-      <div class="qrBig"><img src="/qr.svg" alt="QR Code" id="qrBig"></div>
-      <div style="font-size:3.4vh;font-weight:800">📱 Aponte a câmera do celular</div>
-      <div class="muted" style="font-size:2.4vh;margin-top:.6vh">ou digite no navegador:</div>
-      <div class="url" id="url"></div>
-      <div class="muted" style="font-size:2vh;margin-top:1.5vh">O celular precisa estar no mesmo Wi-Fi da TV.</div>
+    <div class="lb-left">
+      <div class="brand">
+        <div class="brand-card"><span>?</span></div>
+        <div class="brand-text"><b>PERFIL</b><b class="y">FESTA</b><small>Quem? O quê? Onde? Quando?</small></div>
+      </div>
+      <div class="qr-card">
+        <div class="ribbon">📱 ESCANEIE PARA JOGAR</div>
+        <img src="/qr.svg" alt="QR Code">
+        <div class="url" id="url"></div>
+      </div>
+      <div class="wifi">📶 Celular no mesmo Wi-Fi da TV</div>
     </div>
-    <div class="right">
-      <h2 id="lobbyTitle">Jogadores</h2>
-      <div class="pgrid" id="pgrid"></div>
+    <div class="lb-right">
+      <div class="lb-head"><h2>Quem já entrou</h2><span class="count" id="pCount">0</span></div>
+      <div class="bubbles" id="bubbles"></div>
       <div class="rules" id="rules"></div>
+      <div class="hostline" id="hostline"></div>
     </div>
   </section>
 
+  <!-- TIMES -->
   <section class="view" id="vTeams">
-    <h1 id="teamsH">Times sorteados!</h1>
+    <div class="vs-title" id="teamsH">Times sorteados!</div>
     <div class="tgrid" id="tgrid"></div>
-    <div class="muted" style="font-size:2.8vh;margin-top:4vh" id="teamsHint"></div>
+    <div class="hint" id="teamsHint"></div>
   </section>
 
+  <!-- CARTA EM JOGO -->
   <section class="view" id="vCard">
-    <div class="head">
-      <div>
-        <div class="type" id="type"></div>
-        <div class="meta" id="meta"></div>
-      </div>
-      <div class="worth"><b id="worth">20</b>pontos em jogo</div>
+    <div class="topbar">
+      <div class="typebadge" id="typeBadge"></div>
+      <div class="tags" id="tags"></div>
+      <div class="reader" id="readerTag"></div>
+      <div class="worth" id="worthBox"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="trk"/><circle cx="18" cy="18" r="15.5" class="val" id="worthArc"/></svg><b id="worth">20</b><small>pontos</small></div>
     </div>
-    <div class="body">
-      <div class="nums" id="nums"></div>
-      <div class="center">
-        <div class="now" id="now"></div>
-        <div class="history" id="history"></div>
+    <div class="arena">
+      <div class="tiles" id="tiles"></div>
+      <div class="stage">
+        <div class="bigcard" id="bigcard">
+          <div class="bc-head" id="bcHead"></div>
+          <div class="bc-body" id="bcBody"></div>
+          <div class="bc-num" id="bcNum"></div>
+        </div>
+        <div class="hist" id="hist"></div>
       </div>
-      <div class="board"><h3>Placar • meta <span id="goal"></span></h3><div id="board"></div></div>
+      <div class="race" id="race"></div>
     </div>
-    <div class="foot" id="foot"><span id="footText"></span><div class="tmr hidden" id="tmr"><i></i></div></div>
+    <div class="turnbar" id="turnbar">
+      <div class="tb-team" id="tbTeam"></div>
+      <div class="tb-text" id="tbText"></div>
+      <div class="tb-timer hidden" id="tbTimer"><i></i><span id="tbSec"></span></div>
+    </div>
   </section>
 
+  <!-- RESPOSTA -->
   <section class="view" id="vReveal">
-    <div class="kicker" id="rvKicker"></div>
-    <div class="answer" id="rvAnswer"></div>
-    <div class="who" id="rvWho"></div>
-    <div class="mini" id="rvMini"></div>
+    <div class="rv-wrap">
+      <div class="flipcard" id="flipcard">
+        <div class="fc-head" id="fcHead"></div>
+        <div class="fc-answer" id="fcAnswer"></div>
+        <div class="fc-foot" id="fcFoot"></div>
+      </div>
+      <div class="rv-side">
+        <div class="rv-who" id="rvWho"></div>
+        <div class="lanes" id="lanes"></div>
+        <div class="rv-next" id="rvNext"></div>
+      </div>
+    </div>
   </section>
 
+  <!-- AGUARDANDO -->
   <section class="view" id="vWait">
-    <div style="font-size:12vh">⏳</div>
-    <div class="who" id="waitMsg"></div>
+    <div class="wait-ic">⏳</div>
+    <div class="wait-t" id="waitMsg"></div>
   </section>
 
+  <!-- FIM -->
   <section class="view" id="vEnd">
-    <div class="kicker">Fim de jogo</div>
-    <div class="answer" style="font-size:9vh" id="endTitle"></div>
+    <div class="end-k">🏁 FIM DE JOGO</div>
+    <div class="end-t" id="endTitle"></div>
     <div class="podium" id="podium"></div>
+    <div class="end-rest" id="endRest"></div>
   </section>
 
   <div id="qrMini" class="hidden"><img src="/qr.svg" alt=""><small>Entre no jogo</small></div>
-  <div id="fx"><div class="box"><div class="ic" id="fxIc"></div><div class="t1" id="fxT1"></div><div class="t2" id="fxT2"></div></div></div>
+  <div id="fx"><div class="fxbox"><div class="ic" id="fxIc"></div><div class="t1" id="fxT1"></div><div class="t2" id="fxT2"></div></div></div>
   <div id="toastTv"></div>
   <div id="menu"><div class="box">
     <h2>Menu</h2>
-    <p class="muted" style="font-size:2.4vh">Use as setas e OK do controle remoto</p>
+    <p class="muted">Use as setas e OK do controle remoto</p>
     <div id="menuBtns"></div>
   </div></div>
 

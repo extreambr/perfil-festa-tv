@@ -1,8 +1,18 @@
 {
-  "area": { "id": "geografia", "name": "Geografia", "emoji": "🌎" },
+  "area": {
+    "id": "geografia",
+    "name": "Geografia",
+    "emoji": "🌎"
+  },
   "cards": [
     {
-      "id": "geo-egito", "type": "lugar", "answer": "Egito", "aliases": ["egito"],
+      "id": "geo-egito",
+      "type": "lugar",
+      "difficulty": "medio",
+      "answer": "Egito",
+      "aliases": [
+        "egito"
+      ],
       "clues": [
         "Fico no nordeste da África.",
         "Minha capital é o Cairo.",
@@ -27,7 +37,14 @@
       ]
     },
     {
-      "id": "geo-everest", "type": "lugar", "answer": "Monte Everest", "aliases": ["everest", "monte everest"],
+      "id": "geo-everest",
+      "type": "lugar",
+      "difficulty": "medio",
+      "answer": "Monte Everest",
+      "aliases": [
+        "everest",
+        "monte everest"
+      ],
       "clues": [
         "Sou o ponto mais alto da Terra acima do nível do mar.",
         "Tenho cerca de 8.849 metros de altitude.",
@@ -52,7 +69,14 @@
       ]
     },
     {
-      "id": "geo-amazonas", "type": "lugar", "answer": "Rio Amazonas", "aliases": ["amazonas", "rio amazonas"],
+      "id": "geo-amazonas",
+      "type": "lugar",
+      "difficulty": "facil",
+      "answer": "Rio Amazonas",
+      "aliases": [
+        "amazonas",
+        "rio amazonas"
+      ],
       "clues": [
         "Sou o rio com maior volume de água do mundo.",
         "Nasço nos Andes, no Peru.",
@@ -77,7 +101,13 @@
       ]
     },
     {
-      "id": "geo-japao", "type": "lugar", "answer": "Japão", "aliases": ["japao"],
+      "id": "geo-japao",
+      "type": "lugar",
+      "difficulty": "facil",
+      "answer": "Japão",
+      "aliases": [
+        "japao"
+      ],
       "clues": [
         "Sou um país formado por milhares de ilhas.",
         "Minha capital é Tóquio.",
@@ -102,7 +132,13 @@
       ]
     },
     {
-      "id": "geo-australia", "type": "lugar", "answer": "Austrália", "aliases": ["australia"],
+      "id": "geo-australia",
+      "type": "lugar",
+      "difficulty": "medio",
+      "answer": "Austrália",
+      "aliases": [
+        "australia"
+      ],
       "clues": [
         "Sou ao mesmo tempo um país e um continente.",
         "Minha capital é Camberra, e não Sydney.",

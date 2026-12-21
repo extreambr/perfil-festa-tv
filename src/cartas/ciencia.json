@@ -1,8 +1,19 @@
 {
-  "area": { "id": "ciencia", "name": "Ciência & Natureza", "emoji": "🔬" },
+  "area": {
+    "id": "ciencia",
+    "name": "Ciência & Natureza",
+    "emoji": "🔬"
+  },
   "cards": [
     {
-      "id": "cie-einstein", "type": "pessoa", "answer": "Albert Einstein", "aliases": ["einstein", "albert einstein"],
+      "id": "cie-einstein",
+      "type": "pessoa",
+      "difficulty": "medio",
+      "answer": "Albert Einstein",
+      "aliases": [
+        "einstein",
+        "albert einstein"
+      ],
       "clues": [
         "Sou um cientista.",
         "Criei a Teoria da Relatividade.",
@@ -27,7 +38,14 @@
       ]
     },
     {
-      "id": "cie-sol", "type": "coisa", "answer": "Sol", "aliases": ["sol", "o sol"],
+      "id": "cie-sol",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Sol",
+      "aliases": [
+        "sol",
+        "o sol"
+      ],
       "clues": [
         "Sou uma estrela.",
         "Fico no centro do Sistema Solar.",
@@ -52,7 +70,15 @@
       ]
     },
     {
-      "id": "cie-baleia", "type": "coisa", "answer": "Baleia-azul", "aliases": ["baleia azul", "baleia-azul", "baleia"],
+      "id": "cie-baleia",
+      "type": "coisa",
+      "difficulty": "medio",
+      "answer": "Baleia-azul",
+      "aliases": [
+        "baleia azul",
+        "baleia-azul",
+        "baleia"
+      ],
       "clues": [
         "Sou um animal.",
         "Sou o maior animal que já existiu na Terra.",
@@ -77,7 +103,14 @@
       ]
     },
     {
-      "id": "cie-agua", "type": "coisa", "answer": "Água", "aliases": ["agua", "h2o"],
+      "id": "cie-agua",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Água",
+      "aliases": [
+        "agua",
+        "h2o"
+      ],
       "clues": [
         "Sou uma substância.",
         "Minha fórmula é H2O.",
@@ -102,7 +135,14 @@
       ]
     },
     {
-      "id": "cie-marte", "type": "lugar", "answer": "Marte", "aliases": ["marte", "planeta marte"],
+      "id": "cie-marte",
+      "type": "lugar",
+      "difficulty": "medio",
+      "answer": "Marte",
+      "aliases": [
+        "marte",
+        "planeta marte"
+      ],
       "clues": [
         "Sou um planeta.",
         "Sou o quarto planeta a partir do Sol.",

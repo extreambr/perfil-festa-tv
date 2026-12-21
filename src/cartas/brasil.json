@@ -1,8 +1,18 @@
 {
-  "area": { "id": "brasil", "name": "Brasil & Cultura", "emoji": "🇧🇷" },
+  "area": {
+    "id": "brasil",
+    "name": "Brasil & Cultura",
+    "emoji": "🇧🇷"
+  },
   "cards": [
     {
-      "id": "bra-carnaval", "type": "coisa", "answer": "Carnaval", "aliases": ["carnaval"],
+      "id": "bra-carnaval",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Carnaval",
+      "aliases": [
+        "carnaval"
+      ],
       "clues": [
         "Sou uma festa popular.",
         "Aconteço antes da Quaresma.",
@@ -27,7 +37,15 @@
       ]
     },
     {
-      "id": "bra-cristo", "type": "lugar", "answer": "Cristo Redentor", "aliases": ["cristo redentor", "cristo", "redentor"],
+      "id": "bra-cristo",
+      "type": "lugar",
+      "difficulty": "facil",
+      "answer": "Cristo Redentor",
+      "aliases": [
+        "cristo redentor",
+        "cristo",
+        "redentor"
+      ],
       "clues": [
         "Sou uma estátua.",
         "Fico no alto do Morro do Corcovado.",
@@ -52,7 +70,16 @@
       ]
     },
     {
-      "id": "bra-santosdumont", "type": "pessoa", "answer": "Santos Dumont", "aliases": ["santos dumont", "santos-dumont", "alberto santos dumont", "dumont"],
+      "id": "bra-santosdumont",
+      "type": "pessoa",
+      "difficulty": "medio",
+      "answer": "Santos Dumont",
+      "aliases": [
+        "santos dumont",
+        "santos-dumont",
+        "alberto santos dumont",
+        "dumont"
+      ],
       "clues": [
         "Sou um inventor brasileiro.",
         "Sou chamado de \"Pai da Aviação\".",
@@ -77,7 +104,13 @@
       ]
     },
     {
-      "id": "bra-brasilia", "type": "lugar", "answer": "Brasília", "aliases": ["brasilia"],
+      "id": "bra-brasilia",
+      "type": "lugar",
+      "difficulty": "medio",
+      "answer": "Brasília",
+      "aliases": [
+        "brasilia"
+      ],
       "clues": [
         "Sou uma cidade.",
         "Sou a capital do Brasil.",
@@ -102,7 +135,15 @@
       ]
     },
     {
-      "id": "bra-saci", "type": "pessoa", "answer": "Saci-Pererê", "aliases": ["saci", "saci perere", "saci-perere"],
+      "id": "bra-saci",
+      "type": "pessoa",
+      "difficulty": "facil",
+      "answer": "Saci-Pererê",
+      "aliases": [
+        "saci",
+        "saci perere",
+        "saci-perere"
+      ],
       "clues": [
         "Sou um personagem do folclore brasileiro.",
         "Tenho uma perna só.",

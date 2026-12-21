@@ -1,8 +1,19 @@
 {
-  "area": { "id": "historia", "name": "História", "emoji": "🏛️" },
+  "area": {
+    "id": "historia",
+    "name": "História",
+    "emoji": "🏛️"
+  },
   "cards": [
     {
-      "id": "his-tiradentes", "type": "pessoa", "answer": "Tiradentes", "aliases": ["tiradentes", "joaquim jose da silva xavier"],
+      "id": "his-tiradentes",
+      "type": "pessoa",
+      "difficulty": "medio",
+      "answer": "Tiradentes",
+      "aliases": [
+        "tiradentes",
+        "joaquim jose da silva xavier"
+      ],
       "clues": [
         "Fui o principal nome da Inconfidência Mineira.",
         "Meu nome de batismo era Joaquim José da Silva Xavier.",
@@ -27,7 +38,16 @@
       ]
     },
     {
-      "id": "his-muralha", "type": "lugar", "answer": "Muralha da China", "aliases": ["muralha da china", "grande muralha", "grande muralha da china", "muralha"],
+      "id": "his-muralha",
+      "type": "lugar",
+      "difficulty": "facil",
+      "answer": "Muralha da China",
+      "aliases": [
+        "muralha da china",
+        "grande muralha",
+        "grande muralha da china",
+        "muralha"
+      ],
       "clues": [
         "Sou uma das Sete Maravilhas do Mundo Moderno.",
         "Fui construída para proteger um império contra invasores do norte.",
@@ -52,7 +72,14 @@
       ]
     },
     {
-      "id": "his-1500", "type": "ano", "answer": "1500", "aliases": ["1500", "mil e quinhentos"],
+      "id": "his-1500",
+      "type": "ano",
+      "difficulty": "medio",
+      "answer": "1500",
+      "aliases": [
+        "1500",
+        "mil e quinhentos"
+      ],
       "clues": [
         "Sou um ano.",
         "Pedro Álvares Cabral chegou ao Brasil em mim.",
@@ -77,7 +104,15 @@
       ]
     },
     {
-      "id": "his-napoleao", "type": "pessoa", "answer": "Napoleão Bonaparte", "aliases": ["napoleao", "napoleao bonaparte", "bonaparte"],
+      "id": "his-napoleao",
+      "type": "pessoa",
+      "difficulty": "dificil",
+      "answer": "Napoleão Bonaparte",
+      "aliases": [
+        "napoleao",
+        "napoleao bonaparte",
+        "bonaparte"
+      ],
       "clues": [
         "Fui imperador da França.",
         "Nasci na ilha de Córsega, em 1769.",
@@ -102,7 +137,13 @@
       ]
     },
     {
-      "id": "his-1969", "type": "ano", "answer": "1969", "aliases": ["1969"],
+      "id": "his-1969",
+      "type": "ano",
+      "difficulty": "dificil",
+      "answer": "1969",
+      "aliases": [
+        "1969"
+      ],
       "clues": [
         "Sou um ano.",
         "O ser humano pisou na Lua pela primeira vez em mim.",

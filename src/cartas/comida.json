@@ -1,8 +1,18 @@
 {
-  "area": { "id": "comida", "name": "Comida & Bebida", "emoji": "🍔" },
+  "area": {
+    "id": "comida",
+    "name": "Comida & Bebida",
+    "emoji": "🍔"
+  },
   "cards": [
     {
-      "id": "com-pizza", "type": "coisa", "answer": "Pizza", "aliases": ["pizza"],
+      "id": "com-pizza",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Pizza",
+      "aliases": [
+        "pizza"
+      ],
       "clues": [
         "Sou uma comida.",
         "Sou de origem italiana.",
@@ -27,7 +37,14 @@
       ]
     },
     {
-      "id": "com-cafe", "type": "coisa", "answer": "Café", "aliases": ["cafe", "cafezinho"],
+      "id": "com-cafe",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Café",
+      "aliases": [
+        "cafe",
+        "cafezinho"
+      ],
       "clues": [
         "Sou uma bebida.",
         "Sou feito de grãos torrados e moídos.",
@@ -52,7 +69,13 @@
       ]
     },
     {
-      "id": "com-chocolate", "type": "coisa", "answer": "Chocolate", "aliases": ["chocolate"],
+      "id": "com-chocolate",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Chocolate",
+      "aliases": [
+        "chocolate"
+      ],
       "clues": [
         "Sou um doce.",
         "Sou feito a partir do cacau.",
@@ -77,7 +100,14 @@
       ]
     },
     {
-      "id": "com-brigadeiro", "type": "coisa", "answer": "Brigadeiro", "aliases": ["brigadeiro", "negrinho"],
+      "id": "com-brigadeiro",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Brigadeiro",
+      "aliases": [
+        "brigadeiro",
+        "negrinho"
+      ],
       "clues": [
         "Sou um doce.",
         "Sou brasileiro.",
@@ -102,7 +132,13 @@
       ]
     },
     {
-      "id": "com-sushi", "type": "coisa", "answer": "Sushi", "aliases": ["sushi"],
+      "id": "com-sushi",
+      "type": "coisa",
+      "difficulty": "medio",
+      "answer": "Sushi",
+      "aliases": [
+        "sushi"
+      ],
       "clues": [
         "Sou uma comida.",
         "Sou de origem japonesa.",

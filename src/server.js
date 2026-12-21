@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const { Server } = require('socket.io');
 const QRCode = require('qrcode');
 const { Store } = require('./store');
-const { loadDeck, matches, TYPES } = require('./cards');
+const { loadDeck, parseDecks, matches, simplify, TYPES, LEVELS } = require('./cards');
 
 const uid = () => crypto.randomBytes(6).toString('hex');
 const now = () => Date.now();
@@ -51,7 +51,11 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
   const store = new Store(dataDir);
   const D = store.data;
   const S = () => D.settings;
-  const deck = loadDeck(dataDir);
+  let deck = loadDeck(dataDir);
+  // partidas mais longas: a meta padrão antiga (50) passa para 150 uma vez
+  if (!S()._v2) { if (S().goal === 50) S().goal = 150; S()._v2 = true; store.save(); }
+  const LEVEL_SETS = { facil: ['facil'], medio: ['facil', 'medio'], dificil: ['medio', 'dificil'], todas: ['facil', 'medio', 'dificil'] };
+  const levelOk = (c) => (LEVEL_SETS[S().difficulty] || LEVEL_SETS.todas).includes(c.difficulty || 'medio');
   console.log(`Baralho: ${deck.cards.length} cartas em ${deck.areas.length} áreas`);
   const token = uid() + uid();
 
@@ -76,7 +80,7 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
   // ---------- HTTP ----------
   const app = express();
   const server = http.createServer(app);
-  const io = new Server(server, { maxHttpBufferSize: 1e6, pingInterval: 10000, pingTimeout: 8000 });
+  const io = new Server(server, { maxHttpBufferSize: 6e6, pingInterval: 10000, pingTimeout: 8000 });
   const pub = path.join(__dirname, '..', 'public');
   app.use(express.static(pub, { index: false }));
   app.get('/', (req, res) => res.sendFile(path.join(pub, 'player.html')));
@@ -162,7 +166,8 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     const w = {};
     const all = deck.areas.map(a => a.id);
     for (const p of onlinePlayers()) for (const a of (p.areas.length ? p.areas : all)) w[a] = (w[a] || 0) + 1;
-    for (const a of Object.keys(w)) if (!deck.cards.some(c => c.area === a)) delete w[a];
+    for (const a of Object.keys(w)) if (!deck.cards.some(c => c.area === a && levelOk(c))) delete w[a];
+    if (!Object.keys(w).length) for (const a of all) if (deck.cards.some(c => c.area === a && levelOk(c))) w[a] = 1;
     if (!Object.keys(w).length) for (const a of all) w[a] = 1;
     return w;
   }
@@ -170,7 +175,7 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
   function pickCard() {
     const w = wantedAreas();
     const areas = Object.keys(w);
-    const avail = (a, used) => deck.cards.filter(c => c.area === a && !used.has(c.id) && !G.played.has(c.id));
+    const avail = (a, used) => deck.cards.filter(c => c.area === a && levelOk(c) && !used.has(c.id) && !G.played.has(c.id));
     let used = new Set(D.usedCards);
     let pool = areas.filter(a => avail(a, used).length);
     if (!pool.length) {
@@ -184,7 +189,7 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     let area = pool[0];
     for (const a of pool) { r -= w[a]; if (r <= 0) { area = a; break; } }
     const list = avail(area, used);
-    const c = list.length ? list : deck.cards.filter(x => x.area === area);
+    const c = list.length ? list : (deck.cards.filter(x => x.area === area && levelOk(x)).length ? deck.cards.filter(x => x.area === area && levelOk(x)) : deck.cards.filter(x => x.area === area));
     return c[Math.floor(Math.random() * c.length)];
   }
 
@@ -321,7 +326,7 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     const reader = P.get(R.readerId);
     if (reader) reader.stats.reads++;
     G.last = {
-      answer: R.card.answer, type: R.card.type, typeLabel: TYPES[R.card.type], area: R.card.area,
+      answer: R.card.answer, type: R.card.type, typeLabel: TYPES[R.card.type], area: R.card.area, difficulty: R.card.difficulty,
       winnerTeamId, pts, cluesUsed: R.revealed.length, readerId: R.readerId, skipped,
     };
     if (!winnerTeamId) fx(skipped ? 'skipped' : 'nobody', { answer: R.card.answer });
@@ -370,15 +375,17 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     const R = G.R;
     const showClue = !!S().showClueOnTV;
     const counts = {};
-    for (const c of deck.cards) counts[c.area] = (counts[c.area] || 0) + 1;
+    const lv = { facil: 0, medio: 0, dificil: 0 };
+    for (const c of deck.cards) { counts[c.area] = (counts[c.area] || 0) + 1; lv[c.difficulty || 'medio']++; }
     return {
       phase: G.phase, serverNow: now(), url: playerUrl(), platform,
       settings: S(), hostId: G.hostId, message: G.message, endsAt: G.endsAt,
-      areas: deck.areas.map(a => ({ ...a, count: counts[a.id] || 0 })), deckSize: deck.cards.length,
+      areas: deck.areas.map(a => ({ ...a, count: counts[a.id] || 0 })), deckSize: deck.cards.length, levelCounts: lv,
+      playableCount: deck.cards.filter(levelOk).length, extraFiles: deck.extraFiles, avatars: AVATARS,
       players: [...P.values()].sort((a, b) => a.joinedAt - b.joinedAt).map(p => ({ id: p.id, name: p.name, avatar: p.avatar, color: p.color, areas: p.areas, teamId: p.teamId, online: p.online, stats: p.stats })),
       teams: G.teams.map(t => ({ id: t.id, name: t.name, emoji: t.emoji, color: t.color, members: t.members, score: t.score, extra: t.extra, solo: t.solo })),
       round: R ? {
-        area: R.card.area, type: R.card.type, typeLabel: TYPES[R.card.type], total: R.slots.length,
+        area: R.card.area, type: R.card.type, typeLabel: TYPES[R.card.type], difficulty: R.card.difficulty, total: R.slots.length,
         readerId: R.readerId, readerTeamId: R.readerTeamId, readerOnline: !!(P.get(R.readerId) && P.get(R.readerId).online),
         revealed: R.revealed.map(r => ({ n: r.n, teamId: r.teamId, kind: r.kind, text: r.kind === 'clue' && showClue ? R.slots[r.n - 1].text : null })),
         current: R.current, state: R.state, teamId: currentTeamId(), interruptTeamId: R.interrupt ? R.interrupt.teamId : null,
@@ -459,7 +466,7 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     });
 
     // --- Jogador ---
-    socket.on('join', ({ name, areas } = {}, cb) => {
+    socket.on('join', ({ name, areas, avatar } = {}, cb) => {
       if (isScreen) return reply(cb, 'Tela não entra como jogador.');
       const nm = cleanName(name);
       if (!nm) return reply(cb, 'Digite seu nome.');
@@ -487,14 +494,15 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
       for (let i = 2; taken(finalName) && i < 50; i++) finalName = nm.slice(0, 17) + ' ' + i;
       if (!p) {
         const usedAv = new Set([...P.values()].map(x => x.avatar));
-        const av = AVATARS.find(x => !usedAv.has(x)) || AVATARS[P.size % AVATARS.length];
+        const av = (AVATARS.includes(avatar) && !usedAv.has(avatar)) ? avatar : (AVATARS.find(x => !usedAv.has(x)) || AVATARS[P.size % AVATARS.length]);
         p = { id: cid, name: finalName, areas: validAreas, avatar: av, color: PLAYER_COLORS[P.size % PLAYER_COLORS.length], teamId: null, online: false, sockets: new Set(), joinedAt: now(), lastSeen: now(), stats: { hits: 0, points: 0, reads: 0 } };
         P.set(cid, p);
         fx('joined', { name: finalName, avatar: av });
       } else {
         p.name = finalName; p.areas = validAreas;
+        if (AVATARS.includes(avatar) && ![...P.values()].some(o => o.id !== p.id && o.avatar === avatar)) p.avatar = avatar;
         const t = teamOf(p.teamId);
-        if (t && t.solo) t.name = finalName;
+        if (t && t.solo) { t.name = finalName; t.emoji = p.avatar; }
       }
       attach(p, socket);
       placeLatePlayer(p);
@@ -561,7 +569,8 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
         if (['individual', 'duplas', 'grupos'].includes(patch.mode)) s.mode = patch.mode;
         if (patch.groups !== undefined) s.groups = Math.max(2, Math.min(8, patch.groups | 0));
       }
-      if (patch.goal !== undefined) s.goal = Math.max(10, Math.min(500, patch.goal | 0));
+      if (patch.goal !== undefined) s.goal = Math.max(20, Math.min(1000, patch.goal | 0));
+      if (['facil', 'medio', 'dificil', 'todas'].includes(patch.difficulty)) s.difficulty = patch.difficulty;
       if (patch.turnSeconds !== undefined) s.turnSeconds = Math.max(0, Math.min(300, patch.turnSeconds | 0));
       if (patch.specials !== undefined) s.specials = !!patch.specials;
       if (patch.showClueOnTV !== undefined) s.showClueOnTV = !!patch.showClueOnTV;
@@ -610,6 +619,33 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
       G.teams = G.teams.filter(t => t.members.length);
       if (G.R && G.R.readerId === pid && G.phase === 'card') endCard(null, 0, { skipped: true });
       if (G.hostId === pid) { G.hostId = null; ensureHost(); }
+      broadcast();
+      reply(cb);
+    });
+    socket.on('host:uploadDeck', ({ text, name } = {}, cb) => {
+      if (!isHost()) return reply(cb, 'Só o anfitrião envia cartas.');
+      let raw = String(text || '').replace(/^\uFEFF/, '').trim();
+      // aceita o texto colado de uma IA com ```json ... ```
+      const fence = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fence) raw = fence[1].trim();
+      let json;
+      try { json = JSON.parse(raw); } catch (e) { return reply(cb, 'O arquivo não é um JSON válido: ' + e.message.slice(0, 120)); }
+      const { decks, errors } = parseDecks(json, { extra: true, fallbackName: String(name || 'Extras').replace(/\.json$/i, '') });
+      if (!decks.length) return reply(cb, errors[0] || 'Nenhuma carta válida no arquivo.');
+      const fileName = `${Date.now()}-${simplify(decks[0].area.name).replace(/ /g, '-').slice(0, 30) || 'cartas'}.json`;
+      const out = decks.map(d => ({ area: d.area, cards: d.cards.map(c => ({ id: c.id, type: c.type, difficulty: c.difficulty, answer: c.answer, aliases: c.aliases, clues: c.clues })) }));
+      fs.writeFileSync(path.join(deck.extraDir, fileName), JSON.stringify(out, null, 1));
+      deck = loadDeck(dataDir);
+      const added = decks.reduce((n, d) => n + d.cards.length, 0);
+      broadcast();
+      if (typeof cb === 'function') cb({ ok: true, added, areas: decks.map(d => `${d.area.emoji} ${d.area.name}`), errors: errors.slice(0, 8), skipped: errors.length });
+    });
+    socket.on('host:deleteDeck', (file, cb) => {
+      if (!isHost()) return reply(cb, 'Só o anfitrião remove cartas.');
+      const f = path.basename(String(file || ''));
+      if (!f.endsWith('.json')) return reply(cb, 'Arquivo inválido.');
+      try { fs.unlinkSync(path.join(deck.extraDir, f)); } catch (e) { return reply(cb, 'Arquivo não encontrado.'); }
+      deck = loadDeck(dataDir);
       broadcast();
       reply(cb);
     });

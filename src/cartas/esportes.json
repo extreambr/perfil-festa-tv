@@ -1,8 +1,20 @@
 {
-  "area": { "id": "esportes", "name": "Esportes", "emoji": "⚽" },
+  "area": {
+    "id": "esportes",
+    "name": "Esportes",
+    "emoji": "⚽"
+  },
   "cards": [
     {
-      "id": "esp-pele", "type": "pessoa", "answer": "Pelé", "aliases": ["pele", "edson arantes do nascimento", "rei pele"],
+      "id": "esp-pele",
+      "type": "pessoa",
+      "difficulty": "facil",
+      "answer": "Pelé",
+      "aliases": [
+        "pele",
+        "edson arantes do nascimento",
+        "rei pele"
+      ],
       "clues": [
         "Sou chamado de Rei do Futebol.",
         "Meu nome de batismo é Edson Arantes do Nascimento.",
@@ -27,7 +39,15 @@
       ]
     },
     {
-      "id": "esp-senna", "type": "pessoa", "answer": "Ayrton Senna", "aliases": ["senna", "ayrton senna", "ayrton"],
+      "id": "esp-senna",
+      "type": "pessoa",
+      "difficulty": "facil",
+      "answer": "Ayrton Senna",
+      "aliases": [
+        "senna",
+        "ayrton senna",
+        "ayrton"
+      ],
       "clues": [
         "Fui tricampeão mundial de Fórmula 1.",
         "Fui campeão em 1988, 1990 e 1991.",
@@ -52,7 +72,16 @@
       ]
     },
     {
-      "id": "esp-copa", "type": "coisa", "answer": "Copa do Mundo", "aliases": ["copa do mundo", "copa", "mundial", "copa do mundo fifa"],
+      "id": "esp-copa",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Copa do Mundo",
+      "aliases": [
+        "copa do mundo",
+        "copa",
+        "mundial",
+        "copa do mundo fifa"
+      ],
       "clues": [
         "Sou o maior torneio de futebol entre seleções.",
         "Aconteço a cada quatro anos.",
@@ -77,7 +106,15 @@
       ]
     },
     {
-      "id": "esp-maracana", "type": "lugar", "answer": "Maracanã", "aliases": ["maracana", "estadio do maracana", "estadio jornalista mario filho"],
+      "id": "esp-maracana",
+      "type": "lugar",
+      "difficulty": "medio",
+      "answer": "Maracanã",
+      "aliases": [
+        "maracana",
+        "estadio do maracana",
+        "estadio jornalista mario filho"
+      ],
       "clues": [
         "Sou um estádio.",
         "Fico no Rio de Janeiro.",
@@ -102,7 +139,16 @@
       ]
     },
     {
-      "id": "esp-basquete", "type": "coisa", "answer": "Basquete", "aliases": ["basquete", "basquetebol", "basketball", "basquetbol"],
+      "id": "esp-basquete",
+      "type": "coisa",
+      "difficulty": "medio",
+      "answer": "Basquete",
+      "aliases": [
+        "basquete",
+        "basquetebol",
+        "basketball",
+        "basquetbol"
+      ],
       "clues": [
         "Sou um esporte coletivo.",
         "Fui inventado em 1891 pelo professor James Naismith.",

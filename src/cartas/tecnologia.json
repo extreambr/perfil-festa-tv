@@ -1,8 +1,20 @@
 {
-  "area": { "id": "tecnologia", "name": "Tecnologia", "emoji": "💻" },
+  "area": {
+    "id": "tecnologia",
+    "name": "Tecnologia",
+    "emoji": "💻"
+  },
   "cards": [
     {
-      "id": "tec-internet", "type": "coisa", "answer": "Internet", "aliases": ["internet", "a internet", "web"],
+      "id": "tec-internet",
+      "type": "coisa",
+      "difficulty": "medio",
+      "answer": "Internet",
+      "aliases": [
+        "internet",
+        "a internet",
+        "web"
+      ],
       "clues": [
         "Sou uma rede.",
         "Conecto computadores do mundo todo.",
@@ -27,7 +39,17 @@
       ]
     },
     {
-      "id": "tec-smartphone", "type": "coisa", "answer": "Smartphone (celular)", "aliases": ["smartphone", "celular", "telefone celular", "iphone", "telefone"],
+      "id": "tec-smartphone",
+      "type": "coisa",
+      "difficulty": "facil",
+      "answer": "Smartphone (celular)",
+      "aliases": [
+        "smartphone",
+        "celular",
+        "telefone celular",
+        "iphone",
+        "telefone"
+      ],
       "clues": [
         "Sou um aparelho eletrônico.",
         "Caibo no bolso.",
@@ -52,7 +74,14 @@
       ]
     },
     {
-      "id": "tec-jobs", "type": "pessoa", "answer": "Steve Jobs", "aliases": ["steve jobs", "jobs"],
+      "id": "tec-jobs",
+      "type": "pessoa",
+      "difficulty": "dificil",
+      "answer": "Steve Jobs",
+      "aliases": [
+        "steve jobs",
+        "jobs"
+      ],
       "clues": [
         "Fui um empresário de tecnologia.",
         "Fundei a Apple em 1976.",
@@ -77,7 +106,16 @@
       ]
     },
     {
-      "id": "tec-videogame", "type": "coisa", "answer": "Videogame", "aliases": ["videogame", "video game", "console", "game"],
+      "id": "tec-videogame",
+      "type": "coisa",
+      "difficulty": "medio",
+      "answer": "Videogame",
+      "aliases": [
+        "videogame",
+        "video game",
+        "console",
+        "game"
+      ],
       "clues": [
         "Sou um aparelho de diversão.",
         "Costumo ser ligado na TV.",

@@ -6,7 +6,8 @@ const DEFAULTS = {
   settings: {
     mode: 'individual', // individual | duplas | grupos
     groups: 2, // quantidade de grupos no modo grupos
-    goal: 50, // pontos para vencer
+    goal: 150, // pontos para vencer
+    difficulty: 'todas', // facil | medio | dificil | todas
     turnSeconds: 45, // 0 = sem limite
     specials: true, // dicas especiais (perca a vez / palpite a qualquer hora)
     showClueOnTV: true, // mostra o texto da dica no telão e nos celulares

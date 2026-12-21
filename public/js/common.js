@@ -30,3 +30,20 @@ function teamById(st, id) { return (st.teams || []).find(t => t.id === id); }
 function playerById(st, id) { return (st.players || []).find(p => p.id === id); }
 function teamLabel(t) { return t ? `${t.emoji} ${t.name}` : ''; }
 function areaById(st, id) { return (st.areas || []).find(a => a.id === id); }
+
+const TYPE_COLOR = { pessoa: '#3d8bff', lugar: '#22c37a', coisa: '#ff8a3d', ano: '#a66bff' };
+const TYPE_NAME = { pessoa: 'Pessoa', lugar: 'Lugar', coisa: 'Coisa', ano: 'Ano' };
+const LEVELS = {
+  facil: { icon: '🟢', name: 'Fácil', desc: 'Só cartas fáceis' },
+  medio: { icon: '🟡', name: 'Médio', desc: 'Fáceis e médias' },
+  dificil: { icon: '🔴', name: 'Difícil', desc: 'Médias e difíceis' },
+  todas: { icon: '🌈', name: 'Todas', desc: 'Mistura tudo' },
+};
+const CARD_LEVEL = { facil: '🟢 Fácil', medio: '🟡 Médio', dificil: '🔴 Difícil' };
+const DURATIONS = [
+  { goal: 80, icon: '⚡', name: 'Rápida' },
+  { goal: 150, icon: '🎲', name: 'Normal' },
+  { goal: 250, icon: '🍿', name: 'Longa' },
+  { goal: 400, icon: '🏆', name: 'Maratona' },
+];
+const durationOf = (goal) => DURATIONS.find(d => d.goal === goal) || { icon: '🎯', name: 'Personalizada', goal };
