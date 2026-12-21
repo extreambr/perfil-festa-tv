@@ -1,0 +1,130 @@
+{
+  "area": { "id": "historia", "name": "História", "emoji": "🏛️" },
+  "cards": [
+    {
+      "id": "his-tiradentes", "type": "pessoa", "answer": "Tiradentes", "aliases": ["tiradentes", "joaquim jose da silva xavier"],
+      "clues": [
+        "Fui o principal nome da Inconfidência Mineira.",
+        "Meu nome de batismo era Joaquim José da Silva Xavier.",
+        "Fui enforcado em 21 de abril de 1792.",
+        "O dia da minha morte é feriado nacional.",
+        "Fui alferes, uma patente militar.",
+        "Meu apelido vem do ofício de dentista prático.",
+        "Lutei contra os impostos cobrados pela Coroa portuguesa.",
+        "A \"derrama\" ajudou a acender a revolta da qual participei.",
+        "Nasci em Minas Gerais.",
+        "Fui o único inconfidente executado.",
+        "Meu corpo foi esquartejado e exposto em estradas.",
+        "Sou considerado patrono cívico do Brasil.",
+        "Uma cidade mineira leva o meu apelido.",
+        "Fui traído por Joaquim Silvério dos Reis.",
+        "Costumo ser retratado de barba e cabelos longos.",
+        "O movimento do qual participei queria independência e república.",
+        "Vila Rica, atual Ouro Preto, era o centro do movimento.",
+        "Também fui tropeiro e minerador.",
+        "Vivi no período colonial.",
+        "Meu apelido começa com a letra T."
+      ]
+    },
+    {
+      "id": "his-muralha", "type": "lugar", "answer": "Muralha da China", "aliases": ["muralha da china", "grande muralha", "grande muralha da china", "muralha"],
+      "clues": [
+        "Sou uma das Sete Maravilhas do Mundo Moderno.",
+        "Fui construída para proteger um império contra invasores do norte.",
+        "Somando todos os trechos, tenho mais de 20 mil quilômetros.",
+        "Minha construção atravessou vários séculos e dinastias.",
+        "Grande parte do que se vê hoje foi feita pela dinastia Ming.",
+        "Tenho torres de vigia ao longo do caminho.",
+        "É um mito que eu possa ser vista a olho nu do espaço.",
+        "Badaling, perto de Pequim, é um dos meus trechos mais visitados.",
+        "Sou Patrimônio Mundial da Unesco desde 1987.",
+        "O imperador Qin Shi Huang uniu vários trechos meus.",
+        "Fui feita de terra batida, pedra, tijolo e madeira.",
+        "Atravesso montanhas, desertos e planícies.",
+        "Sinais de fumaça eram usados nas minhas torres.",
+        "Milhares de trabalhadores morreram na minha construção.",
+        "Estou na Ásia.",
+        "Recebo milhões de turistas por ano.",
+        "Sou uma construção, não uma cidade.",
+        "Sou símbolo de um dos países mais populosos do mundo.",
+        "Fico no país do panda.",
+        "Meu nome começa com a letra M."
+      ]
+    },
+    {
+      "id": "his-1500", "type": "ano", "answer": "1500", "aliases": ["1500", "mil e quinhentos"],
+      "clues": [
+        "Sou um ano.",
+        "Pedro Álvares Cabral chegou ao Brasil em mim.",
+        "A frota portuguesa avistou o Monte Pascoal neste ano.",
+        "A primeira missa no Brasil foi celebrada em mim.",
+        "Pero Vaz de Caminha escreveu sua famosa carta neste ano.",
+        "Sou o último ano do século 15.",
+        "O navegador Vicente Pinzón esteve no litoral norte do Brasil em mim.",
+        "Neste ano, a esquadra de Cabral seguia rumo às Índias.",
+        "Porto Seguro, na Bahia, é ligado a mim.",
+        "Em 22 de abril de mim, os portugueses chegaram ao Brasil.",
+        "Carlos V, futuro imperador, nasceu em mim.",
+        "Estou 8 anos depois da chegada de Colombo à América.",
+        "Fui durante o reinado de Dom Manuel I em Portugal.",
+        "Meus algarismos somam 6.",
+        "Sou um número redondo.",
+        "Em mim, a terra nova foi chamada de Ilha de Vera Cruz.",
+        "Sou do período das Grandes Navegações.",
+        "Termino com dois zeros.",
+        "Estou exatamente meio milênio antes do ano 2000.",
+        "Começo com o número 15."
+      ]
+    },
+    {
+      "id": "his-napoleao", "type": "pessoa", "answer": "Napoleão Bonaparte", "aliases": ["napoleao", "napoleao bonaparte", "bonaparte"],
+      "clues": [
+        "Fui imperador da França.",
+        "Nasci na ilha de Córsega, em 1769.",
+        "Fiquei famoso como general durante a Revolução Francesa.",
+        "Fui derrotado na Batalha de Waterloo, em 1815.",
+        "Morri exilado na ilha de Santa Helena.",
+        "Antes, fui exilado na ilha de Elba, mas fugi.",
+        "Criei um código civil que leva o meu nome.",
+        "Minha invasão da Rússia, em 1812, foi um desastre.",
+        "Fui casado com Josefina.",
+        "Por minha causa, a família real portuguesa veio para o Brasil em 1808.",
+        "Coroei a mim mesmo imperador em 1804.",
+        "Costumo ser retratado com a mão dentro do casaco.",
+        "Dizem que eu era baixinho, mas isso é exagero.",
+        "O Arco do Triunfo, em Paris, foi encomendado por mim.",
+        "Usava um chapéu bicorne.",
+        "Fui inimigo da Inglaterra.",
+        "Meus restos mortais estão em Les Invalides, em Paris.",
+        "Vivi entre os séculos 18 e 19.",
+        "Meu sobrinho também foi imperador da França.",
+        "Meu sobrenome começa com a letra B."
+      ]
+    },
+    {
+      "id": "his-1969", "type": "ano", "answer": "1969", "aliases": ["1969"],
+      "clues": [
+        "Sou um ano.",
+        "O ser humano pisou na Lua pela primeira vez em mim.",
+        "Neil Armstrong e Buzz Aldrin caminharam na Lua neste ano.",
+        "A missão Apollo 11 aconteceu em mim.",
+        "O festival de Woodstock aconteceu em mim.",
+        "Pelé marcou seu milésimo gol neste ano.",
+        "Os Beatles fizeram seu último show, num telhado de Londres, em mim.",
+        "O avião Concorde fez seu primeiro voo neste ano.",
+        "A ARPANET, avó da internet, enviou sua primeira mensagem em mim.",
+        "O Jornal Nacional estreou na TV em mim.",
+        "O AI-5 foi baixado no ano anterior a mim.",
+        "Sou da década de 1960.",
+        "Richard Nixon tomou posse como presidente dos EUA em mim.",
+        "Jennifer Lopez nasceu neste ano.",
+        "Michael Schumacher também nasceu em mim.",
+        "A frase \"um pequeno passo para o homem\" é deste ano.",
+        "Estou 31 anos antes do ano 2000.",
+        "Termino com o número 9.",
+        "Fico entre 1965 e 1970.",
+        "Começo com 19."
+      ]
+    }
+  ]
+}

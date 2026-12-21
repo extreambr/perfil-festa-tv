@@ -1,0 +1,130 @@
+{
+  "area": { "id": "comida", "name": "Comida & Bebida", "emoji": "🍔" },
+  "cards": [
+    {
+      "id": "com-pizza", "type": "coisa", "answer": "Pizza", "aliases": ["pizza"],
+      "clues": [
+        "Sou uma comida.",
+        "Sou de origem italiana.",
+        "Nápoles é considerada a minha cidade natal.",
+        "Minha massa é redonda e assada.",
+        "Levo molho de tomate e queijo.",
+        "Minha versão Margherita tem as cores da bandeira italiana.",
+        "Sou cortada em fatias triangulares.",
+        "Tenho um dia comemorado em 10 de julho em São Paulo.",
+        "Muitas vezes sou entregue numa caixa de papelão.",
+        "O forno a lenha é ideal para me assar.",
+        "Calabresa e quatro queijos são sabores meus.",
+        "Muita gente adora a minha borda recheada.",
+        "Quem me prepara costuma girar a massa no ar.",
+        "Tenho versões doces, como a de chocolate.",
+        "Sou comida rápida no mundo todo.",
+        "A muçarela derretida me faz esticar.",
+        "Redes de entrega me espalharam pelo mundo.",
+        "Costumo ser pedida no domingo à noite.",
+        "Meu nome tem cinco letras.",
+        "Meu nome começa com a letra P."
+      ]
+    },
+    {
+      "id": "com-cafe", "type": "coisa", "answer": "Café", "aliases": ["cafe", "cafezinho"],
+      "clues": [
+        "Sou uma bebida.",
+        "Sou feito de grãos torrados e moídos.",
+        "Tenho cafeína.",
+        "O Brasil é o maior produtor mundial de mim.",
+        "Minha origem é atribuída à Etiópia.",
+        "Diz a lenda que um pastor notou cabras agitadas depois de comerem meus frutos.",
+        "Fui o principal produto de exportação do Brasil no Império.",
+        "Os barões do Vale do Paraíba enriqueceram comigo.",
+        "Expresso, coado e cappuccino são formas de me tomar.",
+        "Sou servido em xícaras pequenas.",
+        "Combino com pão na chapa e pão de queijo.",
+        "Minha versão sem cafeína se chama descafeinado.",
+        "Meus grãos crescem em frutos vermelhos chamados cerejas.",
+        "Arábica e robusta são as minhas espécies principais.",
+        "A política \"com leite\" da República Velha leva o meu nome.",
+        "Sou adoçado com açúcar ou adoçante.",
+        "Muita gente não acorda sem mim.",
+        "Sou preto quando puro.",
+        "Meu nome tem quatro letras.",
+        "Meu nome começa com a letra C."
+      ]
+    },
+    {
+      "id": "com-chocolate", "type": "coisa", "answer": "Chocolate", "aliases": ["chocolate"],
+      "clues": [
+        "Sou um doce.",
+        "Sou feito a partir do cacau.",
+        "Os maias e astecas me consumiam como bebida.",
+        "Posso ser ao leite, meio amargo ou branco.",
+        "Sou o presente mais comum da Páscoa.",
+        "Derreto facilmente no calor.",
+        "A Suíça e a Bélgica são famosas por mim.",
+        "O sul da Bahia já foi grande produtor da minha matéria-prima.",
+        "Tenho teobromina, que faz mal para cachorros.",
+        "Sou ingrediente do brigadeiro.",
+        "Minha versão branca nem leva massa de cacau.",
+        "Uma fábrica de mim é cenário de um filme com Willy Wonka.",
+        "Tenho um dia mundial em 7 de julho.",
+        "Venho em barras, bombons e ovos.",
+        "Os espanhóis me levaram para a Europa.",
+        "Posso ser tomado quente, numa caneca, no inverno.",
+        "Muita gente diz que eu alivio o estresse.",
+        "Sou marrom.",
+        "Meu nome tem nove letras.",
+        "Meu nome começa com a letra C."
+      ]
+    },
+    {
+      "id": "com-brigadeiro", "type": "coisa", "answer": "Brigadeiro", "aliases": ["brigadeiro", "negrinho"],
+      "clues": [
+        "Sou um doce.",
+        "Sou brasileiro.",
+        "Sou feito com leite condensado, chocolate e manteiga.",
+        "Tenho granulado por cima.",
+        "Sou enrolado em bolinhas.",
+        "Sou presença obrigatória em festas de aniversário.",
+        "Fico em forminhas de papel.",
+        "Meu nome é também uma patente militar.",
+        "Posso ser comido de colher, direto da panela.",
+        "Tenho versões gourmet, com pistache ou café.",
+        "O beijinho é meu primo, feito com coco.",
+        "Preciso ser mexido no fogo até desgrudar do fundo da panela.",
+        "Lambuzo as mãos de quem me enrola.",
+        "Muita gente me come ainda quente.",
+        "Sou vendido por muita gente para fazer uma renda extra.",
+        "Em alguns lugares do Sul, me chamam de negrinho.",
+        "Fiquei famoso na campanha presidencial de Eduardo Gomes, em 1945.",
+        "Sou de chocolate.",
+        "Meu nome tem dez letras.",
+        "Meu nome começa com a letra B."
+      ]
+    },
+    {
+      "id": "com-sushi", "type": "coisa", "answer": "Sushi", "aliases": ["sushi"],
+      "clues": [
+        "Sou uma comida.",
+        "Sou de origem japonesa.",
+        "Sou feito com arroz temperado com vinagre.",
+        "Frequentemente levo peixe cru.",
+        "Em algumas versões, sou enrolado em alga nori.",
+        "Sou comido com hashi.",
+        "Combino com shoyu e wasabi.",
+        "Gengibre em conserva acompanha as minhas porções.",
+        "No Brasil, o salmão é o meu ingrediente favorito.",
+        "Hossomaki, uramaki e niguiri são tipos meus.",
+        "O hot roll, empanado e frito, é uma criação ocidental minha.",
+        "Sou servido em rodízios no Brasil.",
+        "O bairro da Liberdade, em São Paulo, é ótimo para me comer.",
+        "Sou preparado com faca muito afiada.",
+        "Nasci como uma forma de conservar peixe em arroz fermentado.",
+        "Às vezes, sou servido em barcos de madeira.",
+        "Cream cheese entra nas minhas versões brasileiras.",
+        "Sou servido frio.",
+        "Meu nome tem cinco letras.",
+        "Meu nome começa com a letra S."
+      ]
+    }
+  ]
+}

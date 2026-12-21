@@ -1,0 +1,130 @@
+{
+  "area": { "id": "ciencia", "name": "Ciência & Natureza", "emoji": "🔬" },
+  "cards": [
+    {
+      "id": "cie-einstein", "type": "pessoa", "answer": "Albert Einstein", "aliases": ["einstein", "albert einstein"],
+      "clues": [
+        "Sou um cientista.",
+        "Criei a Teoria da Relatividade.",
+        "A fórmula E = mc² é minha.",
+        "Ganhei o Nobel de Física de 1921.",
+        "Ganhei o Nobel pelo efeito fotoelétrico, não pela relatividade.",
+        "Nasci na Alemanha, em 1879.",
+        "Uma foto minha mostrando a língua ficou famosa.",
+        "Tinha cabelos brancos e desgrenhados.",
+        "Trabalhei num escritório de patentes na Suíça.",
+        "Mudei-me para os Estados Unidos fugindo do nazismo.",
+        "Trabalhei em Princeton até o fim da vida.",
+        "Morri em 1955.",
+        "Escrevi uma carta ao presidente Roosevelt alertando sobre a bomba atômica.",
+        "Um eclipse observado em Sobral, no Ceará, ajudou a comprovar uma teoria minha.",
+        "Meu nome virou sinônimo de gênio.",
+        "Um hospital famoso de São Paulo leva o meu nome.",
+        "Tocava violino.",
+        "1905 é chamado de meu \"ano milagroso\".",
+        "Fui físico.",
+        "Meu sobrenome começa com a letra E."
+      ]
+    },
+    {
+      "id": "cie-sol", "type": "coisa", "answer": "Sol", "aliases": ["sol", "o sol"],
+      "clues": [
+        "Sou uma estrela.",
+        "Fico no centro do Sistema Solar.",
+        "Minha luz leva cerca de 8 minutos para chegar à Terra.",
+        "Sou feito principalmente de hidrogênio e hélio.",
+        "Produzo energia por fusão nuclear.",
+        "Minha superfície tem cerca de 5.500 °C.",
+        "Tenho cerca de 4,6 bilhões de anos.",
+        "Caberiam mais de um milhão de Terras dentro de mim.",
+        "Manchas escuras aparecem na minha superfície.",
+        "Eclipses acontecem quando a Lua passa na minha frente.",
+        "Os egípcios me adoravam como o deus Rá.",
+        "As plantas precisam de mim para a fotossíntese.",
+        "Sou classificado como uma anã amarela.",
+        "Minhas tempestades podem afetar satélites e o GPS.",
+        "Partículas que saem de mim causam as auroras.",
+        "Nunca se deve olhar diretamente para mim.",
+        "Apareço nas bandeiras da Argentina e do Uruguai.",
+        "Os girassóis jovens acompanham o meu movimento.",
+        "Nasço e me ponho todos os dias.",
+        "Meu nome começa com a letra S."
+      ]
+    },
+    {
+      "id": "cie-baleia", "type": "coisa", "answer": "Baleia-azul", "aliases": ["baleia azul", "baleia-azul", "baleia"],
+      "clues": [
+        "Sou um animal.",
+        "Sou o maior animal que já existiu na Terra.",
+        "Posso passar de 30 metros de comprimento.",
+        "Vivo nos oceanos.",
+        "Sou um mamífero.",
+        "Respiro ar por narinas no alto da cabeça.",
+        "Como principalmente krill.",
+        "Meu coração é do tamanho de um carro pequeno.",
+        "Tenho barbatanas na boca, e não dentes.",
+        "Fui muito caçada e quase desapareci.",
+        "Meu canto pode ser ouvido a centenas de quilômetros.",
+        "Posso pesar mais de 150 toneladas.",
+        "Meu filhote nasce com cerca de 7 metros.",
+        "Minha cor é cinza-azulada.",
+        "Faço longas migrações.",
+        "O jato que solto ao respirar pode passar de 9 metros de altura.",
+        "Sou um cetáceo.",
+        "Sou maior que qualquer dinossauro.",
+        "Meu nome inclui uma cor.",
+        "Meu nome começa com a letra B."
+      ]
+    },
+    {
+      "id": "cie-agua", "type": "coisa", "answer": "Água", "aliases": ["agua", "h2o"],
+      "clues": [
+        "Sou uma substância.",
+        "Minha fórmula é H2O.",
+        "Cubro cerca de 70% da superfície da Terra.",
+        "Fervo a 100 °C ao nível do mar.",
+        "Congelo a 0 °C.",
+        "Posso estar nos estados sólido, líquido e gasoso.",
+        "Sou essencial para a vida.",
+        "O corpo humano adulto tem cerca de 60% de mim.",
+        "Sou chamada de solvente universal.",
+        "Quase toda a minha quantidade na Terra é salgada.",
+        "Quando congelo, fico menos densa e boio.",
+        "A chuva é feita de mim.",
+        "Faço um ciclo: evaporação, condensação e precipitação.",
+        "O Aquífero Guarani guarda muito de mim.",
+        "Pura, não tenho cheiro nem sabor.",
+        "Tenho um dia mundial em 22 de março.",
+        "Uma molécula minha tem dois átomos de hidrogênio.",
+        "Recomenda-se beber vários copos de mim por dia.",
+        "Saio da torneira.",
+        "Meu nome começa com a letra A."
+      ]
+    },
+    {
+      "id": "cie-marte", "type": "lugar", "answer": "Marte", "aliases": ["marte", "planeta marte"],
+      "clues": [
+        "Sou um planeta.",
+        "Sou o quarto planeta a partir do Sol.",
+        "Sou chamado de Planeta Vermelho.",
+        "Minha cor vem do óxido de ferro, a ferrugem.",
+        "Tenho duas luas: Fobos e Deimos.",
+        "O Monte Olimpo, maior vulcão do Sistema Solar, fica em mim.",
+        "Tenho o nome do deus romano da guerra.",
+        "Robôs como o Curiosity e o Perseverance andam na minha superfície.",
+        "Meu dia dura pouco mais de 24 horas.",
+        "Tenho calotas polares de gelo.",
+        "Tenho cerca de metade do diâmetro da Terra.",
+        "Minha atmosfera é fina e cheia de gás carbônico.",
+        "Elon Musk sonha em levar pessoas até mim.",
+        "Meu ano dura cerca de 687 dias terrestres.",
+        "Os cientistas acreditam que já tive água líquida na superfície.",
+        "Sou vizinho da Terra e de Júpiter.",
+        "Às vezes, tempestades de poeira cobrem quase todo o meu território.",
+        "Um pequeno helicóptero chamado Ingenuity voou em mim.",
+        "Os seres que viveriam em mim são famosos na ficção.",
+        "Meu nome começa com a letra M."
+      ]
+    }
+  ]
+}

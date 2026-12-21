@@ -1,0 +1,130 @@
+{
+  "area": { "id": "brasil", "name": "Brasil & Cultura", "emoji": "🇧🇷" },
+  "cards": [
+    {
+      "id": "bra-carnaval", "type": "coisa", "answer": "Carnaval", "aliases": ["carnaval"],
+      "clues": [
+        "Sou uma festa popular.",
+        "Aconteço antes da Quaresma.",
+        "Termino na Quarta-feira de Cinzas.",
+        "Sou famoso no Brasil, em Veneza e em Nova Orleans.",
+        "No Rio, tenho desfiles no Sambódromo da Marquês de Sapucaí.",
+        "Em Salvador, os trios elétricos arrastam multidões.",
+        "Em Olinda, bonecos gigantes desfilam pelas ladeiras.",
+        "O Galo da Madrugada, no Recife, é um dos maiores blocos do mundo.",
+        "Fantasias, confete e serpentina são a minha cara.",
+        "Marchinhas como \"Ó Abre Alas\" fazem parte de mim.",
+        "Minha data muda todo ano, de acordo com a Páscoa.",
+        "Blocos de rua me fazem acontecer em muitas cidades.",
+        "O frevo é o meu ritmo em Pernambuco.",
+        "O axé é a minha trilha na Bahia.",
+        "Escolas de samba competem por um título em mim.",
+        "Tenho um Rei Momo.",
+        "Duro cerca de quatro ou cinco dias.",
+        "Muita gente diz que o ano só começa depois de mim.",
+        "Aconteço em fevereiro ou março.",
+        "Meu nome começa com a letra C."
+      ]
+    },
+    {
+      "id": "bra-cristo", "type": "lugar", "answer": "Cristo Redentor", "aliases": ["cristo redentor", "cristo", "redentor"],
+      "clues": [
+        "Sou uma estátua.",
+        "Fico no alto do Morro do Corcovado.",
+        "Estou no Rio de Janeiro.",
+        "Fui inaugurado em 1931.",
+        "Tenho cerca de 30 metros de altura, sem contar o pedestal.",
+        "Estou de braços abertos.",
+        "Fui eleito uma das Sete Maravilhas do Mundo Moderno em 2007.",
+        "Sou revestido de pedra-sabão.",
+        "O escultor francês Paul Landowski participou da minha criação.",
+        "O engenheiro Heitor da Silva Costa me projetou.",
+        "Raios me atingem algumas vezes por ano.",
+        "Um trem de cremalheira leva turistas até mim.",
+        "Fico dentro do Parque Nacional da Tijuca.",
+        "Sou feito de concreto armado.",
+        "Sou iluminado com cores em datas especiais.",
+        "De onde estou, vejo o Pão de Açúcar e a Baía de Guanabara.",
+        "Represento uma figura religiosa.",
+        "Sou um cartão-postal do Brasil.",
+        "Meu nome tem duas palavras.",
+        "Meu nome começa com a letra C."
+      ]
+    },
+    {
+      "id": "bra-santosdumont", "type": "pessoa", "answer": "Santos Dumont", "aliases": ["santos dumont", "santos-dumont", "alberto santos dumont", "dumont"],
+      "clues": [
+        "Sou um inventor brasileiro.",
+        "Sou chamado de \"Pai da Aviação\".",
+        "Voei com o 14-Bis em Paris, em 1906.",
+        "Nasci em Minas Gerais, em 1873.",
+        "Também construí dirigíveis.",
+        "Contornei a Torre Eiffel num dirigível, em 1901.",
+        "Ajudei a popularizar o relógio de pulso.",
+        "Meu amigo Louis Cartier criou um relógio para mim.",
+        "Não patenteei meus inventos, para que todos pudessem usá-los.",
+        "Minha casa em Petrópolis se chama \"A Encantada\".",
+        "Um aeroporto do Rio de Janeiro leva o meu nome.",
+        "A cidade onde nasci hoje tem o meu nome.",
+        "Morri em 1932.",
+        "Fiquei abalado com o uso de aviões na guerra.",
+        "Criei o Demoiselle, um avião pequeno.",
+        "Os irmãos Wright disputam comigo o título de primeiro voo.",
+        "Era muito elegante e usava chapéu panamá.",
+        "Meu nome está no Livro dos Heróis da Pátria.",
+        "Sou conhecido por dois sobrenomes.",
+        "Meu primeiro nome era Alberto."
+      ]
+    },
+    {
+      "id": "bra-brasilia", "type": "lugar", "answer": "Brasília", "aliases": ["brasilia"],
+      "clues": [
+        "Sou uma cidade.",
+        "Sou a capital do Brasil.",
+        "Fui inaugurada em 21 de abril de 1960.",
+        "Fui idealizada por Juscelino Kubitschek.",
+        "Lúcio Costa fez o meu plano urbanístico.",
+        "Oscar Niemeyer projetou os meus prédios mais famosos.",
+        "Meu desenho lembra um avião ou um pássaro.",
+        "A Praça dos Três Poderes fica em mim.",
+        "O Congresso Nacional tem duas cúpulas, uma virada para cima e outra para baixo.",
+        "Fico no Distrito Federal.",
+        "Estou no Planalto Central.",
+        "Sou Patrimônio Mundial da Unesco.",
+        "Meus conjuntos residenciais se chamam superquadras.",
+        "O Lago Paranoá é meu.",
+        "Substituí o Rio de Janeiro como capital.",
+        "Tenho uma catedral com formato de coroa.",
+        "Meus endereços parecem códigos, como SQS e SHIN.",
+        "Tenho clima seco em boa parte do ano.",
+        "Meu nome lembra o nome do país.",
+        "Meu nome começa com a letra B."
+      ]
+    },
+    {
+      "id": "bra-saci", "type": "pessoa", "answer": "Saci-Pererê", "aliases": ["saci", "saci perere", "saci-perere"],
+      "clues": [
+        "Sou um personagem do folclore brasileiro.",
+        "Tenho uma perna só.",
+        "Uso um gorro vermelho.",
+        "Fumo cachimbo.",
+        "Adoro fazer travessuras.",
+        "Apareço dentro de redemoinhos de vento.",
+        "Quem pega o meu gorro ganha um desejo.",
+        "Dá para me prender numa garrafa.",
+        "Monteiro Lobato me colocou no Sítio do Picapau Amarelo.",
+        "Escondo objetos e dou nós na crina dos cavalos.",
+        "Tenho um dia comemorado em 31 de outubro.",
+        "Sou um menino negro.",
+        "Minha lenda mistura origens indígenas, africanas e europeias.",
+        "Assobio para assustar os viajantes.",
+        "Ando pulando.",
+        "Azedo o leite e queimo a comida.",
+        "No Sítio, convivo com Emília e Narizinho.",
+        "Ziraldo também me desenhou em quadrinhos.",
+        "Meu nome tem um hífen.",
+        "Meu nome começa com a letra S."
+      ]
+    }
+  ]
+}

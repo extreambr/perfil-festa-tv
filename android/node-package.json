@@ -1,0 +1,11 @@
+{
+  "name": "perfil-festa-tv-server",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main-android.js",
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  }
+}

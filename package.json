@@ -1,0 +1,20 @@
+{
+  "name": "perfil-festa",
+  "version": "1.0.0",
+  "description": "Jogo de adivinhação no estilo Perfil: a TV é o tabuleiro e o celular de cada jogador é a carta",
+  "main": "main-android.js",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/dev-server.js"
+  },
+  "author": "Bruno",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

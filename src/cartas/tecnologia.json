@@ -1,0 +1,105 @@
+{
+  "area": { "id": "tecnologia", "name": "Tecnologia", "emoji": "💻" },
+  "cards": [
+    {
+      "id": "tec-internet", "type": "coisa", "answer": "Internet", "aliases": ["internet", "a internet", "web"],
+      "clues": [
+        "Sou uma rede.",
+        "Conecto computadores do mundo todo.",
+        "Nasci de um projeto militar americano chamado ARPANET.",
+        "A World Wide Web foi criada sobre mim por Tim Berners-Lee.",
+        "Chego às casas por cabo, fibra óptica ou rádio.",
+        "O Wi-Fi é uma forma de se conectar a mim.",
+        "Os sites ficam em mim.",
+        "No Brasil, cheguei ao público em geral em 1995.",
+        "Meus endereços usam números chamados IP.",
+        "O e-mail é um dos meus serviços mais antigos.",
+        "Cabos submarinos me levam entre os continentes.",
+        "Já fui acessada por linha discada, com aquele barulhinho.",
+        "O Google é a porta de entrada para muita gente em mim.",
+        "As redes sociais vivem dentro de mim.",
+        "Ficar sem mim deixa muita gente desesperada.",
+        "Minha velocidade é medida em megabits por segundo.",
+        "Tenho uma parte escondida chamada \"deep web\".",
+        "Às vezes, fico \"fora do ar\".",
+        "Sou chamada de \"rede mundial\".",
+        "Meu nome começa com a letra I."
+      ]
+    },
+    {
+      "id": "tec-smartphone", "type": "coisa", "answer": "Smartphone (celular)", "aliases": ["smartphone", "celular", "telefone celular", "iphone", "telefone"],
+      "clues": [
+        "Sou um aparelho eletrônico.",
+        "Caibo no bolso.",
+        "Tenho tela sensível ao toque.",
+        "O iPhone, de 2007, me popularizou.",
+        "Android e iOS são os meus sistemas mais comuns.",
+        "Tiro fotos e faço vídeos.",
+        "Baixo aplicativos numa loja.",
+        "Preciso ser carregado quase todo dia.",
+        "Uso um chip de operadora.",
+        "Tenho GPS para mostrar o caminho.",
+        "Leio QR Codes, inclusive para entrar neste jogo.",
+        "O WhatsApp é um dos meus aplicativos mais usados.",
+        "Já substituí relógio, câmera, lanterna e despertador.",
+        "Steve Jobs apresentou um dos meus modelos mais famosos.",
+        "Posso ser desbloqueado pela digital ou pelo rosto.",
+        "Muita gente passa horas olhando para mim.",
+        "Meus avós tinham antena e teclas.",
+        "Faço ligações.",
+        "Meu nome vem do inglês e significa \"telefone inteligente\".",
+        "Meu nome em inglês começa com a letra S."
+      ]
+    },
+    {
+      "id": "tec-jobs", "type": "pessoa", "answer": "Steve Jobs", "aliases": ["steve jobs", "jobs"],
+      "clues": [
+        "Fui um empresário de tecnologia.",
+        "Fundei a Apple em 1976.",
+        "Comecei a empresa com Steve Wozniak, numa garagem.",
+        "Apresentei o iPhone em 2007.",
+        "Costumava usar blusa preta de gola alta e calça jeans.",
+        "Fui afastado da empresa que fundei, em 1985.",
+        "Voltei à Apple em 1997 e ajudei a salvá-la.",
+        "Fui um dos donos da Pixar.",
+        "Criei a empresa NeXT.",
+        "Morri em 2011.",
+        "Fiz um discurso famoso em Stanford: \"Stay hungry, stay foolish\".",
+        "Lancei o iPod e o iPad.",
+        "Fui adotado ainda bebê.",
+        "Ashton Kutcher e Michael Fassbender me interpretaram no cinema.",
+        "Nasci em São Francisco, em 1955.",
+        "O Macintosh foi lançado sob minha liderança, em 1984.",
+        "Era famoso pela frase \"só mais uma coisa\" nas apresentações.",
+        "Sou americano.",
+        "Meu primeiro nome é o mesmo do meu sócio.",
+        "Meu sobrenome começa com a letra J."
+      ]
+    },
+    {
+      "id": "tec-videogame", "type": "coisa", "answer": "Videogame", "aliases": ["videogame", "video game", "console", "game"],
+      "clues": [
+        "Sou um aparelho de diversão.",
+        "Costumo ser ligado na TV.",
+        "Uso controles, também chamados de joysticks.",
+        "O Atari foi um dos meus pioneiros famosos.",
+        "Mario é um dos meus personagens mais conhecidos.",
+        "PlayStation, Xbox e Nintendo são marcas minhas.",
+        "Pong foi um dos meus primeiros sucessos.",
+        "Fitas e cartuchos já foram as minhas mídias.",
+        "Hoje, muitos dos meus jogos são baixados pela internet.",
+        "Campeonatos com os meus jogos viraram \"e-sports\".",
+        "O Master System e o Mega Drive fizeram sucesso no Brasil.",
+        "Crianças disputavam a vez comigo nas locadoras.",
+        "Minecraft e jogos de futebol rodam em mim.",
+        "Tenho fases e chefões.",
+        "Posso ser portátil, como o Game Boy.",
+        "Em mim, dá para jogar online com os amigos.",
+        "Muitos pais pedem para os filhos largarem de mim.",
+        "Sou jogado com as mãos.",
+        "Meu nome junta \"vídeo\" e \"jogo\" em inglês.",
+        "Meu nome começa com a letra V."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "area": { "id": "cinema", "name": "Cinema & TV", "emoji": "🎬" },
+  "cards": [
+    {
+      "id": "cin-titanic", "type": "coisa", "answer": "Titanic", "aliases": ["titanic"],
+      "clues": [
+        "Sou um filme de 1997.",
+        "Fui dirigido por James Cameron.",
+        "Leonardo DiCaprio e Kate Winslet estrelam em mim.",
+        "Ganhei 11 Oscars.",
+        "Conto a história de um navio que afundou em 1912.",
+        "\"My Heart Will Go On\", de Celine Dion, é minha música-tema.",
+        "Meus protagonistas se chamam Jack e Rose.",
+        "Tenho uma cena famosa na proa do navio, com os braços abertos.",
+        "Um colar com um diamante azul aparece na minha história.",
+        "Fui por anos o filme de maior bilheteria da história.",
+        "Tenho mais de três horas de duração.",
+        "No final, muita gente acha que caberia mais um na porta flutuante.",
+        "Fui relançado em 3D em 2012.",
+        "Jack faz um famoso desenho de Rose.",
+        "Uma orquestra continua tocando enquanto o navio afunda.",
+        "Sou um romance em meio a uma tragédia.",
+        "Fui inspirado num naufrágio real no Atlântico Norte.",
+        "O vilão é o noivo rico de Rose.",
+        "Tenho o mesmo nome do navio.",
+        "Meu nome começa com a letra T."
+      ]
+    },
+    {
+      "id": "cin-chaves", "type": "pessoa", "answer": "Chaves", "aliases": ["chaves", "el chavo", "chavo"],
+      "clues": [
+        "Sou um personagem de TV.",
+        "Fui criado por Roberto Gómez Bolaños.",
+        "Sou mexicano.",
+        "Moro numa vila e muitas vezes me escondo num barril.",
+        "Adoro sanduíche de presunto.",
+        "No Brasil, fui exibido pelo SBT durante décadas.",
+        "Meu bordão: \"Foi sem querer querendo\".",
+        "Seu Madruga, Quico e Chiquinha são meus vizinhos.",
+        "Dona Florinda e o Professor Girafales também são da minha turma.",
+        "Sou um menino órfão de oito anos.",
+        "Uso boné xadrez e suspensórios.",
+        "\"Isso, isso, isso!\" é outra frase minha.",
+        "Quando fico nervoso, tenho \"piripaques\".",
+        "O Senhor Barriga cobra o aluguel na minha vila.",
+        "Fui para Acapulco num episódio famoso.",
+        "Ganhei um desenho animado com o meu nome.",
+        "Meu criador também viveu o Chapolin Colorado.",
+        "Meu programa estreou nos anos 1970.",
+        "Meu nome também é um objeto que abre portas.",
+        "Meu nome começa com a letra C."
+      ]
+    },
+    {
+      "id": "cin-hollywood", "type": "lugar", "answer": "Hollywood", "aliases": ["hollywood"],
+      "clues": [
+        "Sou um bairro famoso.",
+        "Fico em Los Angeles, na Califórnia.",
+        "Sou sinônimo da indústria do cinema americano.",
+        "Tenho um letreiro gigante numa colina com o meu nome.",
+        "Minha Calçada da Fama tem estrelas com nomes de artistas.",
+        "O teatro onde acontece a cerimônia do Oscar fica em mim.",
+        "O Chinese Theatre tem marcas de mãos de astros.",
+        "Meu letreiro originalmente terminava com \"land\".",
+        "Os primeiros estúdios vieram para cá no início do século 20.",
+        "Fico perto de Beverly Hills.",
+        "Muitos aspirantes a ator se mudam para cá.",
+        "O Boulevard que leva o meu nome vive cheio de turistas.",
+        "A Bollywood, na Índia, se inspirou no meu nome.",
+        "O sol e o clima ajudaram a atrair os estúdios para cá.",
+        "Estrelas como Marilyn Monroe fizeram a minha fama.",
+        "Fico nos Estados Unidos.",
+        "Sou chamado de \"meca do cinema\".",
+        "Meu nome em inglês fala de uma planta, o azevinho, e de um bosque.",
+        "Meu nome tem nove letras.",
+        "Meu nome começa com a letra H."
+      ]
+    },
+    {
+      "id": "cin-oscar", "type": "coisa", "answer": "Oscar", "aliases": ["oscar", "academy awards", "premio oscar"],
+      "clues": [
+        "Sou um prêmio.",
+        "Sou entregue pela Academia de Artes e Ciências Cinematográficas.",
+        "Minha estatueta é dourada.",
+        "Minha primeira cerimônia foi em 1929.",
+        "Fernanda Torres foi indicada a melhor atriz por \"Ainda Estou Aqui\".",
+        "\"Ainda Estou Aqui\" me ganhou como melhor filme internacional.",
+        "Na minha festa, alguém sempre diz: \"E o vencedor é…\".",
+        "Houve uma troca de envelope famosa em 2017, com \"La La Land\".",
+        "Ben-Hur, Titanic e O Senhor dos Anéis ganharam 11 de mim cada um.",
+        "Sou entregue em Los Angeles.",
+        "Walt Disney é a pessoa que mais me ganhou.",
+        "Minha estatueta representa um cavaleiro segurando uma espada.",
+        "Fernanda Montenegro foi indicada por \"Central do Brasil\".",
+        "Os artistas desfilam num tapete vermelho antes da minha festa.",
+        "Will Smith deu um tapa em Chris Rock numa das minhas cerimônias.",
+        "Tenho categorias como melhor filme, direção e atriz.",
+        "Sou o prêmio mais famoso do cinema.",
+        "Também sou um nome masculino comum.",
+        "Meu nome tem cinco letras.",
+        "Meu nome começa com a letra O."
+      ]
+    },
+    {
+      "id": "cin-harry", "type": "pessoa", "answer": "Harry Potter", "aliases": ["harry potter", "harry", "potter"],
+      "clues": [
+        "Sou um personagem de livros e filmes.",
+        "Fui criado pela escritora J.K. Rowling.",
+        "Sou um bruxo.",
+        "Tenho uma cicatriz em forma de raio na testa.",
+        "Estudei em Hogwarts.",
+        "Meus melhores amigos são Rony e Hermione.",
+        "Meu grande inimigo é Voldemort.",
+        "Uso óculos redondos.",
+        "Fui criado pelos tios e dormia num armário embaixo da escada.",
+        "Minha coruja se chama Edwiges.",
+        "Sou da casa Grifinória.",
+        "Jogo quadribol como apanhador.",
+        "Daniel Radcliffe me interpretou no cinema.",
+        "Meu primeiro livro foi lançado em 1997.",
+        "Tenho uma capa de invisibilidade.",
+        "Minha varinha tem uma pena de fênix no núcleo.",
+        "Meus pais, Lílian e Tiago, morreram quando eu era bebê.",
+        "Embarco na plataforma 9¾.",
+        "Sou chamado de \"o menino que sobreviveu\".",
+        "Meu nome começa com a letra H."
+      ]
+    }
+  ]
+}

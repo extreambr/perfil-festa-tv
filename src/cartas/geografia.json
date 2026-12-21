@@ -1,0 +1,130 @@
+{
+  "area": { "id": "geografia", "name": "Geografia", "emoji": "🌎" },
+  "cards": [
+    {
+      "id": "geo-egito", "type": "lugar", "answer": "Egito", "aliases": ["egito"],
+      "clues": [
+        "Fico no nordeste da África.",
+        "Minha capital é o Cairo.",
+        "O rio mais famoso que me atravessa é o Nilo.",
+        "Tenho pirâmides construídas há mais de 4 mil anos.",
+        "A Esfinge de Gizé está no meu território.",
+        "Faço fronteira com Israel, Líbia e Sudão.",
+        "O Canal de Suez passa por mim.",
+        "Sou banhado pelo Mar Mediterrâneo e pelo Mar Vermelho.",
+        "Grande parte do meu território é deserto.",
+        "Meus antigos governantes eram chamados de faraós.",
+        "Tutancâmon é um dos meus personagens mais famosos.",
+        "Minha língua oficial é o árabe.",
+        "Cleópatra foi uma das minhas rainhas.",
+        "Minha escrita antiga usava hieróglifos.",
+        "A península do Sinai faz parte de mim.",
+        "Minha moeda é a libra.",
+        "Alexandria é uma das minhas maiores cidades.",
+        "Múmias são uma das minhas marcas registradas.",
+        "Abriguei uma das civilizações mais antigas do mundo.",
+        "Meu nome começa com a letra E."
+      ]
+    },
+    {
+      "id": "geo-everest", "type": "lugar", "answer": "Monte Everest", "aliases": ["everest", "monte everest"],
+      "clues": [
+        "Sou o ponto mais alto da Terra acima do nível do mar.",
+        "Tenho cerca de 8.849 metros de altitude.",
+        "Fico na Cordilheira do Himalaia.",
+        "Estou na fronteira entre o Nepal e a China (Tibete).",
+        "Fui escalado pela primeira vez em 1953.",
+        "Edmund Hillary e Tenzing Norgay chegaram primeiro ao meu topo.",
+        "Os tibetanos me chamam de Chomolungma.",
+        "Os sherpas costumam guiar quem tenta me subir.",
+        "No meu topo, o ar tem cerca de um terço do oxigênio do nível do mar.",
+        "Meu nome homenageia um agrimensor britânico.",
+        "Há um acampamento-base aos meus pés muito visitado.",
+        "Muita gente leva cilindro de oxigênio para me encarar.",
+        "Minha \"zona da morte\" fica acima de 8 mil metros.",
+        "Sou coberto de neve e gelo o ano todo.",
+        "Tentar me escalar custa dezenas de milhares de dólares.",
+        "Em maio, formam-se filas de alpinistas na minha subida.",
+        "Sou uma montanha.",
+        "Fico na Ásia.",
+        "O K2 é o meu \"vice\" em altura.",
+        "Meu nome começa com a letra E."
+      ]
+    },
+    {
+      "id": "geo-amazonas", "type": "lugar", "answer": "Rio Amazonas", "aliases": ["amazonas", "rio amazonas"],
+      "clues": [
+        "Sou o rio com maior volume de água do mundo.",
+        "Nasço nos Andes, no Peru.",
+        "Deságuo no Oceano Atlântico.",
+        "Atravesso a maior floresta tropical do planeta.",
+        "No Brasil, antes de chegar perto de Manaus, sou chamado de Solimões.",
+        "Encontro o Rio Negro num fenômeno famoso: as águas não se misturam.",
+        "A pororoca acontece perto da minha foz.",
+        "O boto-cor-de-rosa vive nas minhas águas.",
+        "A Ilha de Marajó fica perto da minha foz.",
+        "Disputo com o Nilo o título de rio mais longo.",
+        "Santarém e Óbidos ficam nas minhas margens.",
+        "O pirarucu, um dos maiores peixes de água doce, vive em mim.",
+        "Recebo água de mais de mil afluentes.",
+        "Meu nome vem de guerreiras da mitologia grega.",
+        "O espanhol Francisco de Orellana me percorreu no século 16.",
+        "Em alguns trechos, tenho vários quilômetros de largura.",
+        "Nenhuma ponte me atravessa.",
+        "Sou um rio.",
+        "Dou nome a um estado brasileiro.",
+        "Meu nome começa com a letra A."
+      ]
+    },
+    {
+      "id": "geo-japao", "type": "lugar", "answer": "Japão", "aliases": ["japao"],
+      "clues": [
+        "Sou um país formado por milhares de ilhas.",
+        "Minha capital é Tóquio.",
+        "Fico no extremo leste da Ásia.",
+        "Minha bandeira é branca com um círculo vermelho.",
+        "Sou chamado de \"Terra do Sol Nascente\".",
+        "O Monte Fuji é meu símbolo.",
+        "Sushi e lámen são pratos típicos meus.",
+        "Meu chefe de Estado é um imperador.",
+        "Fui atingido por duas bombas atômicas em 1945.",
+        "Hiroshima e Nagasaki ficam em mim.",
+        "Meu trem-bala se chama Shinkansen.",
+        "Sou a terra natal do anime e do mangá.",
+        "Sofro muitos terremotos.",
+        "O Brasil tem a maior comunidade de descendentes meus fora do meu território.",
+        "Minha moeda é o iene.",
+        "As cerejeiras em flor (sakura) são muito celebradas aqui.",
+        "Nintendo, Sony e Toyota são empresas minhas.",
+        "Sediei Olimpíadas em 1964 e em 2021.",
+        "Samurais e gueixas fazem parte da minha história.",
+        "Meu nome começa com a letra J."
+      ]
+    },
+    {
+      "id": "geo-australia", "type": "lugar", "answer": "Austrália", "aliases": ["australia"],
+      "clues": [
+        "Sou ao mesmo tempo um país e um continente.",
+        "Minha capital é Camberra, e não Sydney.",
+        "O canguru é um dos meus símbolos.",
+        "O coala vive nas minhas florestas de eucalipto.",
+        "Sydney tem uma famosa Casa de Ópera.",
+        "A Grande Barreira de Coral fica na minha costa.",
+        "Fui colônia do Reino Unido.",
+        "Meus povos originários são os aborígenes.",
+        "Grande parte do meu interior é deserto, o \"outback\".",
+        "Aqui, o Natal acontece no verão.",
+        "Minha moeda leva o nome de dólar.",
+        "Uluru é uma enorme rocha sagrada no meu centro.",
+        "Fico na Oceania.",
+        "O ornitorrinco, mamífero que bota ovos, vive aqui.",
+        "Melbourne é uma das minhas maiores cidades.",
+        "Sediei as Olimpíadas de 2000.",
+        "O bumerangue é associado à minha cultura.",
+        "Estou entre o Oceano Índico e o Pacífico.",
+        "A Nova Zelândia é minha vizinha.",
+        "Meu nome começa com a letra A."
+      ]
+    }
+  ]
+}

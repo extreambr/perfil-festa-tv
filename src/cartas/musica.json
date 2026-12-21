@@ -1,0 +1,130 @@
+{
+  "area": { "id": "musica", "name": "Música", "emoji": "🎵" },
+  "cards": [
+    {
+      "id": "mus-mj", "type": "pessoa", "answer": "Michael Jackson", "aliases": ["michael jackson", "jackson"],
+      "clues": [
+        "Sou chamado de Rei do Pop.",
+        "Comecei criança, no grupo Jackson 5.",
+        "\"Thriller\" é o álbum mais vendido da história.",
+        "Fiquei famoso pelo passo moonwalk.",
+        "Usava uma luva branca com brilhos.",
+        "Gravei um clipe no Brasil, no Pelourinho e numa favela do Rio.",
+        "A música desse clipe brasileiro é \"They Don't Care About Us\".",
+        "Morri em 2009.",
+        "Meu rancho se chamava Neverland.",
+        "Fui casado com a filha de Elvis Presley.",
+        "\"Billie Jean\" e \"Beat It\" são sucessos meus.",
+        "Tive um chimpanzé chamado Bubbles.",
+        "Fui um dos autores de \"We Are the World\".",
+        "Nasci em Gary, nos Estados Unidos.",
+        "Tenho vários irmãos músicos, entre eles Janet.",
+        "O clipe de \"Thriller\" tem zumbis dançando.",
+        "Usava chapéu fedora em muitos shows.",
+        "Minha voz tinha um \"hee-hee\" característico.",
+        "Sou cantor e dançarino.",
+        "Meu nome começa com a letra M."
+      ]
+    },
+    {
+      "id": "mus-rc", "type": "pessoa", "answer": "Roberto Carlos", "aliases": ["roberto carlos"],
+      "clues": [
+        "Sou chamado de \"Rei\" da música brasileira.",
+        "Fui um dos líderes da Jovem Guarda.",
+        "Nasci em Cachoeiro de Itapemirim, no Espírito Santo.",
+        "Tenho um especial de fim de ano na TV há décadas.",
+        "Fiz muitas parcerias com Erasmo Carlos.",
+        "\"Detalhes\" e \"Emoções\" são canções minhas.",
+        "Costumo vestir azul e branco nos shows.",
+        "Jogo rosas para o público no fim do show.",
+        "Perdi parte de uma perna num acidente de trem na infância.",
+        "Gravei \"Como É Grande o Meu Amor Por Você\".",
+        "Tenho um cruzeiro anual que leva o meu nome.",
+        "Gravei discos em espanhol e fiz sucesso na América Latina.",
+        "Sou conhecido por manias, como evitar a cor marrom.",
+        "\"O Calhambeque\" foi um sucesso da minha juventude.",
+        "Estrelei filmes nos anos 60, como \"Em Ritmo de Aventura\".",
+        "Já vendi mais de 100 milhões de discos.",
+        "Canto \"Jesus Cristo\" com o público de braços erguidos.",
+        "Sou cantor e compositor.",
+        "Meu sobrenome também é um nome próprio.",
+        "Meu nome começa com a letra R."
+      ]
+    },
+    {
+      "id": "mus-violao", "type": "coisa", "answer": "Violão", "aliases": ["violao"],
+      "clues": [
+        "Sou um instrumento musical.",
+        "Tenho cordas.",
+        "Normalmente tenho seis cordas.",
+        "Meu corpo tem o formato parecido com um \"8\".",
+        "Tenho uma boca redonda no meio do corpo.",
+        "Sou tocado com os dedos ou com palheta.",
+        "Sou essencial na bossa nova.",
+        "João Gilberto me tocava de um jeito famoso.",
+        "Os acordes são feitos no meu braço, entre os trastes.",
+        "Sou feito principalmente de madeira.",
+        "Minhas cordas podem ser de náilon ou de aço.",
+        "Em vários países, me chamam de guitarra clássica.",
+        "Sou presença garantida em rodas de música e luaus.",
+        "Tenho tarraxas para afinar.",
+        "Meu \"irmão menor\" brasileiro é o cavaquinho.",
+        "Em geral, sou acústico e não preciso de amplificador.",
+        "Sertanejo e MPB me usam muito.",
+        "Fico apoiado no colo para ser tocado.",
+        "Sou da mesma família da guitarra elétrica.",
+        "Meu nome começa com a letra V."
+      ]
+    },
+    {
+      "id": "mus-samba", "type": "coisa", "answer": "Samba", "aliases": ["samba"],
+      "clues": [
+        "Sou um gênero musical.",
+        "Nasci no Brasil, com raízes africanas.",
+        "\"Pelo Telefone\", de 1916, é considerado meu primeiro registro gravado.",
+        "Sou a principal trilha sonora do Carnaval do Rio.",
+        "Pandeiro, surdo e tamborim me acompanham.",
+        "Tenho um dia nacional: 2 de dezembro.",
+        "Cartola, Noel Rosa e Beth Carvalho são grandes nomes meus.",
+        "O pagode é um dos meus \"filhos\".",
+        "Também sou uma dança.",
+        "A Bahia e o Rio de Janeiro disputam o meu berço.",
+        "Fui reconhecido como patrimônio cultural imaterial do Brasil.",
+        "Tia Ciata é uma das figuras históricas da minha origem.",
+        "Uma variação minha nasceu no Recôncavo Baiano e se dança em roda.",
+        "Zeca Pagodinho é um dos meus representantes.",
+        "Sou tocado em rodas com cerveja e feijoada.",
+        "Tenho variações como o \"enredo\" e o \"canção\".",
+        "O cavaquinho é presença certa comigo.",
+        "Escolas que levam o meu nome desfilam na Sapucaí.",
+        "Meu nome tem cinco letras.",
+        "Meu nome começa com a letra S."
+      ]
+    },
+    {
+      "id": "mus-rockinrio", "type": "coisa", "answer": "Rock in Rio", "aliases": ["rock in rio", "rock rio"],
+      "clues": [
+        "Sou um festival de música.",
+        "Minha primeira edição foi em 1985.",
+        "Fui criado pelo empresário Roberto Medina.",
+        "Nasci no Rio de Janeiro.",
+        "O Queen fez um show histórico na minha primeira edição.",
+        "Desde 2017, aconteço no Parque Olímpico, na Barra.",
+        "Minha área de shows se chama Cidade do Rock.",
+        "Já tive edições em Lisboa, Madri e Las Vegas.",
+        "Tenho roda-gigante e tirolesa na área do evento.",
+        "Meu palco principal se chama Palco Mundo.",
+        "Nem só de rock eu vivo: pop, sertanejo e funk já passaram por mim.",
+        "Minha primeira edição coincidiu com o fim da ditadura militar.",
+        "Meus ingressos costumam esgotar em pouco tempo.",
+        "Tenho um Palco Sunset, famoso por encontros de artistas.",
+        "O Iron Maiden já tocou em várias edições minhas.",
+        "Aconteço em vários dias, em dois fins de semana.",
+        "Recebo mais de 100 mil pessoas por dia.",
+        "Meu nome mistura inglês e português.",
+        "Meu nome tem o nome de uma cidade.",
+        "Meu nome começa com a letra R."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+:root {
+  --bg: #140c2e;
+  --bg2: #1e1442;
+  --card: #fff8e8;
+  --ink: #241a3d;
+  --primary: #ff4d8d;
+  --accent: #ffd23f;
+  --ok: #2fd27a;
+  --danger: #ff5a5f;
+  --text: #f6f2ff;
+  --muted: #a99fcc;
+  --line: rgba(255, 255, 255, .13);
+  --panel: rgba(255, 255, 255, .07);
+  --panel2: rgba(255, 255, 255, .12);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer; border: 1px solid var(--line); background: var(--panel2); border-radius: 12px; padding: 10px 14px;
+  touch-action: manipulation; transition: transform .06s, background .15s, filter .15s; user-select: none;
+}
+button:active { transform: scale(.96); }
+button.primary { background: var(--primary); border-color: transparent; color: #fff; font-weight: 700; }
+button.ok { background: var(--ok); border-color: transparent; color: #08311c; font-weight: 800; }
+button.bad { background: var(--danger); border-color: transparent; color: #fff; font-weight: 800; }
+button.ghost { background: transparent; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+input[type=text], select {
+  width: 100%; background: rgba(0, 0, 0, .3); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none; font-size: 17px;
+}
+input:focus, select:focus { border-color: var(--primary); }
+select option { background: var(--bg2); }
+.muted { color: var(--muted); }
+.hidden { display: none !important; }
+.row { display: flex; gap: 10px; align-items: center; }
+.grow { flex: 1; min-width: 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; background: var(--panel2); font-size: 14px; }
+.toast-wrap { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 999; pointer-events: none; width: max-content; max-width: 92vw; }
+.toast { background: #2d2257; border: 1px solid var(--line); padding: 11px 16px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); animation: tIn .25s ease; text-align: center; }
+@keyframes tIn { from { opacity: 0; transform: translateY(10px); } }

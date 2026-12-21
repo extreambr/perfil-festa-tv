@@ -1,0 +1,130 @@
+{
+  "area": { "id": "esportes", "name": "Esportes", "emoji": "⚽" },
+  "cards": [
+    {
+      "id": "esp-pele", "type": "pessoa", "answer": "Pelé", "aliases": ["pele", "edson arantes do nascimento", "rei pele"],
+      "clues": [
+        "Sou chamado de Rei do Futebol.",
+        "Meu nome de batismo é Edson Arantes do Nascimento.",
+        "Sou o único jogador tricampeão mundial: 1958, 1962 e 1970.",
+        "Joguei a maior parte da carreira no Santos.",
+        "Encerrei a carreira no New York Cosmos.",
+        "Nasci em Três Corações, Minas Gerais.",
+        "Vestia a camisa 10.",
+        "Marquei meu milésimo gol em 1969, no Maracanã.",
+        "Fui ministro do Esporte no Brasil.",
+        "Ganhei minha primeira Copa com apenas 17 anos.",
+        "Meu pai, Dondinho, também foi jogador.",
+        "Uma lei com o meu apelido mudou as regras do esporte no Brasil.",
+        "Morri em dezembro de 2022.",
+        "Fui eleito o Atleta do Século.",
+        "Meu velório foi na Vila Belmiro.",
+        "Atuei no filme \"Fuga para a Vitória\".",
+        "Diz a lenda que uma guerra na Nigéria parou para me ver jogar.",
+        "Pratico um esporte com bola nos pés.",
+        "Meu apelido tem apenas quatro letras.",
+        "Meu apelido começa com a letra P."
+      ]
+    },
+    {
+      "id": "esp-senna", "type": "pessoa", "answer": "Ayrton Senna", "aliases": ["senna", "ayrton senna", "ayrton"],
+      "clues": [
+        "Fui tricampeão mundial de Fórmula 1.",
+        "Fui campeão em 1988, 1990 e 1991.",
+        "Conquistei todos os meus títulos pela McLaren.",
+        "Morri num acidente em Ímola, em 1994.",
+        "Meu capacete era amarelo, verde e azul.",
+        "Tinha uma rivalidade famosa com Alain Prost.",
+        "Era considerado um mestre na chuva.",
+        "Nasci em São Paulo, em 1960.",
+        "O \"Tema da Vitória\" tocava nos domingos em que eu vencia.",
+        "Venci seis vezes o GP de Mônaco.",
+        "Corria pela Williams quando morri.",
+        "Comemorava agitando a bandeira do Brasil.",
+        "Um instituto com o meu nome apoia a educação de crianças.",
+        "Minha irmã se chama Viviane.",
+        "Estreei na Fórmula 1 pela Toleman, em 1984.",
+        "Venci em Interlagos pela primeira vez em 1991, com o câmbio travado.",
+        "Fiz 65 pole positions.",
+        "Pratico um esporte a motor.",
+        "Meu sobrenome tem cinco letras.",
+        "Meu primeiro nome começa com a letra A."
+      ]
+    },
+    {
+      "id": "esp-copa", "type": "coisa", "answer": "Copa do Mundo", "aliases": ["copa do mundo", "copa", "mundial", "copa do mundo fifa"],
+      "clues": [
+        "Sou o maior torneio de futebol entre seleções.",
+        "Aconteço a cada quatro anos.",
+        "Sou organizada pela FIFA.",
+        "Minha primeira edição foi em 1930, no Uruguai.",
+        "O Brasil é o país que mais me venceu: cinco vezes.",
+        "Fui disputada no Brasil em 1950 e em 2014.",
+        "O \"Maracanaço\" aconteceu numa das minhas edições.",
+        "Em 2014, houve o famoso 7 a 1.",
+        "Meu troféu atual é dourado e mostra duas figuras segurando o globo.",
+        "Meu troféu anterior se chamava Jules Rimet.",
+        "O Brasil ficou de vez com a Jules Rimet após o tri, em 1970.",
+        "Em 2022, fui disputada no Catar, no fim do ano.",
+        "A Argentina de Messi venceu minha edição de 2022.",
+        "Em 2026, tive 48 seleções pela primeira vez.",
+        "Miroslav Klose é o meu maior artilheiro.",
+        "Tenho um mascote diferente a cada edição.",
+        "Em 2026, fui sediada por três países da América do Norte.",
+        "Quando aconteço, muita gente pinta a rua de verde e amarelo.",
+        "Sou uma competição.",
+        "Meu nome começa com a letra C."
+      ]
+    },
+    {
+      "id": "esp-maracana", "type": "lugar", "answer": "Maracanã", "aliases": ["maracana", "estadio do maracana", "estadio jornalista mario filho"],
+      "clues": [
+        "Sou um estádio.",
+        "Fico no Rio de Janeiro.",
+        "Meu nome oficial homenageia o jornalista Mário Filho.",
+        "Fui inaugurado em 1950, para a Copa do Mundo.",
+        "Recebi a final de 1950, com a derrota do Brasil para o Uruguai.",
+        "Já recebi cerca de 200 mil pessoas num só jogo.",
+        "Pelé fez seu milésimo gol no meu gramado.",
+        "Recebi a final da Copa de 2014.",
+        "A abertura das Olimpíadas de 2016 foi em mim.",
+        "Sou a casa de Flamengo e Fluminense.",
+        "Meu nome vem de um rio e de uma ave, a ararinha maracanã.",
+        "Sou chamado de \"templo do futebol\".",
+        "Fui reformado para a Copa de 2014.",
+        "Tenho uma calçada da fama com os pés de craques.",
+        "Já recebi finais da Libertadores.",
+        "Fico na Zona Norte da cidade.",
+        "Shows de Frank Sinatra e Paul McCartney já me lotaram.",
+        "Sou um dos estádios mais famosos do mundo.",
+        "Meu nome tem oito letras.",
+        "Meu nome começa com a letra M."
+      ]
+    },
+    {
+      "id": "esp-basquete", "type": "coisa", "answer": "Basquete", "aliases": ["basquete", "basquetebol", "basketball", "basquetbol"],
+      "clues": [
+        "Sou um esporte coletivo.",
+        "Fui inventado em 1891 pelo professor James Naismith.",
+        "Nasci nos Estados Unidos.",
+        "Cada time tem cinco jogadores em quadra.",
+        "Minha cesta fica a 3,05 metros do chão.",
+        "Um arremesso de longe pode valer três pontos.",
+        "A NBA é a minha liga mais famosa.",
+        "Michael Jordan é uma das minhas lendas.",
+        "Oscar Schmidt, o \"Mão Santa\", brilhou em mim.",
+        "Hortência e Paula foram rainhas minhas no Brasil.",
+        "No começo, usavam cestos de pêssego como cesta.",
+        "O lance livre vale um ponto.",
+        "Jogadores altos têm vantagem em mim.",
+        "A \"enterrada\" é uma das minhas jogadas mais vistosas.",
+        "Minha bola é laranja.",
+        "Sou jogado numa quadra com tabelas.",
+        "O \"Dream Team\" de 1992 me representou nas Olimpíadas.",
+        "Uma partida da NBA tem quatro quartos de 12 minutos.",
+        "Não se pode andar com a bola sem quicá-la.",
+        "Meu nome começa com a letra B."
+      ]
+    }
+  ]
+}
