@@ -145,6 +145,21 @@ section:not(.hidden) { animation: up .35s ease; }
 .track .pawn { position: absolute; top: 50%; transform: translate(-50%, -50%); font-size: 20px; transition: left 1s ease; }
 .track .flag { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 13px; }
 
+.themebig { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; color: #fff; margin: 4px 0 6px; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.themebig .e { width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font-size: 32px; flex: none; }
+.themebig small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .2em; opacity: .9; }
+.themebig b { display: block; font-size: 22px; font-weight: 900; text-transform: uppercase; line-height: 1.05; }
+.themebig .t { margin-left: auto; text-align: right; font-size: 12px; font-weight: 800; }
+.themebig .t span { display: block; font-size: 24px; }
+.spotify { background: linear-gradient(160deg, rgba(30,215,96,.22), rgba(255,255,255,.05)); border-color: rgba(30,215,96,.45); }
+.sp-head { display: flex; gap: 12px; align-items: center; }
+.sp-head b { display: block; font-size: 16px; }
+.sp-head small { color: #cbbff5; }
+.sp-logo { width: 46px; height: 46px; border-radius: 50%; background: #1ed760; color: #08311c; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; flex: none; }
+.steps { margin: 12px 0 6px; padding-left: 22px; font-size: 14px; line-height: 1.5; }
+.steps li { margin: 4px 0; }
+.sp-btn { display: block; text-align: center; background: #1ed760; color: #08311c; font-weight: 900; font-size: 17px; padding: 14px; border-radius: 16px; text-decoration: none; margin-top: 10px; }
+.spmini { display: inline-flex; align-items: center; padding: 10px 14px; border-radius: 12px; background: #1ed760; color: #08311c; font-weight: 800; font-size: 13px; text-decoration: none; }
 .result { text-align: center; padding: 18px 6px 6px; }
 .flip { background: #fff8e8; color: #241a3d; border-radius: 24px; overflow: hidden; border: 5px solid; box-shadow: 0 16px 40px rgba(0,0,0,.5); animation: flipin .8s cubic-bezier(.3,1.3,.5,1); }
 @keyframes flipin { from { transform: perspective(800px) rotateY(100deg) scale(.8); opacity: 0; } }
@@ -152,3 +167,5 @@ section:not(.hidden) { animation: up .35s ease; }
 .flip .an { font-size: 32px; font-weight: 900; padding: 22px 12px; }
 .who { font-size: 18px; font-weight: 900; margin: 16px 0 4px; }
 .trophy { font-size: 80px; animation: pop .6s cubic-bezier(.2,1.6,.5,1); }
+#onStatus b { font-size: 14px; color: #fff; }
+#onStatus b.n { font-size: 17px; color: #ffd23f; }

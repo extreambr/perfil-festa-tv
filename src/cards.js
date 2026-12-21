@@ -109,11 +109,13 @@ function loadDeck(dataDir) {
   const extraDir = path.join(dataDir, 'cartas-extras');
   try { fs.mkdirSync(extraDir, { recursive: true }); } catch (e) { /* nada */ }
   const ex = readDir(extraDir, true);
+  const onlineDir = path.join(dataDir, 'cartas-online');
+  const on = readDir(onlineDir, true);
   const areas = [...base.areas];
-  for (const a of ex.areas) if (!areas.some(x => x.id === a.id)) areas.push(a);
+  for (const a of [...on.areas, ...ex.areas]) if (!areas.some(x => x.id === a.id)) areas.push(a);
   const seen = new Set();
-  const cards = [...ex.cards.reverse(), ...base.cards].filter(c => (seen.has(c.id) ? false : seen.add(c.id)));
-  return { areas, cards, extraDir, extraFiles: ex.files };
+  const cards = [...on.cards, ...ex.cards.reverse(), ...base.cards].filter(c => (seen.has(c.id) ? false : seen.add(c.id)));
+  return { areas, cards, extraDir, extraFiles: ex.files, onlineDir, onlineCount: on.cards.length };
 }
 
 module.exports = { loadDeck, parseDecks, matches, simplify, TYPES, LEVELS };

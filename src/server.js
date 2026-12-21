@@ -8,6 +8,7 @@ const crypto = require('crypto');
 const { Server } = require('socket.io');
 const QRCode = require('qrcode');
 const { Store } = require('./store');
+const { syncOnline } = require('./online');
 const { loadDeck, parseDecks, matches, simplify, TYPES, LEVELS } = require('./cards');
 
 const uid = () => crypto.randomBytes(6).toString('hex');
@@ -57,6 +58,28 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
   const LEVEL_SETS = { facil: ['facil'], medio: ['facil', 'medio'], dificil: ['medio', 'dificil'], todas: ['facil', 'medio', 'dificil'] };
   const levelOk = (c) => (LEVEL_SETS[S().difficulty] || LEVEL_SETS.todas).includes(c.difficulty || 'medio');
   console.log(`Baralho: ${deck.cards.length} cartas em ${deck.areas.length} áreas`);
+
+  // ---------- Cartas online (pasta pública) ----------
+  const ON = { syncing: false, at: D.onlineAt || null, files: D.onlineFiles || [], error: null };
+  async function syncCards() {
+    if (!S().cardsUrl || ON.syncing) return ON;
+    ON.syncing = true; ON.error = null; broadcast();
+    try {
+      const r = await syncOnline(S().cardsUrl, deck.onlineDir);
+      ON.files = r.files; ON.at = Date.now();
+      if (!r.total) { const bad = r.files.find(f => f.error); ON.error = bad ? `${bad.name}: ${bad.error}` : 'Nenhum arquivo de cartas válido na pasta.'; }
+      D.onlineAt = ON.at; D.onlineFiles = ON.files; store.save();
+      deck = loadDeck(dataDir);
+      console.log(`Cartas online: ${r.total} cartas de ${r.files.length} arquivo(s)`);
+    } catch (e) {
+      ON.error = e.message;
+      console.error('Cartas online:', e.message);
+    }
+    ON.syncing = false;
+    broadcast();
+    return ON;
+  }
+  setTimeout(syncCards, 1500); // ao abrir o app, busca as cartas novas
   const token = uid() + uid();
 
   // ---------- Estado ----------
@@ -382,6 +405,7 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
       settings: S(), hostId: G.hostId, message: G.message, endsAt: G.endsAt,
       areas: deck.areas.map(a => ({ ...a, count: counts[a.id] || 0 })), deckSize: deck.cards.length, levelCounts: lv,
       playableCount: deck.cards.filter(levelOk).length, extraFiles: deck.extraFiles, avatars: AVATARS,
+      online: { url: S().cardsUrl, syncing: ON.syncing, at: ON.at, files: ON.files, error: ON.error, count: deck.onlineCount },
       players: [...P.values()].sort((a, b) => a.joinedAt - b.joinedAt).map(p => ({ id: p.id, name: p.name, avatar: p.avatar, color: p.color, areas: p.areas, teamId: p.teamId, online: p.online, stats: p.stats })),
       teams: G.teams.map(t => ({ id: t.id, name: t.name, emoji: t.emoji, color: t.color, members: t.members, score: t.score, extra: t.extra, solo: t.solo })),
       round: R ? {
@@ -573,6 +597,7 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
       if (['facil', 'medio', 'dificil', 'todas'].includes(patch.difficulty)) s.difficulty = patch.difficulty;
       if (patch.turnSeconds !== undefined) s.turnSeconds = Math.max(0, Math.min(300, patch.turnSeconds | 0));
       if (patch.specials !== undefined) s.specials = !!patch.specials;
+      if (patch.sfx !== undefined) s.sfx = !!patch.sfx;
       if (patch.showClueOnTV !== undefined) s.showClueOnTV = !!patch.showClueOnTV;
       store.save();
       broadcast();
@@ -648,6 +673,25 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
       deck = loadDeck(dataDir);
       broadcast();
       reply(cb);
+    });
+    socket.on('host:cardsUrl', async (url, cb) => {
+      if (!isHost()) return reply(cb, 'Só o anfitrião muda a pasta de cartas.');
+      url = String(url || '').trim().slice(0, 500);
+      if (url && !/^https?:\/\//i.test(url)) return reply(cb, 'Cole o link completo, começando com https://');
+      S().cardsUrl = url;
+      store.save();
+      if (!url) {
+        try { for (const f of fs.readdirSync(deck.onlineDir)) if (f.endsWith('.json')) fs.unlinkSync(path.join(deck.onlineDir, f)); } catch (e) { /* nada */ }
+        ON.files = []; ON.error = null; D.onlineFiles = []; deck = loadDeck(dataDir); broadcast(); return reply(cb);
+      }
+      const r = await syncCards();
+      if (typeof cb === 'function') cb(r.error ? { error: r.error } : { ok: true });
+    });
+    socket.on('host:syncCards', async (cb) => {
+      if (!isHost()) return reply(cb, 'Só o anfitrião atualiza as cartas.');
+      if (!S().cardsUrl) return reply(cb, 'Cole primeiro o link da pasta de cartas.');
+      const r = await syncCards();
+      if (typeof cb === 'function') cb(r.error ? { error: r.error } : { ok: true });
     });
     socket.on('host:transfer', (pid, cb) => {
       if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.');

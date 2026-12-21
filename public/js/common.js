@@ -41,9 +41,11 @@ const LEVELS = {
 };
 const CARD_LEVEL = { facil: '🟢 Fácil', medio: '🟡 Médio', dificil: '🔴 Difícil' };
 const DURATIONS = [
-  { goal: 80, icon: '⚡', name: 'Rápida' },
-  { goal: 150, icon: '🎲', name: 'Normal' },
-  { goal: 250, icon: '🍿', name: 'Longa' },
-  { goal: 400, icon: '🏆', name: 'Maratona' },
+  { goal: 80, icon: '⚡', name: 'Curta', desc: 'umas 8 cartas' },
+  { goal: 150, icon: '🎲', name: 'Média', desc: 'umas 15 cartas' },
+  { goal: 250, icon: '🍿', name: 'Longa', desc: 'umas 25 cartas' },
 ];
+// cor de cada tema (área), para destacar no telão e no celular
+const AREA_COLORS = ['#ff4d8d', '#3d8bff', '#22c37a', '#ff8a3d', '#a66bff', '#00b8c4', '#e0a800', '#ef5350', '#7cb342', '#8d6e63', '#5c6bc0', '#ec407a'];
+function areaColor(st, id) { const i = (st.areas || []).findIndex(a => a.id === id); return AREA_COLORS[(i < 0 ? 0 : i) % AREA_COLORS.length]; }
 const durationOf = (goal) => DURATIONS.find(d => d.goal === goal) || { icon: '🎯', name: 'Personalizada', goal };

@@ -28,6 +28,7 @@ socket.on('fx', (f) => onFx(f));
 // ---------- Sons (gerados na hora) ----------
 let AC = null;
 function beep(notes) {
+  if (ST && ST.settings && ST.settings.sfx === false) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     if (AC.state === 'suspended') AC.resume();
@@ -209,7 +210,10 @@ function renderCard(st) {
 
   $('#typeBadge').style.background = `linear-gradient(135deg, ${color}, ${color}bb)`;
   $('#typeBadge').innerHTML = `<span class="ic">${TYPE_ICON[R.type] || '❓'}</span><span><small>EU SOU UM${R.type === 'pessoa' || R.type === 'coisa' ? 'A' : ''}</small>${esc((TYPE_NAME[R.type] || '').toUpperCase())}</span>`;
-  $('#tags').innerHTML = `<span class="tag">${esc(area.emoji || '')} ${esc(area.name || '')}</span>${R.difficulty ? `<span class="tag">${CARD_LEVEL[R.difficulty] || ''}</span>` : ''}`;
+  const ac = areaColor(st, R.area);
+  $('#areaBadge').style.background = `linear-gradient(135deg, ${ac}, ${ac}aa)`;
+  $('#areaBadge').innerHTML = `<span class="ic">${esc(area.emoji || '⭐')}</span><span><small>TEMA</small><b>${esc(area.name || '')}</b></span>`;
+  $('#tags').innerHTML = R.difficulty ? `<span class="tag">${CARD_LEVEL[R.difficulty] || ''}</span>` : '';
   $('#readerTag').innerHTML = `<span class="av" style="background:${reader.color || '#555'}40">${esc(reader.avatar || '📖')}</span><div><small>📖 Leitor${R.readerOnline ? '' : ' (desconectado)'}</small><b>${esc(reader.name || '')}${rt && !rt.solo ? ` • ${esc(rt.emoji)}` : ''}</b></div>`;
   const w = R.state === 'pick' ? Math.max(1, R.worth - 1) : R.worth;
   $('#worth').textContent = w;
@@ -288,7 +292,10 @@ function renderReveal(st) {
   $('#fcHead').style.background = color;
   $('#fcHead').innerHTML = `<span class="ic">${TYPE_ICON[L.type] || '❓'}</span>${esc((TYPE_PHRASE[L.type] || '').toUpperCase())}`;
   $('#fcAnswer').textContent = L.answer || '';
-  $('#fcFoot').textContent = `${area.emoji || ''} ${area.name || ''}${L.difficulty ? ' • ' + (CARD_LEVEL[L.difficulty] || '') : ''}`;
+  const ac = areaColor(st, L.area);
+  $('#fcArea').style.background = ac;
+  $('#fcArea').textContent = `${area.emoji || ''} ${area.name || ''}`;
+  $('#fcFoot').textContent = L.difficulty ? (CARD_LEVEL[L.difficulty] || '') : '';
   $('#rvWho').innerHTML = w
     ? `<span style="color:${w.color}">${esc(w.emoji)} ${esc(w.name)}</span> acertou!<small>com ${L.cluesUsed} dica${L.cluesUsed === 1 ? '' : 's'} • +${L.pts} pontos</small>`
     : `😶 ${L.skipped ? 'Carta pulada' : 'Ninguém acertou'}<small>Bora para a próxima!</small>`;

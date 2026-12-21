@@ -8,7 +8,7 @@ Funciona igual ao Karaokê Festa: o app roda sozinho na TV (Fire TV / Android TV
 2. Cada pessoa lê o QR Code, escolhe um bichinho, digita o nome e marca as **áreas de interesse** (Geografia, História, Esportes, Música, Cinema & TV, Ciência & Natureza, Brasil & Cultura, Comida & Bebida, Tecnologia). Quem não marcar nenhuma joga com todas.
 3. Quem entrou primeiro vira o **anfitrião** (👑) e escolhe as regras no celular:
    - **Modo:** Individual, Duplas ou Grupos (de 2 a 8 grupos).
-   - **Duração:** Rápida (80 pontos), Normal (150), Longa (250) ou Maratona (400).
+   - **Duração:** Curta (80 pontos), Média (150) ou Longa (250).
    - **Dificuldade:** 🟢 Fácil (só cartas fáceis), 🟡 Médio (fáceis e médias), 🔴 Difícil (médias e difíceis) ou 🌈 Todas.
    - **Tempo por vez** (ou sem limite), **dicas especiais** e se as dicas aparecem no telão.
 4. O anfitrião toca em **Sortear times e começar**. O sistema embaralha os jogadores, monta os times e mostra no telão. Dá para sortear de novo antes de começar.
@@ -29,6 +29,12 @@ Funciona igual ao Karaokê Festa: o app roda sozinho na TV (Fire TV / Android TV
 - Se a pessoa abrir em outro navegador, basta entrar com o **mesmo nome**: ela recupera o lugar, o time e os pontos.
 - Se o leitor sair, o anfitrião passa a poder confirmar os palpites (sem ver a resposta) ou pular a carta.
 - Quem entra no meio do jogo vai para o time com menos gente (no modo individual, entra jogando sozinho).
+
+### Música do Spotify na TV
+1. Na TV, instale o app **Spotify** (pela loja da Amazon) e entre na conta uma vez.
+2. Abra o Perfil Festa normalmente.
+3. No celular, abra o Spotify, dê play e toque no ícone de **dispositivos** (embaixo do player). Escolha a TV / Fire TV.
+A música toca por trás do jogo e é controlada pelo celular. Se quiser ouvir só a música, desligue **🔊 Efeitos sonoros na TV** nas regras. O anfitrião tem um atalho "Abrir o Spotify" no celular.
 
 ### Controle remoto da TV
 - **OK** ou **Menu** abre o menu: pular carta, próxima carta, encerrar o jogo e voltar às regras.
@@ -55,13 +61,23 @@ npm start
 ```
 Aparecem dois endereços: abra o do **telão** no navegador do PC e leia o QR Code com o celular (no mesmo Wi-Fi). Se o celular não abrir, libere a porta 3457 no firewall do Windows, como no Karaokê.
 
-## Adicionar cartas (pelo celular, sem atualizar o app)
-1. Peça as cartas a uma IA usando o texto de `modelos/PROMPT-para-IA.md` junto com o arquivo `modelos/modelo-cartas.json`.
-2. Salve a resposta como um arquivo `.json`.
-3. No celular do anfitrião, na sala de espera, vá em **🃏 Baralho > Enviar arquivo de cartas**. O jogo mostra quantas cartas entraram e quais foram ignoradas.
-4. As cartas ficam guardadas na TV (também depois de atualizar o app). Para apagar, toque no 🗑️ ao lado do arquivo.
+## Adicionar cartas (pasta pública no Google Drive)
+A TV busca cartas extras numa pasta pública. Não precisa atualizar o app.
 
-Se a área do arquivo tiver o mesmo nome de uma que já existe (por exemplo, "Música"), as cartas entram nela. O modelo também pode ser baixado pelo celular, pelo link "Baixe o modelo" na mesma tela.
+**Montar a pasta (uma vez)**
+1. No Google Drive, crie uma pasta, por exemplo "Cartas Perfil Festa".
+2. Clique com o botão direito na pasta > **Compartilhar** > em "Acesso geral", escolha **Qualquer pessoa com o link** (Leitor) > **Copiar link**.
+3. No celular do anfitrião, na sala de espera, vá em **🃏 Baralho > Pasta de cartas online**, cole o link e toque em **💾 Salvar e buscar**. A TV guarda o link.
+
+**Colocar cartas novas**
+1. Peça as cartas a uma IA com o texto de `modelos/PROMPT-para-IA.md` e o arquivo `modelos/modelo-cartas.json`.
+2. Salve a resposta como `.json` (por exemplo `novelas.json`) e envie para a pasta do Drive. Pode ter quantos arquivos quiser, um por tema.
+3. A TV baixa tudo sozinha quando o app abre. Para buscar na hora, toque em **🔄 Atualizar** no celular do anfitrião. A tela mostra quantas cartas vieram de cada arquivo e os erros, se houver.
+4. Para tirar cartas, apague o arquivo da pasta e toque em 🔄 Atualizar.
+
+A TV guarda uma cópia: sem internet, o jogo usa as cartas da última busca. Também funciona com um link de pasta do GitHub (`github.com/<conta>/<repositório>/tree/main/<pasta>`) ou com o link direto de um único arquivo `.json`.
+
+Se a área do arquivo tiver o mesmo nome de uma que já existe (por exemplo, "Música"), as cartas entram nela.
 
 Formato de cada carta: `tipo` (pessoa, lugar, coisa ou ano), `dificuldade` (facil, medio ou dificil), `resposta`, `outras_respostas` (outros jeitos de escrever que valem no palpite digitado) e 20 `dicas` em primeira pessoa. Cartas com menos de 10 dicas são ignoradas.
 

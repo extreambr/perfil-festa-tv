@@ -8,6 +8,8 @@ const DEFAULTS = {
     groups: 2, // quantidade de grupos no modo grupos
     goal: 150, // pontos para vencer
     difficulty: 'todas', // facil | medio | dificil | todas
+    sfx: true, // efeitos sonoros no telão
+    cardsUrl: 'https://drive.google.com/drive/folders/1QCXyLVa5qroHJAa6b3bLtl6k5kYaZqdl', // pasta pública com cartas extras (Google Drive ou GitHub)
     turnSeconds: 45, // 0 = sem limite
     specials: true, // dicas especiais (perca a vez / palpite a qualquer hora)
     showClueOnTV: true, // mostra o texto da dica no telão e nos celulares

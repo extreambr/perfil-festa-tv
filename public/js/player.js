@@ -75,7 +75,7 @@ $('#editMe').onclick = () => { editing = true; if (ST && ST.me) { $('#name').val
 
 // ---------- Anfitrião: regras ----------
 const TIMES = [[0, '∞', 'sem limite'], [30, '30s', 'rápido'], [45, '45s', 'normal'], [60, '60s', 'calmo']];
-$('#durSeg').innerHTML = DURATIONS.map(d => `<button type="button" data-goal="${d.goal}"><span class="i">${d.icon}</span>${d.name}<small>${d.goal} pts</small></button>`).join('');
+$('#durSeg').innerHTML = DURATIONS.map(d => `<button type="button" data-goal="${d.goal}"><span class="i">${d.icon}</span>${d.name}<small>${d.goal} pontos</small></button>`).join('');
 $('#lvlSeg').innerHTML = ['facil', 'medio', 'dificil', 'todas'].map(k => `<button type="button" data-lvl="${k}"><span class="i">${LEVELS[k].icon}</span>${LEVELS[k].name}</button>`).join('');
 $('#timeSeg').innerHTML = TIMES.map(t => `<button type="button" data-t="${t[0]}"><span class="i" style="font-size:20px">${t[1]}</span><small>${t[2]}</small></button>`).join('');
 $('#modeSeg').addEventListener('click', (e) => { const b = e.target.closest('button[data-mode]'); if (b) emit('host:settings', { mode: b.dataset.mode }); });
@@ -86,6 +86,9 @@ $('#gMinus').onclick = () => emit('host:settings', { groups: (ST.settings.groups
 $('#gPlus').onclick = () => emit('host:settings', { groups: (ST.settings.groups | 0) + 1 });
 $('#specials').onchange = (e) => emit('host:settings', { specials: e.target.checked });
 $('#showClue').onchange = (e) => emit('host:settings', { showClueOnTV: e.target.checked });
+$('#sfx').onchange = (e) => emit('host:settings', { sfx: e.target.checked });
+// abre o app do Spotify; se não abrir (iPhone sem o app, navegador que bloqueia), cai no site
+for (const a of [$('#spOpen'), $('#hMusic')]) a.addEventListener('click', () => { const t = Date.now(); setTimeout(() => { if (!document.hidden && Date.now() - t < 2500) location.href = 'https://open.spotify.com/'; }, 1500); });
 $('#startBtn').onclick = async () => { $('#startErr').textContent = ''; const r = await emit('host:start'); if (r.error) $('#startErr').textContent = r.error; };
 $('#goBtn').onclick = () => emit('host:go');
 $('#reshuffle').onclick = () => emit('host:start');
@@ -97,22 +100,30 @@ $('#hNext').onclick = () => emit('host:next');
 $('#hEnd').onclick = () => { if (confirm('Encerrar o jogo agora e mostrar o placar final?')) emit('host:end'); };
 $('#hLobby').onclick = () => { if (confirm('Voltar às regras? A partida atual termina.')) emit('host:lobby'); };
 
-// envio de cartas (arquivo .json)
-$('#deckFile').addEventListener('change', async (e) => {
-  const f = e.target.files && e.target.files[0];
-  e.target.value = '';
-  if (!f) return;
-  if (f.size > 5 * 1024 * 1024) { toast('Arquivo grande demais (máximo 5 MB).'); return; }
-  const text = await f.text();
-  const r = await emit('host:uploadDeck', { text, name: f.name });
-  const box = $('#deckRes');
-  if (r.ok) {
-    box.innerHTML = `✅ <b style="font-size:16px">${r.added} cartas adicionadas</b><br>${r.areas.map(esc).join(' • ')}`
-      + (r.skipped ? `<br><span style="color:#ff9b9e">⚠️ ${r.skipped} carta(s) ignorada(s):</span><br><small>${r.errors.map(esc).join('<br>')}</small>` : '');
-    vibrate(60);
-  } else box.innerHTML = `❌ ${esc(r.error || 'Não foi possível ler o arquivo.')}`;
+// cartas online (pasta pública)
+$('#saveUrl').onclick = async () => {
+  const r = await emit('host:cardsUrl', $('#cardsUrl').value.trim());
+  delete $('#cardsUrl').dataset.touched;
+  if (r.ok) { toast('✅ Cartas atualizadas!'); vibrate(60); }
+};
+$('#syncBtn').onclick = async () => { const r = await emit('host:syncCards'); if (r.ok) { toast('✅ Cartas atualizadas!'); vibrate(60); } };
+function renderOnline(st) {
+  const on = st.online || {};
+  const inp = $('#cardsUrl');
+  if (document.activeElement !== inp && !inp.dataset.touched) inp.value = on.url || '';
+  $('#syncBtn').disabled = !on.url || on.syncing;
+  $('#saveUrl').disabled = !!on.syncing;
+  $('#saveUrl').textContent = on.syncing ? '⏳ Buscando…' : '💾 Salvar e buscar';
+  const box = $('#onStatus');
+  if (!on.url) { box.classList.add('hidden'); return; }
+  const when = on.at ? new Date(on.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+  let html = on.syncing ? '⏳ Buscando as cartas na pasta…' : on.error ? `❌ ${esc(on.error)}` : `✅ <b class="n">${on.count || 0} cartas online</b>${when ? ` <small class="muted">• atualizado ${when}</small>` : ''}`;
+  if (on.error && on.count) html += `<br><small class="muted">Usando a última cópia salva (${on.count} cartas).</small>`;
+  for (const f of on.files || []) html += `<br>${f.error ? '⚠️' : '📄'} <b>${esc(f.name)}</b>: ${f.error ? `<span style="color:#ff9b9e">${esc(f.error)}</span>` : `${f.count} cartas • ${f.areas.map(esc).join(', ')}${f.skipped ? ` <small style="color:#ff9b9e">(${f.skipped} ignorada${f.skipped > 1 ? 's' : ''})</small>` : ''}`}`;
+  box.innerHTML = html;
   box.classList.remove('hidden');
-});
+}
+$('#cardsUrl').addEventListener('input', (e) => { e.target.dataset.touched = '1'; });
 $('#deckList').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-del]');
   if (b && confirm('Remover este arquivo de cartas?')) emit('host:deleteDeck', b.dataset.del);
@@ -237,11 +248,13 @@ function renderLobby(st) {
     $('#lvlInfo').textContent = `${(LEVELS[s.difficulty] || LEVELS.todas).desc} • ${st.playableCount} cartas disponíveis`;
     $('#specials').checked = !!s.specials;
     $('#showClue').checked = !!s.showClueOnTV;
+    $('#sfx').checked = s.sfx !== false;
     $('#deckN').textContent = st.deckSize;
     const lc = st.levelCounts || {};
     $('#deckLvls').innerHTML = `<span class="chip">🟢 ${lc.facil || 0} fáceis</span><span class="chip">🟡 ${lc.medio || 0} médias</span><span class="chip">🔴 ${lc.dificil || 0} difíceis</span>`;
+    renderOnline(st);
     $('#deckList').innerHTML = (st.extraFiles || []).length
-      ? '<span class="lbl">Cartas enviadas por você</span>' + st.extraFiles.map(f => `<div class="deck"><span style="font-size:22px">📄</span><div class="grow"><b>${esc(f.areas.join(', ') || f.file)}</b><small>${f.count} cartas</small></div><button class="ghost" data-del="${esc(f.file)}" type="button">🗑️</button></div>`).join('')
+      ? '<span class="lbl">Cartas enviadas antes pelo celular</span>' + st.extraFiles.map(f => `<div class="deck"><span style="font-size:22px">📄</span><div class="grow"><b>${esc(f.areas.join(', ') || f.file)}</b><small>${f.count} cartas</small></div><button class="ghost" data-del="${esc(f.file)}" type="button">🗑️</button></div>`).join('')
       : '';
   }
   const online = st.players.filter(p => p.online);
@@ -285,7 +298,10 @@ function renderGame(st) {
   else if (R.state === 'pause') { e = '🚫'; t = 'Perca a vez!'; }
   else if (myTeamReads && myTeam && !myTeam.solo) { e = '🤐'; t = 'Seu time lê esta carta: só torcer'; }
   else { e = '👀'; t = cur ? `Vez de ${esc(teamLabel(cur))}` : 'Aguardando…'; }
-  $('#banner').innerHTML = `<span class="e">${e}</span>${t}<small>${TYPE_ICON[R.type] || ''} ${esc(TYPE_PHRASE[R.type] || '')} • ${esc(area.emoji || '')} ${esc(area.name || '')} • 📖 ${esc(reader.avatar || '')} ${esc(reader.name || '')}</small>`;
+  const ac = areaColor(st, R.area);
+  $('#banner').innerHTML = `<span class="e">${e}</span>${t}<small>📖 Leitor: ${esc(reader.avatar || '')} ${esc(reader.name || '')}</small>`;
+  $('#theme1').style.background = `linear-gradient(135deg, ${ac}, ${ac}99)`;
+  $('#theme1').innerHTML = `<span class="e">${esc(area.emoji || '⭐')}</span><div><small>TEMA</small><b>${esc(area.name || '')}</b></div><div class="t"><span>${TYPE_ICON[R.type] || ''}</span>${esc((TYPE_NAME[R.type] || '').toUpperCase())}</div>`;
   $('#banner').classList.toggle('mine', myTurn || iRead);
   $('#banner').style.background = iRead ? `linear-gradient(135deg, ${color}, ${color}88)` : (cur ? `linear-gradient(135deg, ${cur.color}cc, ${cur.color}44)` : '');
 
@@ -305,7 +321,7 @@ function renderGame(st) {
     cx.style.borderColor = color;
     cx.innerHTML = `<div class="hd" style="background:${color}"><span class="ti"><span>${TYPE_ICON[c.type] || ''}</span>${esc(TYPE_PHRASE[c.type] || '').toUpperCase()}</span><span>${esc(area.emoji || '')}</span></div>`
       + `<div class="ans ${showAnswer ? '' : 'hid'}"><small>${showAnswer ? 'RESPOSTA • toque para esconder' : '👆 TOQUE PARA VER A RESPOSTA'}</small>${esc(c.answer)}</div>`
-      + `<div class="meta">${esc(area.name || '')}${R.difficulty ? ' • ' + (CARD_LEVEL[R.difficulty] || '') : ''}${R.state === 'pick' ? ` • ${esc(teamLabel(cur))} escolhendo…` : ''}</div>`
+      + `<div class="meta">${R.difficulty ? '' : ''}${esc(area.emoji || '')} ${esc(area.name || '')}${R.difficulty ? ' • ' + (CARD_LEVEL[R.difficulty] || '') : ''}${R.state === 'pick' ? ` • ${esc(teamLabel(cur))} escolhendo…` : ''}</div>`
       + c.slots.map(s => `<div class="cl ${s.revealed ? 'done' : ''} ${R.current === s.n ? 'now' : ''} ${s.kind !== 'clue' ? 'sp' : ''}"><b>${s.n}</b><span>${s.kind === 'clue' ? esc(s.text) : SPECIAL[s.kind].icon + ' ' + SPECIAL[s.kind].title}</span></div>`).join('');
   }
 

@@ -36,10 +36,12 @@ Formato da resposta:
 ## Depois que a IA responder
 1. Copie o JSON, cole no Bloco de Notas e salve como `novelas.json`. Em "Tipo", escolha "Todos os arquivos" e, em "Codificação", escolha UTF-8.
    - Se a IA oferecer um arquivo para baixar, use o arquivo direto.
-2. No celular do anfitrião, abra a sala de espera do jogo, vá em **🃏 Baralho > Enviar arquivo de cartas** e escolha o arquivo.
-3. O jogo mostra quantas cartas entraram e avisa se alguma foi ignorada (por exemplo, por ter menos de 10 dicas ou não ter resposta).
+2. Envie o arquivo para a **pasta de cartas** no Google Drive (a mesma pasta cujo link está no jogo).
+3. Na TV, as cartas novas entram sozinhas na próxima vez que o app abrir. Para puxar na hora, toque em **🔄 Atualizar** no celular do anfitrião (sala de espera > 🃏 Baralho).
+4. O jogo mostra quantas cartas vieram de cada arquivo e avisa se algum arquivo ou carta foi ignorado.
 
 Dicas:
 - Peça uma área por vez. Para ter mais cartas no mesmo tema, peça "mais 30 cartas de [tema], sem repetir estas: [lista de respostas]".
 - O jogo aceita o texto com as marcações ```json que algumas IAs colocam em volta. Não precisa apagar.
-- As cartas enviadas ficam guardadas na TV, inclusive depois de atualizar o app. Para apagar, use o 🗑️ ao lado do arquivo, na mesma tela.
+- Para tirar cartas do jogo, apague o arquivo da pasta do Drive e toque em 🔄 Atualizar.
+- A TV guarda uma cópia das cartas: se estiver sem internet, o jogo usa a última cópia baixada.
