@@ -355,6 +355,7 @@ function buildMenu() {
     const up = ST.uno ? ST.uno.phase : 'lobby';
     if (up === 'playing') menuItems.push(['⏭️ Pular a vez de quem está jogando', () => socket.emit('uno:skip')]);
     if (up === 'roundEnd') menuItems.push(['▶️ Próxima rodada', () => socket.emit('uno:next')]);
+    if (up === 'playing' || up === 'roundEnd') menuItems.push(['🏁 Encerrar partida e ver o placar', () => socket.emit('uno:end')]);
     if (up === 'lobby') menuItems.push(['▶️ Começar o UNO', () => socket.emit('uno:start', (r) => r && r.error && showToast(r.error))]);
     if (up !== 'lobby') menuItems.push(['⬅️ Voltar às regras do UNO', () => socket.emit('uno:lobby')]);
     menuItems.push(['🎮 Trocar de jogo', () => socket.emit('hub:home')]);
@@ -499,14 +500,14 @@ function renderUno(st) {
   // fim de rodada / partida
   const box = $('#unRound');
   if (U.phase === 'roundEnd' || U.phase === 'matchEnd') {
-    const w = playerById(st, U.result.winner) || {};
+    const w = playerById(st, (U.result || {}).winner) || {};
     const champ = U.champion ? playerById(st, U.champion) : null;
     const rows = U.players.slice().sort((a, b) => (U.scores[b] || 0) - (U.scores[a] || 0)).map((id, i) => {
       const p = playerById(st, id) || {}; const sc = U.scores[id] || 0;
       return `<tr><td>${i + 1}º ${esc(p.avatar || '')} ${esc(p.name || '')}</td><td><div class="bar"><i style="width:${Math.min(100, sc / r.goal * 100)}%"></i></div></td><td class="p">${sc}</td></tr>`;
     }).join('');
-    box.innerHTML = champ
-      ? `<div class="kicker" style="font-size:3vh;letter-spacing:.3em;color:#ffd23f;font-weight:900">🏆 CAMPEÃO</div><div class="w"><span class="av">${esc(champ.avatar || '')}</span>${esc(champ.name || '')}</div><div class="hint">${esc(V.name)} • ${U.round} rodada${U.round > 1 ? 's' : ''}</div><table>${rows}</table>`
+    box.innerHTML = U.phase === 'matchEnd'
+      ? `<div class="kicker" style="font-size:3vh;letter-spacing:.3em;color:#ffd23f;font-weight:900">🏆 CAMPEÃO</div><div class="w">${champ ? `<span class="av">${esc(champ.avatar || '')}</span>${esc(champ.name || '')}` : 'Partida encerrada'}</div><div class="un-sub">${esc(V.name)} • ${U.round} rodada${U.round > 1 ? 's' : ''}</div><table>${rows}</table>`
       : `<div class="kicker" style="font-size:3vh;letter-spacing:.3em;color:#ffd23f;font-weight:900">FIM DA RODADA ${U.round}</div><div class="w"><span class="av">${esc(w.avatar || '')}</span>${esc(w.name || '')} venceu!</div><div style="font-size:3.4vh;font-weight:800">+${U.result.pts} pontos</div><table>${rows}</table><div class="hint" style="margin-top:2vh" id="unNext"></div>`;
     box.classList.remove('hidden');
   } else box.classList.add('hidden');

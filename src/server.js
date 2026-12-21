@@ -68,7 +68,8 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     try {
       const r = await syncOnline(S().cardsUrl, deck.onlineDir);
       ON.files = r.files; ON.at = Date.now();
-      if (!r.total) { const bad = r.files.find(f => f.error); ON.error = bad ? `${bad.name}: ${bad.error}` : 'Nenhum arquivo de cartas válido na pasta.'; }
+      if (r.empty) ON.error = 'A pasta está vazia: as cartas baixadas antes foram apagadas.';
+      else if (!r.total) { const bad = r.files.find(f => f.error); ON.error = bad ? `${bad.name}: ${bad.error}` : 'Nenhum arquivo de cartas válido na pasta.'; }
       D.onlineAt = ON.at; D.onlineFiles = ON.files; store.save();
       deck = loadDeck(dataDir);
       console.log(`Cartas online: ${r.total} cartas de ${r.files.length} arquivo(s)`);
@@ -755,6 +756,14 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     socket.on('uno:catch', (t, cb) => { const p = me(); unoReply(cb, p ? uno.catchPlayer(p.id, String(t)) : 'Entre no jogo.'); });
     socket.on('uno:next', (cb) => { if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.'); uno.next(); broadcast(); reply(cb); });
     socket.on('uno:skip', (cb) => { if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.'); uno.skipTurn(); broadcast(); reply(cb); });
+    socket.on('uno:end', (cb) => { if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.'); uno.endMatch(); broadcast(); reply(cb); });
+    socket.on('host:clearOnline', (cb) => {
+      if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.');
+      for (const dir of [deck.onlineDir, deck.extraDir]) { try { for (const f of fs.readdirSync(dir)) if (f.endsWith('.json')) fs.unlinkSync(path.join(dir, f)); } catch (e) { /* nada */ } }
+      ON.files = []; ON.error = null; ON.at = null; D.onlineFiles = []; D.onlineAt = null; store.save();
+      deck = loadDeck(dataDir);
+      broadcast(); reply(cb);
+    });
     socket.on('uno:lobby', (cb) => { if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.'); uno.reset(); broadcast(); reply(cb); });
 
     socket.on('host:transfer', (pid, cb) => {

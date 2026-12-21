@@ -1,0 +1,327 @@
+{
+ "area": {
+  "id": "personagens",
+  "name": "Personagens",
+  "emoji": "🦸"
+ },
+ "cards": [
+  {
+   "id": "per-mickey",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Mickey Mouse",
+   "aliases": [
+    "mickey",
+    "mickey mouse"
+   ],
+   "clues": [
+    "Sou um personagem.",
+    "Sou um ratinho.",
+    "Fui criado por Walt Disney.",
+    "Estreei em 1928, no desenho \"Steamboat Willie\".",
+    "Minha namorada é a Minnie.",
+    "Meu cachorro é o Pluto.",
+    "Uso luvas brancas e shorts vermelhos.",
+    "Tenho orelhas grandes e redondas.",
+    "Sou o símbolo da Disney.",
+    "Meus amigos são o Pato Donald e o Pateta.",
+    "Tenho uma casa nos parques da Disney.",
+    "Minha primeira versão entrou em domínio público em 2024.",
+    "Uso sapatos amarelos.",
+    "Fui o aprendiz de feiticeiro no filme \"Fantasia\".",
+    "Tenho uma estrela na Calçada da Fama de Hollywood.",
+    "Ub Iwerks também ajudou a me criar.",
+    "Tenho uma voz fininha.",
+    "Sou americano.",
+    "Meu nome tem duas palavras.",
+    "Meu nome começa com a letra M."
+   ]
+  },
+  {
+   "id": "per-bob-esponja",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Bob Esponja",
+   "aliases": [
+    "bob esponja",
+    "spongebob"
+   ],
+   "clues": [
+    "Sou um personagem de desenho animado.",
+    "Sou um bichinho do mar, cheio de furinhos.",
+    "Moro num abacaxi no fundo do mar.",
+    "Minha cidade se chama Fenda do Biquíni.",
+    "Trabalho como cozinheiro no Siri Cascudo.",
+    "Preparo hambúrgueres de siri.",
+    "Meu melhor amigo é a estrela-do-mar Patrick.",
+    "Meu vizinho rabugento é o Lula Molusco.",
+    "Meu chefe é o Seu Siriguejo.",
+    "O Plankton vive tentando roubar a fórmula secreta.",
+    "Tenho um caracol de estimação chamado Gary.",
+    "A esquilo Sandy mora numa bolha de ar.",
+    "Uso uma calça quadrada marrom.",
+    "Fui criado por Stephen Hillenburg, um biólogo marinho.",
+    "Estreei na TV em 1999.",
+    "Faço aulas de direção com a Senhora Puff e nunca passo.",
+    "Adoro caçar águas-vivas.",
+    "Sou amarelo.",
+    "Meu nome tem duas palavras.",
+    "Meu nome começa com a letra B."
+   ]
+  },
+  {
+   "id": "per-pikachu",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Pikachu",
+   "aliases": [
+    "pikachu"
+   ],
+   "clues": [
+    "Sou um personagem.",
+    "Sou um Pokémon.",
+    "Sou do tipo elétrico.",
+    "Sou amarelo e tenho bochechas vermelhas.",
+    "Sou o companheiro do Ash.",
+    "Minha cauda tem forma de raio.",
+    "Solto choques chamados \"Choque do Trovão\".",
+    "Evoluo para Raichu com uma Pedra do Trovão.",
+    "Minha pré-evolução se chama Pichu.",
+    "Sou o mascote da minha franquia.",
+    "Ando fora da Pokébola, porque não gosto dela.",
+    "Estreei nos games em 1996.",
+    "Sou japonês.",
+    "Fui detetive num filme de 2019.",
+    "Só falo o meu próprio nome.",
+    "Minhas orelhas são pontudas, com as pontas pretas.",
+    "Sou o número 25 da Pokédex.",
+    "Pareço um ratinho.",
+    "Meu nome tem sete letras.",
+    "Meu nome começa com a letra P."
+   ]
+  },
+  {
+   "id": "per-monica",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Mônica",
+   "aliases": [
+    "monica"
+   ],
+   "clues": [
+    "Sou uma personagem de quadrinhos.",
+    "Fui criada por Mauricio de Sousa.",
+    "Uso um vestido vermelho.",
+    "Tenho dentes grandes na frente.",
+    "Ando com um coelho de pelúcia azul.",
+    "Meu coelho se chama Sansão.",
+    "Dou coelhadas em quem me provoca.",
+    "O Cebolinha vive bolando \"planos infalíveis\" contra mim.",
+    "Me chamam de \"baixinha, gorducha e dentuça\".",
+    "Moro no Bairro do Limoeiro.",
+    "A Magali é minha melhor amiga.",
+    "Sou a dona da rua.",
+    "Fui inspirada numa filha do meu criador.",
+    "Estreei nos quadrinhos em 1963.",
+    "Tenho um parque com o meu nome.",
+    "Fui nomeada embaixadora do UNICEF.",
+    "Ganhei uma versão adolescente na \"Turma da ___ Jovem\".",
+    "Sou brasileira.",
+    "Meu nome tem cinco letras.",
+    "Meu nome começa com a letra M."
+   ]
+  },
+  {
+   "id": "per-shrek",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Shrek",
+   "aliases": [
+    "shrek"
+   ],
+   "clues": [
+    "Sou um personagem de filme.",
+    "Sou um ogro.",
+    "Sou verde.",
+    "Moro num pântano.",
+    "Meu melhor amigo é o Burro.",
+    "Casei com a princesa Fiona.",
+    "Por causa de um feitiço, Fiona vira ogra à noite.",
+    "Meu primeiro filme ganhou o primeiro Oscar de animação.",
+    "Fui criado pela DreamWorks.",
+    "O Gato de Botas virou meu amigo.",
+    "Lorde Farquaad me mandou resgatar a princesa.",
+    "Minhas orelhas parecem trombetas.",
+    "Digo que ogros são como cebolas, porque têm camadas.",
+    "Meus sogros moram no reino de Tão Tão Distante.",
+    "Tive três filhos.",
+    "Fui baseado num livro infantil de William Steig.",
+    "A música \"All Star\" toca no meu primeiro filme.",
+    "Sou rabugento, mas tenho bom coração.",
+    "Meu nome tem cinco letras.",
+    "Meu nome começa com a letra S."
+   ]
+  },
+  {
+   "id": "per-homer",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Homer Simpson",
+   "aliases": [
+    "homer",
+    "homer simpson"
+   ],
+   "clues": [
+    "Sou um personagem de desenho animado.",
+    "Sou pai de família.",
+    "Moro em Springfield.",
+    "Trabalho numa usina nuclear.",
+    "Meu chefe é o Sr. Burns.",
+    "Minha esposa é a Marge.",
+    "Meus filhos são Bart, Lisa e Maggie.",
+    "Adoro rosquinhas.",
+    "Meu bordão é \"D'oh!\".",
+    "Bebo cerveja Duff.",
+    "Frequento o bar do Moe.",
+    "Meu vizinho é o Ned Flanders.",
+    "Fui criado por Matt Groening.",
+    "Sou careca e uso camisa branca.",
+    "Minha série estreou em 1989.",
+    "Sou amarelo.",
+    "Minha série é a animação mais longa da TV americana.",
+    "Vivo brigando com o meu filho Bart.",
+    "Meu primeiro nome tem cinco letras.",
+    "Meu primeiro nome começa com a letra H."
+   ]
+  },
+  {
+   "id": "per-mario",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Super Mario",
+   "aliases": [
+    "mario",
+    "super mario"
+   ],
+   "clues": [
+    "Sou um personagem de videogame.",
+    "Sou um encanador.",
+    "Uso boné vermelho com a letra M.",
+    "Tenho bigode.",
+    "Meu irmão é o Luigi.",
+    "Salvo a Princesa Peach.",
+    "Meu inimigo é o Bowser.",
+    "Fui criado por Shigeru Miyamoto.",
+    "Sou o mascote da Nintendo.",
+    "Estreei no jogo \"Donkey Kong\", em 1981.",
+    "Pego cogumelos para crescer.",
+    "Entro em canos verdes.",
+    "Sou italiano.",
+    "Meu dinossauro amigo é o Yoshi.",
+    "Tenho um jogo de corrida de kart.",
+    "Ganhei um filme de animação em 2023.",
+    "Pulo em cima dos inimigos.",
+    "Uso macacão azul.",
+    "Meu nome tem cinco letras.",
+    "Meu nome começa com a letra M."
+   ]
+  },
+  {
+   "id": "per-pica-pau",
+   "type": "pessoa",
+   "difficulty": "medio",
+   "answer": "Pica-Pau",
+   "aliases": [
+    "pica pau",
+    "pica-pau",
+    "woody"
+   ],
+   "clues": [
+    "Sou um personagem de desenho animado.",
+    "Sou um pássaro.",
+    "Tenho a cabeça vermelha.",
+    "Minha risada é famosa.",
+    "Fui criado por Walter Lantz.",
+    "Estreei em 1940.",
+    "No Brasil, passei décadas na TV aberta.",
+    "Vivo aprontando com o Zeca Urubu.",
+    "O leão Leôncio é um dos meus rivais.",
+    "Faço buracos em árvores com o bico.",
+    "Sou muito travesso.",
+    "Meus sobrinhos se chamam Toquinho e Lasquinha.",
+    "A Dona Meany vivia brigando comigo.",
+    "Ganhei um filme com atores em 2017.",
+    "Sou azul com a barriga branca.",
+    "Meu desenho é americano.",
+    "Em inglês, me chamam de Woody.",
+    "Tenho um topete.",
+    "Meu nome tem um hífen.",
+    "Meu nome começa com a letra P."
+   ]
+  },
+  {
+   "id": "per-scooby",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Scooby-Doo",
+   "aliases": [
+    "scooby",
+    "scooby doo",
+    "scooby-doo"
+   ],
+   "clues": [
+    "Sou um personagem de desenho animado.",
+    "Sou um cachorro.",
+    "Sou da raça dogue alemão.",
+    "Viajo com meus amigos na van Máquina Mistério.",
+    "Meu melhor amigo é o Salsicha.",
+    "Resolvemos mistérios de fantasmas.",
+    "Adoro biscoitos com o meu nome.",
+    "Tenho muito medo de monstros.",
+    "Fred, Daphne e Velma são da minha turma.",
+    "Fui criado pela Hanna-Barbera.",
+    "Estreei em 1969.",
+    "No fim, o monstro sempre era alguém fantasiado.",
+    "Tenho um sobrinho pequeno e corajoso.",
+    "Falo trocando letras por \"R\".",
+    "Minha coleira tem uma medalha em forma de losango.",
+    "Meu pelo é marrom com manchas pretas.",
+    "Ganhei filmes com atores nos anos 2000.",
+    "Grito meu nome quando fico feliz.",
+    "Meu nome tem um hífen.",
+    "Meu nome começa com a letra S."
+   ]
+  },
+  {
+   "id": "per-cebolinha",
+   "type": "pessoa",
+   "difficulty": "medio",
+   "answer": "Cebolinha",
+   "aliases": [
+    "cebolinha"
+   ],
+   "clues": [
+    "Sou um personagem de quadrinhos.",
+    "Fui criado por Mauricio de Sousa.",
+    "Troco o R pelo L quando falo.",
+    "Tenho só cinco fios de cabelo.",
+    "Vivo bolando \"planos infalíveis\".",
+    "Quero ser o dono da rua.",
+    "Meu maior desafio é derrotar a Mônica.",
+    "Sempre tento pegar o Sansão.",
+    "Meu melhor amigo é o Cascão.",
+    "Uso camisa verde e calça preta.",
+    "Tenho um cachorro chamado Floquinho.",
+    "Minha irmãzinha se chama Maria.",
+    "Moro no Bairro do Limoeiro.",
+    "Fui criado em 1960.",
+    "Sempre levo coelhadas.",
+    "Sou baixinho e arteiro.",
+    "Meu nome é o de um tempero verde.",
+    "Sou brasileiro.",
+    "Meu nome tem nove letras.",
+    "Meu nome começa com a letra C."
+   ]
+  }
+ ]
+}

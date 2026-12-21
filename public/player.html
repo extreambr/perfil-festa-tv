@@ -159,6 +159,7 @@
           <button id="syncBtn" type="button">🔄 Atualizar</button>
         </div>
         <div id="onStatus" class="typed hidden" style="text-align:left;font-size:13px"></div>
+        <button class="ghost" id="clearOnline" type="button" style="width:100%;margin-top:4px">🗑️ Apagar cartas baixadas</button>
         <div class="muted" style="font-size:12px;text-align:center;margin:8px 0">A TV busca as cartas sozinha sempre que o app abre. <a href="/modelo-cartas.json" download style="color:#ffd23f">Baixe o modelo</a></div>
         <div id="deckList"></div>
       </div>
@@ -254,6 +255,8 @@
       <button class="big" id="backLobby2" type="button">⬅️ Voltar às regras</button>
     </div>
   </section>
+
+  <div class="u-modal hidden" id="hostSheet"><div class="box"><div style="font-size:34px">👑</div><b>Menu do anfitrião</b><div class="pl2" id="hostSheetList"></div><button class="ghost" id="hostSheetClose" type="button" style="margin-top:10px;width:100%">Fechar</button></div></div>
 
   <div class="hostbar hidden" id="hostbar">
     <button id="hSkip" type="button">⏭️ Pular carta</button>

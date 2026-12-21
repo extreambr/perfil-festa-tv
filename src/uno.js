@@ -163,7 +163,8 @@ class Uno {
     if (ids.length < 2) return 'Precisa de pelo menos 2 jogadores.';
     const U = this.U;
     const same = U.players.length && U.players.length === ids.length && ids.every(id => U.players.includes(id));
-    if (!same) { U.scores = {}; U.round = 0; U.players = shuffle(ids.slice()); U.starter = -1; }
+    if (!same) { U.players = shuffle(ids.slice()); U.starter = -1; }
+    if (!same || U.phase === 'matchEnd' || U.phase === 'lobby') { U.scores = {}; U.round = 0; U.champion = null; U.ended = false; }
     for (const id of U.players) if (!(id in U.scores)) U.scores[id] = 0;
     this.newRound();
     return null;
@@ -500,6 +501,21 @@ class Uno {
   }
 
   next() { if (this.U.phase === 'roundEnd') this.newRound(); }
+
+  /** Encerra a partida agora: vence quem tem mais pontos */
+  endMatch() {
+    const U = this.U;
+    if (!['playing', 'roundEnd'].includes(U.phase)) return;
+    clearTimeout(this.timer);
+    const best = Object.entries(U.scores).sort((a, b) => b[1] - a[1])[0];
+    U.champion = best && best[1] > 0 ? best[0] : null;
+    if (!U.result) U.result = { winner: null, pts: 0, hands: [] };
+    U.ended = true;
+    U.phase = 'matchEnd';
+    U.pending = null; U.awaiting = null; U.drewId = null; U.nextAt = null;
+    this.fx('matchEnd', {});
+    this.onChange();
+  }
   skipTurn() { if (this.U.phase === 'playing') this.autoPlay(); }
 
   // ---------- estado para as telas ----------

@@ -1,0 +1,392 @@
+{
+ "area": {
+  "id": "animais",
+  "name": "Animais",
+  "emoji": "🐾"
+ },
+ "cards": [
+  {
+   "id": "ani-girafa",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Girafa",
+   "aliases": [
+    "girafa"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Sou o animal mais alto do mundo.",
+    "Vivo nas savanas da África.",
+    "Meu pescoço pode passar de 2 metros.",
+    "Tenho manchas marrons pelo corpo.",
+    "Como folhas de acácia.",
+    "Minha língua é escura e pode medir quase meio metro.",
+    "Tenho pequenos chifres cobertos de pele, chamados ossicones.",
+    "Durmo muito pouco, às vezes em pé.",
+    "Meu filhote cai de quase 2 metros de altura ao nascer.",
+    "Para beber água, preciso abrir bem as pernas da frente.",
+    "Meu coração é muito forte para levar o sangue até a cabeça.",
+    "Tenho sete vértebras no pescoço, como os humanos.",
+    "Sou herbívora.",
+    "Posso correr a mais de 50 km/h.",
+    "Meus coices conseguem afastar leões.",
+    "Sou mamífera.",
+    "Cada uma de nós tem um desenho de manchas único.",
+    "Meu nome tem seis letras.",
+    "Meu nome começa com a letra G."
+   ]
+  },
+  {
+   "id": "ani-pinguim",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Pinguim",
+   "aliases": [
+    "pinguim",
+    "pinguin"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Sou uma ave, mas não voo.",
+    "Nado muito bem.",
+    "Ando balançando de um lado para o outro.",
+    "Pareço estar de terno: costas pretas e barriga branca.",
+    "Quase todas as minhas espécies vivem no Hemisfério Sul.",
+    "Uma espécie minha, a imperador, vive na Antártida.",
+    "Como peixes, lulas e krill.",
+    "No inverno, às vezes apareço perdido no litoral brasileiro.",
+    "Desço de barriga no gelo, como num tobogã.",
+    "Vivo em grandes colônias.",
+    "Na espécie imperador, o macho choca o ovo em cima dos pés.",
+    "Tenho uma camada grossa de gordura contra o frio.",
+    "Minhas asas viraram nadadeiras.",
+    "Uma espécie minha leva o nome de um navegador português.",
+    "Alguns de nós mergulham centenas de metros.",
+    "Sou o mascote do sistema Linux.",
+    "Não existo naturalmente no Polo Norte.",
+    "Meu nome tem sete letras.",
+    "Meu nome começa com a letra P."
+   ]
+  },
+  {
+   "id": "ani-elefante",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Elefante",
+   "aliases": [
+    "elefante"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Sou o maior animal terrestre do mundo.",
+    "Tenho uma tromba.",
+    "Minhas presas são de marfim.",
+    "Vivo na África e na Ásia.",
+    "Tenho orelhas enormes que me ajudam a refrescar.",
+    "Sou herbívoro.",
+    "Minha gestação dura quase dois anos.",
+    "Dizem que tenho uma memória ótima.",
+    "Vivo em manadas lideradas por uma fêmea mais velha.",
+    "Bebo água puxando com a tromba.",
+    "Sou caçado ilegalmente por causa do marfim.",
+    "Posso pesar mais de 6 toneladas.",
+    "Dumbo é um filhote famoso da minha espécie.",
+    "Tomo banho de lama para proteger a pele.",
+    "Ando quase sem fazer barulho, apesar do tamanho.",
+    "Sou mamífero.",
+    "Sou cinza.",
+    "Meu nome tem oito letras.",
+    "Meu nome começa com a letra E."
+   ]
+  },
+  {
+   "id": "ani-capivara",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Capivara",
+   "aliases": [
+    "capivara"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Sou o maior roedor do mundo.",
+    "Vivo perto de rios e lagos.",
+    "Sou nativa da América do Sul.",
+    "Nado muito bem.",
+    "Sou herbívora e como capim.",
+    "Vivo em grupos.",
+    "Virei meme por ser calma com todos os bichos.",
+    "Sou vista em parques de cidades como Curitiba e Brasília.",
+    "Meu nome vem do tupi e quer dizer \"comedora de capim\".",
+    "Posso carregar o carrapato-estrela.",
+    "Meus olhos, ouvidos e narinas ficam no alto da cabeça.",
+    "Posso passar de 60 quilos.",
+    "Tenho uma pele entre os dedos que ajuda a nadar.",
+    "Pássaros costumam pousar nas minhas costas.",
+    "Fico muito tempo dentro d'água para me refrescar.",
+    "Sou parente do porquinho-da-índia.",
+    "Sou mamífera.",
+    "Meu nome tem oito letras.",
+    "Meu nome começa com a letra C."
+   ]
+  },
+  {
+   "id": "ani-onca",
+   "type": "coisa",
+   "difficulty": "medio",
+   "answer": "Onça-pintada",
+   "aliases": [
+    "onca",
+    "onca pintada",
+    "onça-pintada",
+    "jaguar"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Sou o maior felino das Américas.",
+    "Tenho manchas em forma de rosetas.",
+    "Vivo no Pantanal e na Amazônia.",
+    "Minha mordida é fortíssima.",
+    "Gosto de água e nado bem.",
+    "Caço jacarés e capivaras.",
+    "Algumas de nós são todas pretas.",
+    "Apareço na nota de 50 reais.",
+    "Sou carnívora.",
+    "Vivo sozinha, sem bando.",
+    "Sou ameaçada pelo desmatamento e pelas queimadas.",
+    "Meu rugido parece uma tosse rouca.",
+    "Meu nome em inglês é jaguar.",
+    "Sou o terceiro maior felino do mundo.",
+    "Cada uma de nós tem um padrão de manchas diferente.",
+    "Costumo atacar mordendo a cabeça da presa.",
+    "Sou mamífera.",
+    "Meu nome tem um hífen.",
+    "Meu nome começa com a letra O."
+   ]
+  },
+  {
+   "id": "ani-tamandua",
+   "type": "coisa",
+   "difficulty": "medio",
+   "answer": "Tamanduá-bandeira",
+   "aliases": [
+    "tamandua",
+    "tamandua bandeira",
+    "tamanduá-bandeira"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Como formigas e cupins.",
+    "Tenho uma língua enorme e grudenta.",
+    "Não tenho dentes.",
+    "Meu focinho é comprido e fino.",
+    "Minha cauda é grande e peluda, como um estandarte.",
+    "Vivo no Cerrado e no Pantanal.",
+    "Tenho garras fortes para abrir cupinzeiros.",
+    "Ando apoiado nos punhos para proteger as garras.",
+    "Minha língua pode passar de 60 centímetros.",
+    "Posso comer milhares de formigas por dia.",
+    "A mãe carrega o filhote nas costas.",
+    "Sou ameaçado por atropelamentos e queimadas.",
+    "Tenho uma faixa preta e branca no corpo.",
+    "Enxergo mal, mas tenho um ótimo olfato.",
+    "Quando ameaçado, fico de pé e abro os braços.",
+    "Sou parente da preguiça.",
+    "Sou mamífero.",
+    "Meu nome tem um hífen.",
+    "Meu nome começa com a letra T."
+   ]
+  },
+  {
+   "id": "ani-arara-azul",
+   "type": "coisa",
+   "difficulty": "medio",
+   "answer": "Arara-azul",
+   "aliases": [
+    "arara azul",
+    "arara-azul",
+    "arara"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Sou uma ave.",
+    "Sou o maior papagaio do mundo.",
+    "Minhas penas são azuis.",
+    "Tenho um anel amarelo em volta dos olhos.",
+    "Vivo no Pantanal.",
+    "Como castanhas de palmeiras, como a bocaiuva e o acuri.",
+    "Tenho um bico forte e curvo.",
+    "Vivo em casal a vida toda.",
+    "Faço ninho no oco de árvores como o manduvi.",
+    "Já estive muito ameaçada pelo tráfico de animais.",
+    "Uma prima minha, bem menor, inspirou o filme \"Rio\".",
+    "Sou barulhenta.",
+    "Posso viver mais de 50 anos.",
+    "Costumo botar dois ovos.",
+    "Sou símbolo da conservação no Pantanal.",
+    "Uso o bico e os pés para segurar a comida.",
+    "Tenho a cauda comprida.",
+    "Meu nome tem a cor das minhas penas.",
+    "Meu nome começa com a letra A."
+   ]
+  },
+  {
+   "id": "ani-polvo",
+   "type": "coisa",
+   "difficulty": "medio",
+   "answer": "Polvo",
+   "aliases": [
+    "polvo"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Vivo no mar.",
+    "Tenho oito braços.",
+    "Tenho três corações.",
+    "Meu sangue é azul.",
+    "Solto tinta para fugir.",
+    "Mudo de cor para me camuflar.",
+    "Não tenho ossos.",
+    "Sou considerado muito inteligente.",
+    "Consigo abrir potes.",
+    "Passo por buracos bem pequenos.",
+    "Meus braços têm ventosas.",
+    "Sou um molusco.",
+    "Sou parente da lula.",
+    "Um de nós ficou famoso por \"prever\" jogos da Copa de 2010.",
+    "Sou servido em pratos como o arroz de ___.",
+    "A fêmea morre pouco depois de cuidar dos ovos.",
+    "Tenho um bico parecido com o de papagaio.",
+    "Meu nome tem cinco letras.",
+    "Meu nome começa com a letra P."
+   ]
+  },
+  {
+   "id": "ani-morcego",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Morcego",
+   "aliases": [
+    "morcego"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Sou o único mamífero que voa de verdade.",
+    "Durmo de cabeça para baixo.",
+    "Sou ativo à noite.",
+    "Uso ecolocalização para me orientar.",
+    "Algumas espécies minhas comem frutas e espalham sementes.",
+    "Outras espécies comem insetos.",
+    "Três espécies minhas se alimentam de sangue.",
+    "Vivo em cavernas e em forros de casas.",
+    "Inspirei o Batman.",
+    "Sou associado ao Drácula e aos vampiros.",
+    "Minhas asas são de pele esticada entre os dedos.",
+    "Ajudo a polinizar plantas.",
+    "Posso transmitir raiva.",
+    "Vivo em colônias.",
+    "Sou símbolo do Halloween.",
+    "Sou mamífero.",
+    "Não sou cego, apesar da fama.",
+    "Meu nome tem sete letras.",
+    "Meu nome começa com a letra M."
+   ]
+  },
+  {
+   "id": "ani-camelo",
+   "type": "coisa",
+   "difficulty": "medio",
+   "answer": "Camelo",
+   "aliases": [
+    "camelo"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Vivo no deserto.",
+    "Tenho duas corcovas.",
+    "Minha corcova guarda gordura, e não água.",
+    "Aguento muitos dias sem beber água.",
+    "Sou usado para transporte há milhares de anos.",
+    "Tenho cílios longos contra a areia.",
+    "Consigo fechar as narinas.",
+    "Bebo mais de 100 litros de água de uma vez.",
+    "Meu primo com uma corcova só é o dromedário.",
+    "Sou chamado de \"navio do deserto\".",
+    "Vivo principalmente na Ásia Central.",
+    "Cuspo quando estou irritado.",
+    "Meus pés são largos para não afundar na areia.",
+    "Me ajoelho para as pessoas subirem.",
+    "Sou mamífero.",
+    "Sou herbívoro.",
+    "Meu pelo é marrom-claro.",
+    "Meu nome tem seis letras.",
+    "Meu nome começa com a letra C."
+   ]
+  },
+  {
+   "id": "ani-preguica",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Bicho-preguiça",
+   "aliases": [
+    "preguica",
+    "bicho preguica",
+    "bicho-preguiça"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Sou famoso por ser muito lento.",
+    "Vivo pendurado em árvores.",
+    "Desço da árvore mais ou menos uma vez por semana para fazer cocô.",
+    "Vivo nas florestas da América do Sul e Central.",
+    "Durmo boa parte do dia.",
+    "Algas crescem no meu pelo e me deixam esverdeado.",
+    "Tenho garras longas e curvas.",
+    "Como folhas.",
+    "Minha digestão é muito lenta.",
+    "Nado melhor do que ando no chão.",
+    "Consigo girar bastante a cabeça.",
+    "Sou parente do tamanduá.",
+    "Pareço estar sempre sorrindo.",
+    "Existem espécies minhas com dois e com três dedos.",
+    "Sou mamífero.",
+    "Meu nome também é um dos pecados capitais.",
+    "Vivo na Mata Atlântica e na Amazônia.",
+    "Meu nome tem um hífen.",
+    "Meu nome começa com a letra B."
+   ]
+  },
+  {
+   "id": "ani-golfinho",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Golfinho",
+   "aliases": [
+    "golfinho",
+    "boto"
+   ],
+   "clues": [
+    "Sou um animal.",
+    "Vivo no mar, mas existem parentes meus que vivem em rios.",
+    "Sou um mamífero.",
+    "Respiro por um buraco no alto da cabeça.",
+    "Sou muito inteligente.",
+    "Uso sons e assobios para me comunicar.",
+    "Uso ecolocalização para achar comida.",
+    "Gosto de saltar fora da água.",
+    "Vivo em grupos.",
+    "Durmo com metade do cérebro de cada vez.",
+    "Fernando de Noronha é famoso por minha causa.",
+    "O boto-cor-de-rosa é meu parente.",
+    "Flipper é um personagem famoso da minha espécie.",
+    "Em Laguna, Santa Catarina, ajudo pescadores a pegar tainhas.",
+    "Como peixes e lulas.",
+    "Sou um cetáceo, como a baleia.",
+    "Pareço ter um sorriso natural.",
+    "Tenho uma nadadeira nas costas.",
+    "Meu nome tem oito letras.",
+    "Meu nome começa com a letra G."
+   ]
+  }
+ ]
+}

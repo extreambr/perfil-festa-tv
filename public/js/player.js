@@ -226,12 +226,12 @@ function renderTop(st) {
     const U = st.uno;
     const sub = game === 'home' ? 'Menu de jogos' : `${(UNO_VARIANTS[(U && U.rules && U.rules.variant) || 'classic'] || {}).name || 'UNO'}${U && U.scores && U.scores[me.id] !== undefined ? '' : ''}`;
     const sc = game === 'uno' && U && U.scores && U.scores[me.id] !== undefined ? `<div class="sc">${U.scores[me.id]}<small>pontos</small></div>` : '';
-    $('#top').innerHTML = `<span class="av" style="border-color:${me.color};background:${me.color}30">${esc(me.avatar)}</span><div><div class="nm">${esc(me.name)} ${me.isHost ? '<span class="crown">👑</span>' : ''}</div><div class="tm" style="color:#cbbff5">${esc(sub)}</div></div>${sc}`;
+    $('#top').innerHTML = `<span class="av" style="border-color:${me.color};background:${me.color}30">${esc(me.avatar)}</span><div><div class="nm">${esc(me.name)} ${me.isHost ? '<span class="crown">👑</span>' : ''}</div><div class="tm" style="color:#cbbff5">${esc(sub)}</div></div>${sc}${me.isHost && game !== 'home' ? '<button class="hmb" data-hm="1" type="button">☰</button>' : ''}`;
     return;
   }
   $('#top').innerHTML = `<span class="av" style="border-color:${me.color};background:${me.color}30">${esc(me.avatar)}</span><div><div class="nm">${esc(me.name)} ${me.isHost ? '<span class="crown">👑</span>' : ''}</div>`
     + `<div class="tm" style="color:${t ? t.color : '#cbbff5'}">${t ? (t.solo ? 'Jogando sozinho' : 'Time ' + esc(teamLabel(t))) : 'Sala de espera'}</div></div>`
-    + (t ? `<div class="sc">${t.score}<small>pontos</small></div>` : '');
+    + (t ? `<div class="sc">${t.score}<small>pontos</small></div>` : '') + (me.isHost ? '<button class="hmb" data-hm="1" type="button">☰</button>' : '');
 }
 
 function render() {
@@ -508,6 +508,7 @@ $('#uModalBox').addEventListener('click', (e) => {
 });
 $('#uEndHost').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
+  if (b.dataset.act === 'uno:end' && !confirm('Encerrar a partida agora? Vence quem tem mais pontos.')) return;
   emit(b.dataset.act);
 });
 
@@ -554,7 +555,7 @@ function renderUno(st) {
 
   const mine = me.uno;
   const V = UNO_VARIANTS[r.variant] || UNO_VARIANTS.classic;
-  show('#uHostbar', host);
+  show('#uHostbar', false);
   show('#uSpect', !mine);
   show('#uDock', !!mine);
   const curId = U.awaiting ? U.awaiting.pid : U.cur;
@@ -633,21 +634,21 @@ function renderUnoEnd(st) {
   const U = st.uno;
   const r = U.rules;
   show('#uModal', false);
-  const w = playerById(st, U.result.winner) || {};
+  const w = playerById(st, (U.result || {}).winner) || {};
   const champ = U.champion ? playerById(st, U.champion) : null;
-  const iWon = U.result.winner === me.id;
-  const myRes = U.result.hands.find(h => h.pid === me.id);
-  $('#uEndBox').innerHTML = champ
-    ? `<div class="trophy">${U.champion === me.id ? '🏆' : '🎉'}</div><div class="muted" style="letter-spacing:.2em;font-weight:800">FIM DA PARTIDA</div><div class="who" style="font-size:26px">${esc(champ.avatar || '')} ${esc(champ.name || '')} é o campeão!</div>`
+  const iWon = U.result && U.result.winner === me.id;
+  const myRes = U.result && U.result.hands.find(h => h.pid === me.id);
+  $('#uEndBox').innerHTML = U.phase === 'matchEnd'
+    ? `<div class="trophy">${U.champion === me.id ? '🏆' : '🎉'}</div><div class="muted" style="letter-spacing:.2em;font-weight:800">FIM DA PARTIDA</div><div class="who" style="font-size:26px">${champ ? `${esc(champ.avatar || '')} ${esc(champ.name || '')} é o campeão!` : 'Partida encerrada'}</div>`
     : `<div class="trophy">${iWon ? '🥳' : '🃏'}</div><div class="muted" style="letter-spacing:.2em;font-weight:800">FIM DA RODADA ${U.round}</div><div class="who" style="font-size:24px">${iWon ? 'Você venceu a rodada!' : `${esc(w.avatar || '')} ${esc(w.name || '')} venceu`}</div><div style="color:#ffd23f;font-weight:900">+${U.result.pts} pontos${!iWon && myRes ? ` <span class="muted" style="font-weight:600">(sua mão valia ${myRes.pts})</span>` : ''}</div><div class="muted" style="margin-top:6px" id="uNextIn"></div>`;
   $('#uScores').innerHTML = `<h2>🏁 Placar • até ${r.goal}</h2>` + U.players.slice().sort((a, b) => (U.scores[b] || 0) - (U.scores[a] || 0)).map((id, i) => {
     const p = playerById(st, id) || {};
     return `<div class="uscore ${id === me.id ? 'me' : ''}"><span>${i + 1}º</span><span style="font-size:22px">${esc(p.avatar || '')}</span><span>${esc(p.name || '')}</span><b>${U.scores[id] || 0}</b></div>`;
   }).join('');
   show('#uEndHost', me.isHost);
-  $('#uEndHost').innerHTML = champ
-    ? `<button class="primary big" type="button" data-act="uno:start">🔁 Jogar de novo</button><button class="big" type="button" data-act="uno:lobby">⬅️ Regras do UNO</button><button class="ghost big" type="button" data-act="hub:home">🎮 Trocar de jogo</button>`
-    : `<button class="primary big" type="button" data-act="uno:next">▶️ Próxima rodada agora</button>`;
+  $('#uEndHost').innerHTML = U.phase === 'matchEnd'
+    ? `<button class="primary big" type="button" data-act="uno:start">🔁 Jogar de novo</button><button class="big" type="button" data-act="uno:lobby">⬅️ Regras do UNO</button><button class="ghost big" type="button" data-act="hub:home">🎮 Menu principal</button>`
+    : `<button class="primary big" type="button" data-act="uno:next">▶️ Próxima rodada agora</button><button class="big" type="button" data-act="uno:end">🏁 Encerrar partida</button><button class="ghost big" type="button" data-act="hub:home">🎮 Menu principal</button>`;
 }
 
 setInterval(() => {
@@ -656,3 +657,40 @@ setInterval(() => {
   const t = $('#uTimer'); if (t && U.turnEndsAt) t.textContent = Math.max(0, Math.ceil((U.turnEndsAt - serverTime()) / 1000)) + 's';
   const n = $('#uNextIn'); if (n && U.nextAt) n.textContent = `Próxima rodada em ${Math.max(0, Math.ceil((U.nextAt - serverTime()) / 1000))}s`;
 }, 250);
+
+
+// =====================================================================
+// MENU DO ANFITRIÃO (☰ no topo): encerrar partida e voltar ao menu de jogos
+// =====================================================================
+function hostActions(st) {
+  const game = st.hub ? st.hub.game : 'perfil';
+  const L = [];
+  if (game === 'uno') {
+    const p = st.uno ? st.uno.phase : 'lobby';
+    if (p === 'playing') L.push(['⏭️ Jogar pela pessoa da vez', 'uno:skip', 'Jogar no automático pela pessoa da vez?']);
+    if (p === 'roundEnd') L.push(['▶️ Próxima rodada', 'uno:next', '']);
+    if (p === 'playing' || p === 'roundEnd') L.push(['🏁 Encerrar partida e ver o placar', 'uno:end', 'Encerrar a partida agora? Vence quem tem mais pontos.']);
+    if (p !== 'lobby') L.push(['⬅️ Voltar às regras do UNO', 'uno:lobby', 'Voltar às regras? A partida atual termina.']);
+  }
+  if (game === 'perfil') {
+    if (['card', 'reveal', 'waiting'].includes(st.phase)) L.push(['🏁 Encerrar partida e ver o placar', 'host:end', 'Encerrar o jogo agora e mostrar o placar final?']);
+    if (st.phase !== 'lobby') L.push(['⬅️ Voltar às regras do Perfil', 'host:lobby', 'Voltar às regras? A partida atual termina.']);
+  }
+  L.push(['🎮 Voltar ao menu principal', 'hub:home', game === 'home' ? '' : 'Voltar ao menu de jogos? A partida atual termina.']);
+  return L;
+}
+function openHostSheet() {
+  if (!ST || !ST.me || !ST.me.isHost) return;
+  $('#hostSheetList').innerHTML = hostActions(ST).map(([t, ev, c]) => `<button type="button" data-ev="${ev}" data-c="${esc(c)}">${t}</button>`).join('');
+  show('#hostSheet', true);
+}
+$('#top').addEventListener('click', (e) => { if (e.target.closest('[data-hm]')) openHostSheet(); });
+$('#hostSheetClose').onclick = () => show('#hostSheet', false);
+$('#hostSheet').addEventListener('click', (e) => { if (e.target.id === 'hostSheet') show('#hostSheet', false); });
+$('#hostSheetList').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-ev]'); if (!b) return;
+  if (b.dataset.c && !confirm(b.dataset.c)) return;
+  show('#hostSheet', false);
+  emit(b.dataset.ev);
+});
+$('#clearOnline').onclick = () => { if (confirm('Apagar da TV as cartas baixadas da pasta? Elas voltam na próxima busca se ainda estiverem na pasta.')) emit('host:clearOnline').then(r => r.ok && toast('🗑️ Cartas baixadas apagadas')); };

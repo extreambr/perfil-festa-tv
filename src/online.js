@@ -56,8 +56,8 @@ async function listSource(link) {
       files.push({ name, url: doc ? `https://docs.google.com/document/d/${doc[1]}/export?format=txt` : driveDownload(id) });
     }
     if (!files.length) {
-      if (!/flip-entry/.test(r.body)) throw new Error('Não consegui ler a pasta do Google Drive. Confira se ela está compartilhada como "Qualquer pessoa com o link".');
-      throw new Error('A pasta está vazia (ou não tem arquivos .json).');
+      if (!/flip-entry|flip-entries/.test(r.body)) throw new Error('Não consegui ler a pasta do Google Drive. Confira se ela está compartilhada como "Qualquer pessoa com o link".');
+      return []; // pasta vazia
     }
     return files;
   }
@@ -106,6 +106,10 @@ function toJson(text) {
 async function syncOnline(link, dir) {
   const list = await listSource(link);
   fs.mkdirSync(dir, { recursive: true });
+  if (!list.length) {
+    for (const old of fs.readdirSync(dir)) if (old.endsWith('.json')) fs.unlinkSync(path.join(dir, old));
+    return { files: [], total: 0, empty: true };
+  }
   const results = [];
   const keep = new Set();
   let total = 0;

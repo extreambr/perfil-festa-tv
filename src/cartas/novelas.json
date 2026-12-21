@@ -1,0 +1,388 @@
+{
+ "area": {
+  "id": "novelas-brasileiras",
+  "name": "Novelas brasileiras",
+  "emoji": "📺"
+ },
+ "cards": [
+  {
+   "id": "nov-avenida-brasil",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Avenida Brasil",
+   "aliases": [
+    "avenida brasil"
+   ],
+   "clues": [
+    "Sou uma novela brasileira.",
+    "Fui exibida pela Globo em 2012, no horário das nove.",
+    "Fui escrita por João Emanuel Carneiro.",
+    "Minha protagonista foi abandonada num lixão quando criança.",
+    "Minha vilã se chama Carminha.",
+    "Adriana Esteves viveu a minha vilã.",
+    "Débora Falabella viveu a minha mocinha, Nina.",
+    "Na infância, a minha protagonista se chamava Rita.",
+    "Murilo Benício viveu Tufão, um ex-jogador de futebol.",
+    "Boa parte da minha história se passa no bairro fictício do Divino.",
+    "Nina volta para se vingar trabalhando como cozinheira na casa da vilã.",
+    "Cadinho, um dos meus personagens, tinha três mulheres ao mesmo tempo.",
+    "Mãe Lucinda cuidava das crianças do lixão.",
+    "Meu último capítulo parou o país.",
+    "Minha abertura tocava \"Vem Dançar com Tudo\".",
+    "Fui vendida para mais de 100 países.",
+    "Max era o amante e comparsa da vilã.",
+    "Meu nome é o de uma via expressa famosa do Rio de Janeiro.",
+    "Meu nome tem duas palavras.",
+    "Meu nome começa com a letra A."
+   ]
+  },
+  {
+   "id": "nov-vale-tudo",
+   "type": "coisa",
+   "difficulty": "medio",
+   "answer": "Vale Tudo",
+   "aliases": [
+    "vale tudo"
+   ],
+   "clues": [
+    "Sou uma novela brasileira.",
+    "Estreei na Globo em 1988.",
+    "Fui escrita por Gilberto Braga, Aguinaldo Silva e Leonor Bassères.",
+    "O país inteiro perguntava: \"Quem matou Odete Roitman?\".",
+    "Beatriz Segall viveu a minha grande vilã.",
+    "Discuti se compensa ser honesto no Brasil.",
+    "Regina Duarte viveu Raquel, uma mãe honesta.",
+    "Glória Pires viveu Maria de Fátima, a filha ambiciosa.",
+    "Maria de Fátima vendeu a casa da própria mãe.",
+    "Raquel começou vendendo sanduíches na praia.",
+    "Heleninha Roitman lutava contra o alcoolismo.",
+    "No último capítulo, Marco Aurélio foge do país e dá uma banana.",
+    "Minha abertura tinha a música \"Brasil\", na voz de Gal Costa.",
+    "Quem matou a vilã foi Leila.",
+    "Ganhei um remake na Globo em 2025.",
+    "O malandro César se aliou a Maria de Fátima.",
+    "Sou considerada uma das melhores novelas já feitas no Brasil.",
+    "Meu nome é uma expressão usada quando não há regras.",
+    "Meu nome tem duas palavras.",
+    "Meu nome começa com a letra V."
+   ]
+  },
+  {
+   "id": "nov-o-clone",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "O Clone",
+   "aliases": [
+    "o clone",
+    "clone"
+   ],
+   "clues": [
+    "Sou uma novela brasileira.",
+    "Fui exibida pela Globo entre 2001 e 2002.",
+    "Fui escrita por Glória Perez.",
+    "Parte da minha história se passa no Marrocos.",
+    "Minha protagonista muçulmana se chama Jade.",
+    "Giovanna Antonelli viveu a minha protagonista.",
+    "Murilo Benício viveu os gêmeos Lucas e Diogo.",
+    "Um cientista fez uma cópia genética de um dos gêmeos.",
+    "O cientista Albieri foi vivido por Juca de Oliveira.",
+    "A palavra \"Inshallah\" ficou famosa por minha causa.",
+    "Dona Jura tinha um bar em São Cristóvão.",
+    "O bordão de Dona Jura era \"Não é brinquedo, não!\".",
+    "Abordei a dependência de drogas com a personagem Mel.",
+    "Said era o marido de Jade.",
+    "Tio Ali tentava manter as tradições da família.",
+    "A cidade marroquina de Fez aparece na minha história.",
+    "Jade fazia dança do ventre.",
+    "Misturo ciência e religião na minha trama.",
+    "Meu nome tem duas palavras.",
+    "Meu nome começa com a letra O."
+   ]
+  },
+  {
+   "id": "nov-pantanal",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Pantanal",
+   "aliases": [
+    "pantanal"
+   ],
+   "clues": [
+    "Sou uma novela brasileira.",
+    "Minha primeira versão foi exibida pela Rede Manchete em 1990.",
+    "Ganhei um remake de sucesso na Globo em 2022.",
+    "Fui escrita por Benedito Ruy Barbosa.",
+    "Minha personagem Juma Marruá virava onça.",
+    "Cristiana Oliveira viveu Juma na primeira versão.",
+    "No remake, Alanis Guillen viveu Juma.",
+    "O fazendeiro José Leôncio é um dos meus protagonistas.",
+    "O Velho do Rio protege a natureza na minha história.",
+    "Jove é o filho de José Leôncio criado no Rio de Janeiro.",
+    "Maria Bruaca é uma das minhas personagens marcantes.",
+    "O vilão Tenório era um fazendeiro violento.",
+    "Mostrei jacarés, tuiuiús e cavalgadas.",
+    "Minha primeira versão tinha cenas longas e contemplativas.",
+    "Fui gravada em Mato Grosso do Sul.",
+    "No remake, Marcos Palmeira viveu José Leôncio.",
+    "Na primeira versão, Marcos Palmeira viveu o peão Tadeu.",
+    "Meu nome é o de um bioma brasileiro.",
+    "Meu nome tem oito letras.",
+    "Meu nome começa com a letra P."
+   ]
+  },
+  {
+   "id": "nov-roque-santeiro",
+   "type": "coisa",
+   "difficulty": "dificil",
+   "answer": "Roque Santeiro",
+   "aliases": [
+    "roque santeiro"
+   ],
+   "clues": [
+    "Sou uma novela brasileira.",
+    "Fui censurada em 1975, antes de estrear.",
+    "Finalmente fui ao ar em 1985.",
+    "Fui criada por Dias Gomes.",
+    "Aguinaldo Silva também escreveu os meus capítulos.",
+    "Minha história se passa na cidade fictícia de Asa Branca.",
+    "Sinhozinho Malta era o coronel da cidade.",
+    "O bordão \"Tô certo ou tô errado?\" é do meu coronel.",
+    "Lima Duarte viveu Sinhozinho Malta.",
+    "A Viúva Porcina era \"a que foi sem nunca ter sido\".",
+    "Regina Duarte viveu a Viúva Porcina.",
+    "Meu protagonista era dado como morto e virou santo.",
+    "José Wilker viveu o meu protagonista.",
+    "Meu protagonista fazia imagens de santos.",
+    "Um lobisomem assombrava a minha cidade.",
+    "Zé das Medalhas lucrava com a fé do povo.",
+    "Bati recordes de audiência nos anos 1980.",
+    "Meu nome é o apelido do personagem principal.",
+    "Meu nome tem duas palavras.",
+    "Meu nome começa com a letra R."
+   ]
+  },
+  {
+   "id": "nov-senhora-do-destino",
+   "type": "coisa",
+   "difficulty": "medio",
+   "answer": "Senhora do Destino",
+   "aliases": [
+    "senhora do destino"
+   ],
+   "clues": [
+    "Sou uma novela brasileira.",
+    "Fui exibida pela Globo entre 2004 e 2005.",
+    "Fui escrita por Aguinaldo Silva.",
+    "Minha protagonista teve a filha roubada ainda bebê.",
+    "Maria do Carmo era a minha protagonista.",
+    "Susana Vieira viveu Maria do Carmo.",
+    "Carolina Dieckmann viveu Maria do Carmo jovem.",
+    "Minha vilã Nazaré Tedesco virou meme na internet.",
+    "Renata Sorrah viveu a minha vilã.",
+    "A vilã empurrava pessoas da escada.",
+    "A menina roubada foi criada com o nome de Isabel.",
+    "O nome de batismo da menina roubada era Lindalva.",
+    "Minha protagonista saiu de Pernambuco para o Rio de Janeiro.",
+    "Ela abriu uma loja de materiais de construção.",
+    "José Wilker viveu o bicheiro Giovanni Improtta.",
+    "\"Felomenal\" era o bordão de Giovanni Improtta.",
+    "Minha história começa em 1968, no dia do AI-5.",
+    "Meu nome fala de uma mulher que comanda o próprio futuro.",
+    "Meu nome tem três palavras.",
+    "Meu nome começa com a letra S."
+   ]
+  },
+  {
+   "id": "nov-caminho-das-indias",
+   "type": "coisa",
+   "difficulty": "medio",
+   "answer": "Caminho das Índias",
+   "aliases": [
+    "caminho das indias",
+    "caminhos das indias"
+   ],
+   "clues": [
+    "Sou uma novela brasileira.",
+    "Fui exibida pela Globo em 2009.",
+    "Fui escrita por Glória Perez.",
+    "Ganhei o Emmy Internacional de melhor novela.",
+    "Misturei a cultura indiana com o Rio de Janeiro.",
+    "O sistema de castas é um dos meus temas.",
+    "Maya e Bahuan se amavam, mas eram de castas diferentes.",
+    "Juliana Paes viveu Maya.",
+    "Rodrigo Lombardi viveu Raj, o marido de Maya.",
+    "O bordão \"Are baba!\" ficou famoso por minha causa.",
+    "O personagem Tarso lutava contra a esquizofrenia.",
+    "Yvonne era uma vilã sem escrúpulos.",
+    "Tony Ramos viveu o patriarca Opash.",
+    "Norminha traía o marido, o guarda Abel.",
+    "\"Você Não Vale Nada\", da Calcinha Preta, tocou muito na minha trama.",
+    "Parte de mim foi gravada na Índia.",
+    "Meus figurinos tinham saris coloridos.",
+    "Meu nome cita um país asiático.",
+    "Meu nome tem três palavras.",
+    "Meu nome começa com a letra C."
+   ]
+  },
+  {
+   "id": "nov-carminha",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Carminha",
+   "aliases": [
+    "carminha",
+    "carmen lucia"
+   ],
+   "clues": [
+    "Sou uma personagem de novela.",
+    "Sou a vilã de \"Avenida Brasil\".",
+    "Adriana Esteves me interpretou.",
+    "Abandonei uma menina num lixão.",
+    "Casei com o ex-jogador Tufão por interesse.",
+    "Meu amante e comparsa era Max.",
+    "Minha rival era Nina, que virou cozinheira na minha casa.",
+    "Meu nome verdadeiro é Carmen Lúcia.",
+    "Fui criada por João Emanuel Carneiro.",
+    "Nina me chantageava com fotos minhas com o amante.",
+    "No fim da novela, eu mesma fui parar no lixão.",
+    "Morei no bairro do Divino.",
+    "Minhas caras e bocas viraram memes.",
+    "Apareci na TV em 2012.",
+    "Fingia ser uma esposa perfeita.",
+    "Meu marido vivia sendo enganado por mim.",
+    "Sou uma das vilãs mais famosas da TV brasileira.",
+    "Sou uma mulher.",
+    "Meu apelido tem oito letras.",
+    "Meu apelido começa com a letra C."
+   ]
+  },
+  {
+   "id": "nov-nazare-tedesco",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Nazaré Tedesco",
+   "aliases": [
+    "nazare",
+    "nazare tedesco"
+   ],
+   "clues": [
+    "Sou uma personagem de novela.",
+    "Sou a vilã de \"Senhora do Destino\".",
+    "Renata Sorrah me interpretou.",
+    "Roubei um bebê numa maternidade.",
+    "Criei a menina roubada como se fosse minha filha.",
+    "Empurrava pessoas da escada.",
+    "Uma cena minha fazendo contas virou meme no mundo todo.",
+    "Muita gente conhece meu rosto pelo \"meme da matemática\".",
+    "Fui criada por Aguinaldo Silva.",
+    "Minha rival era Maria do Carmo.",
+    "Casei por interesse.",
+    "A menina que criei se chamava Isabel.",
+    "Apareci na TV entre 2004 e 2005.",
+    "Às vezes, usava uma tesoura como arma.",
+    "Sou uma das vilãs mais lembradas da Globo.",
+    "Morava no Rio de Janeiro.",
+    "Fingia ser boazinha para enganar os outros.",
+    "Sou uma mulher.",
+    "Meu sobrenome é de origem italiana.",
+    "Meu nome começa com a letra N."
+   ]
+  },
+  {
+   "id": "nov-felix",
+   "type": "pessoa",
+   "difficulty": "medio",
+   "answer": "Félix",
+   "aliases": [
+    "felix",
+    "felix khoury"
+   ],
+   "clues": [
+    "Sou um personagem de novela.",
+    "Sou de \"Amor à Vida\", de 2013.",
+    "Mateus Solano me interpretou.",
+    "Fui criado por Walcyr Carrasco.",
+    "Joguei minha sobrinha recém-nascida numa caçamba de lixo.",
+    "Minha família era dona do hospital San Magno.",
+    "Meu pai era o médico César Khoury.",
+    "Minha mãe era Pilar, vivida por Susana Vieira.",
+    "Eu soltava frases ácidas e engraçadas.",
+    "Comecei como vilão e virei o queridinho do público.",
+    "Protagonizei o primeiro beijo entre dois homens numa novela da Globo.",
+    "No final, meu par era Niko.",
+    "Thiago Fragoso viveu o meu par romântico.",
+    "Minha irmã Paloma era a protagonista.",
+    "Vivi um casamento de fachada com Edith.",
+    "Depois de perder tudo, vendi cachorro-quente na rua.",
+    "No fim, fiz as pazes com o meu pai.",
+    "Sou um homem.",
+    "Meu nome tem cinco letras.",
+    "Meu nome começa com a letra F."
+   ]
+  },
+  {
+   "id": "nov-odete-roitman",
+   "type": "pessoa",
+   "difficulty": "medio",
+   "answer": "Odete Roitman",
+   "aliases": [
+    "odete",
+    "odete roitman"
+   ],
+   "clues": [
+    "Sou uma personagem de novela.",
+    "Sou a vilã de \"Vale Tudo\".",
+    "Beatriz Segall me interpretou em 1988.",
+    "Débora Bloch me interpretou no remake de 2025.",
+    "Vivia falando mal do Brasil.",
+    "Era dona da companhia aérea TCA.",
+    "Fui assassinada e o país inteiro quis saber quem me matou.",
+    "Quem me matou foi Leila.",
+    "Minha filha Heleninha sofria com o alcoolismo.",
+    "Meu filho se chamava Afonso.",
+    "Fui criada por Gilberto Braga, Aguinaldo Silva e Leonor Bassères.",
+    "Era rica, elegante e cruel.",
+    "Morava na Europa e voltei para cuidar dos negócios.",
+    "Sou uma das vilãs mais famosas da TV.",
+    "Morri com tiros.",
+    "Minha morte aconteceu perto do fim da novela.",
+    "Meu sobrenome é de origem estrangeira.",
+    "Sou uma mulher.",
+    "Meu sobrenome começa com a letra R.",
+    "Meu primeiro nome começa com a letra O."
+   ]
+  },
+  {
+   "id": "nov-viuva-porcina",
+   "type": "pessoa",
+   "difficulty": "dificil",
+   "answer": "Viúva Porcina",
+   "aliases": [
+    "porcina",
+    "viuva porcina"
+   ],
+   "clues": [
+    "Sou uma personagem de novela.",
+    "Sou de \"Roque Santeiro\".",
+    "Regina Duarte me interpretou.",
+    "Era \"a que foi sem nunca ter sido\".",
+    "Vivia na cidade fictícia de Asa Branca.",
+    "Namorava o coronel Sinhozinho Malta.",
+    "Usava roupas exageradas e muito coloridas.",
+    "Dizia que o meu marido, tido como santo, tinha morrido.",
+    "Meu \"marido\" voltou vivo e bagunçou tudo.",
+    "Fui criada por Dias Gomes.",
+    "Apareci na TV em 1985.",
+    "Tinha um jeito escandaloso e engraçado.",
+    "Lima Duarte contracenava comigo como meu amado.",
+    "José Wilker viveu o homem que eu dizia ser meu marido.",
+    "Meu jeito de falar foi imitado no Brasil inteiro.",
+    "Minha casa era cheia de enfeites e exageros.",
+    "Sou uma das personagens mais lembradas dos anos 80.",
+    "Sou uma mulher.",
+    "Meu nome tem um título que fala da minha suposta condição de esposa.",
+    "Sem o título, meu nome começa com a letra P."
+   ]
+  }
+ ]
+}

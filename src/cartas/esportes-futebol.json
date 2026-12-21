@@ -1,0 +1,337 @@
+{
+ "area": {
+  "id": "esportes",
+  "name": "Esportes",
+  "emoji": "⚽"
+ },
+ "cards": [
+  {
+   "id": "fut-neymar",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Neymar",
+   "aliases": [
+    "neymar",
+    "neymar jr",
+    "neymar junior"
+   ],
+   "clues": [
+    "Sou um jogador de futebol.",
+    "Nasci em Mogi das Cruzes, São Paulo, em 1992.",
+    "Fui revelado pelo Santos.",
+    "Joguei no Barcelona ao lado de Messi e Suárez.",
+    "Fui para o PSG numa das transferências mais caras da história.",
+    "Passei Pelé e virei o maior artilheiro da Seleção.",
+    "Ganhei a medalha de ouro olímpica em 2016, no Rio.",
+    "Bati o pênalti decisivo na final olímpica de 2016.",
+    "Machuquei uma vértebra na Copa de 2014 e saí do torneio.",
+    "Joguei no Al-Hilal, da Arábia Saudita.",
+    "Voltei ao Santos em 2025.",
+    "Visto a camisa 10 da Seleção.",
+    "Meu pai também tem o meu nome.",
+    "Sou conhecido pelos dribles e pelos cortes de cabelo.",
+    "Ganhei a Champions League em 2015.",
+    "Ganhei a Libertadores de 2011.",
+    "Sou fã de pôquer e de videogame.",
+    "Sou brasileiro.",
+    "Meu nome tem seis letras.",
+    "Meu nome começa com a letra N."
+   ]
+  },
+  {
+   "id": "fut-ronaldo",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Ronaldo",
+   "aliases": [
+    "ronaldo",
+    "ronaldo fenomeno",
+    "fenomeno",
+    "ronaldo nazario"
+   ],
+   "clues": [
+    "Sou um ex-jogador de futebol.",
+    "Meu apelido quer dizer algo extraordinário.",
+    "Fui campeão do mundo com a Seleção em 1994 e em 2002.",
+    "Fui o artilheiro da Copa de 2002, com 8 gols.",
+    "Fiz os dois gols da final de 2002 contra a Alemanha.",
+    "Fui eleito três vezes o melhor jogador do mundo pela FIFA.",
+    "Comecei no São Cristóvão e virei profissional no Cruzeiro.",
+    "Joguei no PSV, Barcelona, Inter de Milão e Real Madrid.",
+    "Também joguei no Milan e no Corinthians.",
+    "Meu corte de cabelo na Copa de 2002 virou moda.",
+    "Sofri lesões graves no joelho.",
+    "Depois de parar, fui dono do Cruzeiro e do Valladolid.",
+    "Passei mal antes da final da Copa de 1998.",
+    "Nasci no Rio de Janeiro, em 1976.",
+    "Usava a camisa 9.",
+    "Marquei 15 gols em Copas do Mundo.",
+    "Meu sobrenome é Nazário.",
+    "Sou brasileiro.",
+    "Meu primeiro nome tem seis letras.",
+    "Meu primeiro nome começa com a letra R."
+   ]
+  },
+  {
+   "id": "fut-messi",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Lionel Messi",
+   "aliases": [
+    "messi",
+    "lionel messi",
+    "leo messi"
+   ],
+   "clues": [
+    "Sou um jogador de futebol.",
+    "Nasci em Rosário, na Argentina, em 1987.",
+    "Fui para o Barcelona ainda criança.",
+    "Ganhei a Copa do Mundo de 2022.",
+    "Ganhei a Bola de Ouro oito vezes.",
+    "Sou canhoto.",
+    "Joguei no PSG depois de sair do Barcelona.",
+    "Fui jogar no Inter Miami, nos Estados Unidos.",
+    "Quando criança, fiz tratamento com hormônio de crescimento.",
+    "Sou o maior artilheiro da história do Barcelona.",
+    "Ganhei a Copa América de 2021, no Maracanã.",
+    "Meu apelido é \"La Pulga\".",
+    "Visto a camisa 10.",
+    "Fui comparado a Maradona a vida toda.",
+    "Ganhei quatro Champions League.",
+    "Rivalizei por anos com Cristiano Ronaldo.",
+    "Fui eleito o melhor jogador das Copas de 2014 e de 2022.",
+    "Sou argentino.",
+    "Meu sobrenome tem cinco letras.",
+    "Meu sobrenome começa com a letra M."
+   ]
+  },
+  {
+   "id": "fut-cristiano",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Cristiano Ronaldo",
+   "aliases": [
+    "cristiano ronaldo",
+    "cristiano",
+    "cr7"
+   ],
+   "clues": [
+    "Sou um jogador de futebol.",
+    "Nasci na Ilha da Madeira, em Portugal, em 1985.",
+    "Comecei no Sporting.",
+    "Fiz sucesso no Manchester United.",
+    "Sou o maior artilheiro da história do Real Madrid.",
+    "Também joguei na Juventus.",
+    "Fui jogar no Al-Nassr, da Arábia Saudita.",
+    "Ganhei a Eurocopa de 2016 com Portugal.",
+    "Comemoro os gols com um grito de \"Siu!\".",
+    "Ganhei cinco Bolas de Ouro.",
+    "Sou o maior artilheiro da história das seleções.",
+    "Ganhei cinco Champions League.",
+    "Uso a camisa 7.",
+    "Meu apelido é CR7.",
+    "O aeroporto da Madeira leva o meu nome.",
+    "Sou uma das pessoas com mais seguidores no Instagram.",
+    "Rivalizei por anos com Messi.",
+    "Sou português.",
+    "Meu primeiro nome tem nove letras.",
+    "Meu primeiro nome começa com a letra C."
+   ]
+  },
+  {
+   "id": "fut-zico",
+   "type": "pessoa",
+   "difficulty": "medio",
+   "answer": "Zico",
+   "aliases": [
+    "zico",
+    "arthur antunes coimbra"
+   ],
+   "clues": [
+    "Sou um ex-jogador de futebol.",
+    "Sou o maior ídolo da história do Flamengo.",
+    "Meu apelido é \"Galinho de Quintino\".",
+    "Ganhei a Libertadores e o Mundial com o Flamengo em 1981.",
+    "Joguei a Copa de 1982 na Seleção de Telê Santana.",
+    "Joguei na Udinese, da Itália.",
+    "Ajudei a popularizar o futebol no Japão, jogando no Kashima Antlers.",
+    "Fui técnico da seleção do Japão.",
+    "Meu nome de batismo é Arthur Antunes Coimbra.",
+    "Era mestre em cobranças de falta.",
+    "Perdi um pênalti contra a França na Copa de 1986.",
+    "Sou o maior artilheiro da história do Maracanã.",
+    "Nasci no Rio de Janeiro, em 1953.",
+    "Usava a camisa 10.",
+    "Fui secretário de Esportes do governo federal.",
+    "Tenho um centro de futebol com o meu nome no Rio.",
+    "Meu irmão Edu também foi jogador.",
+    "Sou brasileiro.",
+    "Meu apelido tem quatro letras.",
+    "Meu apelido começa com a letra Z."
+   ]
+  },
+  {
+   "id": "fut-garrincha",
+   "type": "pessoa",
+   "difficulty": "dificil",
+   "answer": "Garrincha",
+   "aliases": [
+    "garrincha",
+    "mane garrincha"
+   ],
+   "clues": [
+    "Sou um ex-jogador de futebol.",
+    "Fui campeão do mundo em 1958 e em 1962.",
+    "Fui o grande nome do Brasil na Copa de 1962.",
+    "Meu apelido é o nome de um passarinho.",
+    "Me chamavam de \"Alegria do Povo\".",
+    "Também me chamavam de \"Anjo das Pernas Tortas\".",
+    "Joguei a maior parte da carreira no Botafogo.",
+    "Era um driblador incrível pela ponta direita.",
+    "Nasci em Pau Grande, no estado do Rio de Janeiro.",
+    "Meu nome era Manuel Francisco dos Santos.",
+    "Fui casado com a cantora Elza Soares.",
+    "Quando jogava junto com Pelé, a Seleção nunca perdia.",
+    "Usava a camisa 7.",
+    "Morri em 1983.",
+    "O estádio de Brasília leva o meu nome.",
+    "Tinha uma perna mais curta que a outra.",
+    "Chamava todos os marcadores de \"João\".",
+    "Sou brasileiro.",
+    "Meu apelido tem nove letras.",
+    "Meu apelido começa com a letra G."
+   ]
+  },
+  {
+   "id": "fut-marta",
+   "type": "pessoa",
+   "difficulty": "medio",
+   "answer": "Marta",
+   "aliases": [
+    "marta",
+    "marta silva",
+    "marta vieira"
+   ],
+   "clues": [
+    "Sou uma jogadora de futebol.",
+    "Fui eleita seis vezes a melhor jogadora do mundo pela FIFA.",
+    "Nasci em Dois Riachos, em Alagoas.",
+    "Sou a maior artilheira da história das Copas do Mundo.",
+    "Marquei gols em cinco Copas diferentes.",
+    "Joguei na Suécia, pelo Umeå.",
+    "Joguei nos Estados Unidos, no Orlando Pride.",
+    "Ganhei medalhas de prata olímpicas pela Seleção.",
+    "Meu discurso na Copa de 2019, pedindo apoio às novas gerações, ficou famoso.",
+    "Fui chamada de \"Pelé de saias\".",
+    "Sou embaixadora da ONU Mulheres.",
+    "Uso a camisa 10 da Seleção.",
+    "Fui a primeira mulher na Calçada da Fama do Maracanã.",
+    "Comecei jogando bola com os meninos na rua.",
+    "Sou canhota.",
+    "A FIFA criou um prêmio de gol mais bonito do futebol feminino com o meu nome.",
+    "Joguei muitos anos pela Seleção Brasileira.",
+    "Sou brasileira.",
+    "Meu nome tem cinco letras.",
+    "Meu nome começa com a letra M."
+   ]
+  },
+  {
+   "id": "fut-romario",
+   "type": "pessoa",
+   "difficulty": "medio",
+   "answer": "Romário",
+   "aliases": [
+    "romario",
+    "baixinho"
+   ],
+   "clues": [
+    "Sou um ex-jogador de futebol.",
+    "Fui o craque do tetra, em 1994.",
+    "Fui eleito o melhor jogador do mundo pela FIFA em 1994.",
+    "Fui revelado pelo Vasco.",
+    "Joguei no PSV e no Barcelona.",
+    "Era mestre em fazer gols dentro da área.",
+    "Fiz o drible \"rabo de vaca\" contra o Real Madrid.",
+    "Também joguei no Flamengo e no Fluminense.",
+    "Comemorei o meu \"milésimo gol\" em 2007.",
+    "Virei senador pelo Rio de Janeiro.",
+    "Meu apelido é \"Baixinho\".",
+    "Fiquei fora da Copa de 1998 por lesão.",
+    "Fiz dupla com Bebeto em 1994.",
+    "Usava a camisa 11 na Seleção.",
+    "Nasci no Rio de Janeiro, em 1966.",
+    "Defendo a inclusão de pessoas com síndrome de Down.",
+    "Fui artilheiro de muitos campeonatos.",
+    "Sou brasileiro.",
+    "Meu nome tem sete letras.",
+    "Meu nome começa com a letra R."
+   ]
+  },
+  {
+   "id": "fut-flamengo",
+   "type": "coisa",
+   "difficulty": "facil",
+   "answer": "Flamengo",
+   "aliases": [
+    "flamengo",
+    "mengao",
+    "mengo"
+   ],
+   "clues": [
+    "Sou um clube de futebol.",
+    "Fico no Rio de Janeiro.",
+    "Minhas cores são vermelho e preto.",
+    "Meu mascote é o urubu.",
+    "Tenho uma das maiores torcidas do Brasil.",
+    "Fui fundado em 1895, como clube de remo.",
+    "Zico é o meu maior ídolo.",
+    "Ganhei a Libertadores e o Mundial em 1981.",
+    "Ganhei a Libertadores de 2019 com dois gols de Gabigol no fim.",
+    "Jorge Jesus foi o meu técnico em 2019.",
+    "Minha sede fica na Gávea.",
+    "Meu centro de treinamento se chama Ninho do Urubu.",
+    "Mando meus jogos no Maracanã.",
+    "Faço o clássico Fla-Flu.",
+    "Meu apelido é \"Mengão\".",
+    "Ganhei a Libertadores também em 2022.",
+    "Minha torcida é chamada de Nação Rubro-Negra.",
+    "Sou da Zona Sul do Rio.",
+    "Meu nome tem oito letras.",
+    "Meu nome começa com a letra F."
+   ]
+  },
+  {
+   "id": "fut-ronaldinho",
+   "type": "pessoa",
+   "difficulty": "facil",
+   "answer": "Ronaldinho Gaúcho",
+   "aliases": [
+    "ronaldinho",
+    "ronaldinho gaucho",
+    "r10"
+   ],
+   "clues": [
+    "Sou um ex-jogador de futebol.",
+    "Nasci em Porto Alegre, em 1980.",
+    "Fui revelado pelo Grêmio.",
+    "Fui campeão do mundo em 2002.",
+    "Fiz um gol de falta por cobertura contra a Inglaterra, na Copa de 2002.",
+    "Fui eleito o melhor do mundo pela FIFA em 2004 e 2005.",
+    "Ganhei a Bola de Ouro em 2005.",
+    "Brilhei no Barcelona.",
+    "Fui aplaudido de pé pela torcida do Real Madrid, no Bernabéu.",
+    "Ganhei a Libertadores com o Atlético Mineiro em 2013.",
+    "Também joguei no PSG, no Milan e no Flamengo.",
+    "Era famoso pelo sorriso e pelos dribles.",
+    "Meu irmão Assis também foi jogador e meu empresário.",
+    "Fazia o elástico e dava passes sem olhar.",
+    "Usava a camisa 10 no Barcelona.",
+    "Ganhei a Champions League em 2006.",
+    "Também me chamam de \"Bruxo\".",
+    "Sou brasileiro.",
+    "Meu apelido junta meu nome e o estado onde nasci.",
+    "Meu nome começa com a letra R."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "area": {
+  "id": "lugares-do-brasil",
+  "name": "Lugares do Brasil",
+  "emoji": "🗺️"
+ },
+ "cards": [
+  {
+   "id": "lug-noronha",
+   "type": "lugar",
+   "difficulty": "medio",
+   "answer": "Fernando de Noronha",
+   "aliases": [
+    "noronha",
+    "fernando de noronha"
+   ],
+   "clues": [
+    "Sou um lugar.",
+    "Sou um arquipélago brasileiro.",
+    "Fico no Oceano Atlântico, a uns 350 km da costa.",
+    "Pertenço ao estado de Pernambuco.",
+    "A Baía do Sancho, uma das praias mais bonitas do mundo, fica em mim.",
+    "Sou famoso pelos golfinhos-rotadores.",
+    "Os visitantes pagam uma taxa para ficar aqui.",
+    "O Morro do Pico é meu cartão-postal.",
+    "Sou Patrimônio Natural da Humanidade.",
+    "Sou ótimo para mergulho.",
+    "Tartarugas marinhas desovam nas minhas praias.",
+    "O número de visitantes é controlado.",
+    "Já fui um presídio.",
+    "Meu nome homenageia um comerciante português.",
+    "Tenho um parque nacional marinho.",
+    "A Praia do Leão também fica aqui.",
+    "Fico no Nordeste.",
+    "Tenho um aeroporto pequeno.",
+    "Meu nome tem três palavras.",
+    "Meu nome começa com a letra F."
+   ]
+  },
+  {
+   "id": "lug-lencois",
+   "type": "lugar",
+   "difficulty": "medio",
+   "answer": "Lençóis Maranhenses",
+   "aliases": [
+    "lencois",
+    "lencois maranhenses"
+   ],
+   "clues": [
+    "Sou um lugar.",
+    "Sou um parque nacional.",
+    "Tenho dunas brancas enormes.",
+    "Entre as dunas, formam-se lagoas de água da chuva.",
+    "Minhas lagoas ficam mais cheias no meio do ano.",
+    "Fico no Maranhão.",
+    "Barreirinhas é a porta de entrada para me visitar.",
+    "Pareço um deserto, mas chove muito aqui.",
+    "A Lagoa Azul e a Lagoa Bonita ficam em mim.",
+    "Virei Patrimônio Natural da Humanidade em 2024.",
+    "Os turistas chegam em carros 4x4.",
+    "Vista de cima, pareço tecidos brancos estendidos numa cama.",
+    "O povoado de Atins fica perto de mim.",
+    "Já fui cenário de filmes e novelas.",
+    "Na época das chuvas, aparecem peixes nas lagoas.",
+    "Sou banhado pelo Oceano Atlântico.",
+    "Fico no Nordeste.",
+    "Minha areia é muito fina e branca.",
+    "Meu nome tem duas palavras.",
+    "Meu nome começa com a letra L."
+   ]
+  },
+  {
+   "id": "lug-iguacu",
+   "type": "lugar",
+   "difficulty": "facil",
+   "answer": "Cataratas do Iguaçu",
+   "aliases": [
+    "cataratas",
+    "cataratas do iguacu",
+    "foz do iguacu"
+   ],
+   "clues": [
+    "Sou um lugar.",
+    "Sou um conjunto de quedas-d'água.",
+    "Fico na fronteira entre o Brasil e a Argentina.",
+    "Fico no Paraná.",
+    "Tenho cerca de 275 quedas.",
+    "A Garganta do Diabo é a minha queda mais famosa.",
+    "Fui eleita uma das Sete Maravilhas Naturais do mundo.",
+    "Sou Patrimônio da Humanidade.",
+    "A maior parte das minhas quedas fica do lado argentino.",
+    "Quatis passeiam entre os turistas.",
+    "Fico dentro de um parque nacional.",
+    "Recebo milhões de turistas por ano.",
+    "A usina de Itaipu fica perto de mim.",
+    "Arco-íris aparecem sempre na minha névoa.",
+    "Barcos levam turistas para perto das quedas.",
+    "Meu nome vem do tupi e quer dizer \"água grande\".",
+    "Fico perto da Tríplice Fronteira.",
+    "Sou molhada e barulhenta.",
+    "Meu nome tem três palavras.",
+    "Meu nome começa com a letra C."
+   ]
+  },
+  {
+   "id": "lug-pelourinho",
+   "type": "lugar",
+   "difficulty": "medio",
+   "answer": "Pelourinho",
+   "aliases": [
+    "pelourinho",
+    "pelo"
+   ],
+   "clues": [
+    "Sou um lugar.",
+    "Sou um bairro histórico.",
+    "Fico em Salvador, na Bahia.",
+    "Tenho casarões coloridos do tempo colonial.",
+    "Sou Patrimônio da Humanidade.",
+    "Michael Jackson gravou um clipe aqui.",
+    "O Olodum ensaia nas minhas ruas.",
+    "Meu nome vem de uma coluna onde pessoas escravizadas eram castigadas.",
+    "Tenho igrejas cheias de ouro, como a de São Francisco.",
+    "A Fundação Casa de Jorge Amado fica aqui.",
+    "Fico na Cidade Alta.",
+    "O Elevador Lacerda leva até perto de mim.",
+    "Minhas ladeiras são de pedra.",
+    "Baianas de acarajé circulam por aqui.",
+    "Sou cheio de música e de capoeira.",
+    "A Igreja do Rosário dos Pretos fica aqui.",
+    "Fico no Nordeste.",
+    "Fico lotado no Carnaval.",
+    "Meu nome tem dez letras.",
+    "Meu nome começa com a letra P."
+   ]
+  },
+  {
+   "id": "lug-ouro-preto",
+   "type": "lugar",
+   "difficulty": "medio",
+   "answer": "Ouro Preto",
+   "aliases": [
+    "ouro preto",
+    "vila rica"
+   ],
+   "clues": [
+    "Sou uma cidade.",
+    "Fico em Minas Gerais.",
+    "Já fui capital de Minas Gerais.",
+    "Já me chamei Vila Rica.",
+    "Nasci com a corrida do metal mais precioso do Brasil colonial.",
+    "Fui o centro da Inconfidência Mineira.",
+    "Tenho obras de Aleijadinho.",
+    "Fui a primeira cidade brasileira a virar Patrimônio da Humanidade.",
+    "Minhas ladeiras são muito íngremes.",
+    "Minhas repúblicas de estudantes são famosas.",
+    "A Igreja de São Francisco de Assis fica aqui.",
+    "Tenho um carnaval universitário famoso.",
+    "Dá para visitar minas antigas.",
+    "A Praça Tiradentes é o meu centro.",
+    "Minhas casas são do período colonial.",
+    "Fico perto de Mariana.",
+    "Fico no Sudeste.",
+    "Tenho uma universidade federal.",
+    "Meu nome tem duas palavras.",
+    "Meu nome começa com a letra O."
+   ]
+  },
+  {
+   "id": "lug-pao-de-acucar",
+   "type": "lugar",
+   "difficulty": "facil",
+   "answer": "Pão de Açúcar",
+   "aliases": [
+    "pao de acucar"
+   ],
+   "clues": [
+    "Sou um lugar.",
+    "Sou um morro.",
+    "Fico no Rio de Janeiro.",
+    "Um bondinho leva os turistas até o meu topo.",
+    "Meu bondinho foi inaugurado em 1912.",
+    "Fico na entrada da Baía de Guanabara.",
+    "Antes de chegar ao meu topo, passa-se pelo Morro da Urca.",
+    "Sou ótimo para ver o pôr do sol.",
+    "Escaladores sobem pelas minhas paredes.",
+    "Tenho cerca de 396 metros de altura.",
+    "Fico no bairro da Urca.",
+    "Apareci num filme de James Bond.",
+    "Faço parte da paisagem carioca que é Patrimônio da Humanidade.",
+    "Sou de rocha.",
+    "Fico de frente para o Cristo Redentor.",
+    "Dizem que meu formato lembra um antigo molde usado nos engenhos.",
+    "Fico no Sudeste.",
+    "Sou um cartão-postal do Brasil.",
+    "Meu nome tem três palavras.",
+    "Meu nome começa com a letra P."
+   ]
+  },
+  {
+   "id": "lug-bonito",
+   "type": "lugar",
+   "difficulty": "medio",
+   "answer": "Bonito",
+   "aliases": [
+    "bonito"
+   ],
+   "clues": [
+    "Sou uma cidade.",
+    "Fico em Mato Grosso do Sul.",
+    "Sou famosa pelos rios de água cristalina.",
+    "Os turistas fazem flutuação no meio dos peixes.",
+    "A Gruta do Lago Azul fica perto de mim.",
+    "O Buraco das Araras é uma atração da região.",
+    "Sou referência em ecoturismo.",
+    "O número de visitantes nos passeios é controlado.",
+    "A água é clara por causa do calcário.",
+    "Peixes piraputangas nadam ao lado dos turistas.",
+    "O Rio da Prata é um dos passeios mais famosos daqui.",
+    "Tenho cachoeiras e grutas.",
+    "Fico perto do Pantanal.",
+    "Os passeios precisam de guia.",
+    "Fico no Centro-Oeste.",
+    "Dá para descer de rapel no Abismo Anhumas.",
+    "Meu nome é um adjetivo.",
+    "Sou uma cidade pequena.",
+    "Meu nome tem seis letras.",
+    "Meu nome começa com a letra B."
+   ]
+  },
+  {
+   "id": "lug-gramado",
+   "type": "lugar",
+   "difficulty": "facil",
+   "answer": "Gramado",
+   "aliases": [
+    "gramado"
+   ],
+   "clues": [
+    "Sou uma cidade.",
+    "Fico no Rio Grande do Sul.",
+    "Fico na Serra Gaúcha.",
+    "Minha arquitetura lembra a da Alemanha e da Suíça.",
+    "Sou famosa pelo chocolate caseiro.",
+    "Tenho um festival de cinema famoso.",
+    "O Natal Luz é o meu grande evento de fim de ano.",
+    "Sou vizinha de Canela.",
+    "O Lago Negro é um dos meus passeios.",
+    "Faz muito frio aqui no inverno.",
+    "Sou muito procurada por casais em lua de mel.",
+    "Muitos restaurantes servem fondue.",
+    "A Rua Coberta fica no meu centro.",
+    "Minhas ruas têm hortênsias.",
+    "O parque de neve Snowland fica aqui.",
+    "O troféu do meu festival se chama Kikito.",
+    "Fico no Sul.",
+    "Sou uma cidade turística.",
+    "Meu nome tem sete letras.",
+    "Meu nome começa com a letra G."
+   ]
+  },
+  {
+   "id": "lug-teatro-amazonas",
+   "type": "lugar",
+   "difficulty": "dificil",
+   "answer": "Teatro Amazonas",
+   "aliases": [
+    "teatro amazonas"
+   ],
+   "clues": [
+    "Sou um lugar.",
+    "Sou uma casa de espetáculos.",
+    "Fico em Manaus.",
+    "Fui inaugurado em 1896.",
+    "Fui construído no auge do ciclo da borracha.",
+    "Minha cúpula tem as cores da bandeira do Brasil.",
+    "Minha cúpula é coberta por milhares de peças de cerâmica.",
+    "Muitos dos meus materiais vieram da Europa.",
+    "Recebo um festival de ópera todos os anos.",
+    "Fico no Largo de São Sebastião.",
+    "A calçada em frente tem ondas pretas e brancas.",
+    "Tenho estilo renascentista.",
+    "Apareço no filme \"Fitzcarraldo\".",
+    "Tenho lustres vindos da Europa.",
+    "Fico no meio da Amazônia.",
+    "Sou o cartão-postal da minha cidade.",
+    "Fico no Norte.",
+    "Sou um palco de óperas.",
+    "Meu nome tem duas palavras.",
+    "Meu nome começa com a letra T."
+   ]
+  },
+  {
+   "id": "lug-jalapao",
+   "type": "lugar",
+   "difficulty": "dificil",
+   "answer": "Jalapão",
+   "aliases": [
+    "jalapao"
+   ],
+   "clues": [
+    "Sou um lugar.",
+    "Fico no Tocantins.",
+    "Tenho dunas alaranjadas.",
+    "Meus fervedouros não deixam as pessoas afundarem.",
+    "Sou famoso pelo capim-dourado.",
+    "O artesanato de capim-dourado é tradicional aqui.",
+    "A Cachoeira da Velha fica em mim.",
+    "A Pedra Furada é uma das minhas atrações.",
+    "Os passeios costumam ser feitos de 4x4.",
+    "Sou uma região do Cerrado.",
+    "Tenho um parque estadual com o meu nome.",
+    "Mateiros é uma das cidades de acesso.",
+    "Os fervedouros são nascentes de água cristalina.",
+    "Tenho rios de águas transparentes.",
+    "Sou um destino de ecoturismo e aventura.",
+    "Fico longe das grandes cidades.",
+    "Fico no Norte.",
+    "Tenho serras e chapadas.",
+    "Meu nome tem sete letras.",
+    "Meu nome começa com a letra J."
+   ]
+  }
+ ]
+}
