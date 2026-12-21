@@ -73,7 +73,7 @@ public class MainActivity extends Activity {
         status.setTextColor(Color.WHITE);
         status.setTextSize(24);
         status.setGravity(Gravity.CENTER);
-        status.setText("🎲 Iniciando o Perfil Festa…");
+        status.setText("🎮 Iniciando o Game App TV…");
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         root.addView(status, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
@@ -163,7 +163,7 @@ public class MainActivity extends Activity {
             it.putExtra("jitless", true);
             startService(it);
             startedAt = System.currentTimeMillis();
-            status.setText("🎲 Iniciando o Perfil Festa (modo compatível)…");
+            status.setText("🎮 Iniciando o Game App TV (modo compatível)…");
             handler.postDelayed(this::pollRuntime, 500);
             return;
         }

@@ -3,6 +3,8 @@ const socket = io({ auth: { role: 'screen', token: QS.get('token') || '' } });
 let ST = null;
 let fxT = null;
 let lastPhase = '';
+let lastKey = '';
+let homeSel = 0;
 let lastCurrent = null;
 let cardScores = {}; // placar no início da carta (para animar a corrida na revelação)
 
@@ -78,6 +80,7 @@ function showToast(msg) { const t = $('#toastTv'); t.textContent = msg; t.style.
 
 function onFx(f) {
   if (!ST) return;
+  if (f.type.startsWith('u_')) return onUnoFx(f);
   const t = teamById(ST, f.teamId);
   const tl = teamLabel(t);
   switch (f.type) {
@@ -147,8 +150,14 @@ function renderRace(box, st, { highlight = null, lane = false, from = null } = {
 function render() {
   const st = ST;
   if (!st) return;
-  $('#qrMini').classList.toggle('hidden', st.phase === 'lobby');
-  $('#floaters').style.display = ['lobby', 'teams', 'end', 'waiting'].includes(st.phase) ? '' : 'none';
+  const game = st.hub ? st.hub.game : 'perfil';
+  const unoPh = st.uno ? st.uno.phase : '';
+  $('#qrMini').classList.toggle('hidden', game === 'home' || (game === 'perfil' && st.phase === 'lobby'));
+  $('#floaters').style.display = game === 'home' || (game === 'perfil' && ['lobby', 'teams', 'end', 'waiting'].includes(st.phase)) || (game === 'uno' && unoPh === 'lobby') ? '' : 'none';
+  const key = game + ':' + (game === 'uno' ? unoPh : st.phase);
+  if (key !== lastKey) { lastKey = key; if (menuOpen) buildMenu(); }
+  if (game === 'home') return renderHome(st);
+  if (game === 'uno') return renderUno(st);
   const changed = st.phase !== lastPhase;
   if (changed) {
     if (st.phase === 'reveal') renderRace($('#lanes'), st, { lane: true, from: cardScores });
@@ -340,7 +349,21 @@ let menuIdx = 0;
 let menuItems = [];
 function buildMenu() {
   const p = ST ? ST.phase : 'lobby';
+  const game = ST && ST.hub ? ST.hub.game : 'perfil';
   menuItems = [];
+  if (game === 'uno') {
+    const up = ST.uno ? ST.uno.phase : 'lobby';
+    if (up === 'playing') menuItems.push(['⏭️ Pular a vez de quem está jogando', () => socket.emit('uno:skip')]);
+    if (up === 'roundEnd') menuItems.push(['▶️ Próxima rodada', () => socket.emit('uno:next')]);
+    if (up === 'lobby') menuItems.push(['▶️ Começar o UNO', () => socket.emit('uno:start', (r) => r && r.error && showToast(r.error))]);
+    if (up !== 'lobby') menuItems.push(['⬅️ Voltar às regras do UNO', () => socket.emit('uno:lobby')]);
+    menuItems.push(['🎮 Trocar de jogo', () => socket.emit('hub:home')]);
+    menuItems.push(['✖️ Fechar menu', () => {}]);
+    menuIdx = Math.min(menuIdx, menuItems.length - 1);
+    $('#menuBtns').innerHTML = menuItems.map((m, i) => `<button type="button" class="${i === menuIdx ? 'focus' : ''}" data-i="${i}">${m[0]}</button>`).join('');
+    return;
+  }
+  if (game === 'perfil') menuItems.push(['🎮 Trocar de jogo', () => socket.emit('hub:home')]);
   if (p === 'card') menuItems.push(['⏭️ Pular esta carta', () => socket.emit('host:skip')]);
   if (p === 'reveal' || p === 'waiting') menuItems.push(['▶️ Próxima carta', () => socket.emit('host:next')]);
   if (['card', 'reveal', 'waiting'].includes(p)) menuItems.push(['🏁 Encerrar e ver o placar', () => socket.emit('host:end')]);
@@ -355,6 +378,11 @@ $('#menuBtns').addEventListener('click', (e) => { const b = e.target.closest('bu
 document.addEventListener('keydown', (e) => {
   const k = e.key;
   if (!menuOpen) {
+    if (ST && ST.hub && ST.hub.game === 'home') {
+      if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); homeSel = (homeSel + 1) % GAMES.length; renderHome(ST); return; }
+      if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); homeSel = (homeSel - 1 + GAMES.length) % GAMES.length; renderHome(ST); return; }
+      if (k === 'Enter') { e.preventDefault(); socket.emit('hub:select', GAMES[homeSel].id); return; }
+    }
     if (k === 'Enter' || k === 'Menu' || k === 'ContextMenu' || k === 'm') { e.preventDefault(); showMenu(true); }
     return;
   }
@@ -366,3 +394,157 @@ document.addEventListener('keydown', (e) => {
 });
 window.tvKey = (k) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
 window.tvBack = () => { if (menuOpen) { showMenu(false); return true; } return false; };
+
+// =====================================================================
+// MENU DE JOGOS (Game App TV)
+// =====================================================================
+function gameArt(id) {
+  if (id === 'perfil') return `<div class="pc" style="left:3vw;top:1vh;transform:rotate(-12deg)">?</div><div class="pc" style="left:12vw;top:0;transform:rotate(7deg);border-color:#fff">!</div>`;
+  if (id === 'uno') return `<div style="left:1.6vw;top:2vh;transform:rotate(-14deg)">${unoCard({ c: 'b', v: '7' }, { w: '12vh' })}</div><div style="left:8.6vw;top:0;transform:rotate(-2deg)">${unoCard({ c: 'y', v: 'd2' }, { w: '12vh' })}</div><div style="left:15.6vw;top:1.6vh;transform:rotate(12deg)">${unoCard({ c: 'k', v: 'w4' }, { w: '12vh' })}</div>`;
+  return '';
+}
+function renderHome(st) {
+  setView('vHome');
+  const online = st.players.filter(p => p.online);
+  $('#hmWho').innerHTML = online.slice(0, 8).map(p => `<span>${esc(p.avatar)}</span>`).join('') + `<span class="n">${online.length} no celular</span>`;
+  $('#hmGames').innerHTML = GAMES.map((g, i) => `<div class="game ${g.cls} ${i === homeSel ? 'sel' : ''}"><div class="art">${gameArt(g.id)}</div><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p><div class="chips">${g.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div></div>`).join('')
+    + '<div class="game g-soon"><div style="font-size:9vh">➕</div><h3 style="font-size:3.6vh;text-shadow:none">Em breve</h3><p>Mais jogos chegam com as atualizações</p></div>';
+  $('#hmUrl').textContent = st.url.replace(/^http:\/\//, '').replace(/\/$/, '');
+  const host = playerById(st, st.hostId);
+  $('#hmHost').textContent = host ? `👑 ${host.name} escolhe o jogo` : '👑 Quem entrar primeiro escolhe o jogo';
+}
+
+// =====================================================================
+// UNO no telão
+// =====================================================================
+const colorPill = (c) => `<span class="un-pill"><i style="background:${UNO_COLORS[c] || '#888'}"></i>${esc(UNO_CNAME[c] || '')}</span>`;
+let lastTopKey = '';
+function renderUno(st) {
+  setView('vUno');
+  const U = st.uno || { phase: 'lobby', rules: {} };
+  const r = U.rules || {};
+  const V = UNO_VARIANTS[r.variant] || UNO_VARIANTS.classic;
+  $('#unTitle').textContent = V.name;
+  const house = [];
+  if (r.variant !== 'nomercy') { if (r.stack) house.push('empilhar +2/+4'); if (r.sevenZero) house.push('7-0'); } else house.push('empilhar e 7-0 sempre', 'fora com 25 cartas');
+  if (r.jumpIn) house.push('cortar a vez');
+  $('#unRules').textContent = `${house.length ? 'Regras: ' + house.join(' • ') + ' • ' : ''}partida até ${r.goal} pontos`;
+  const playing = U.phase !== 'lobby';
+  $('#unLobby').classList.toggle('hidden', playing);
+  $('#unTable').classList.toggle('hidden', !playing);
+  $('#vUno').classList.toggle('dark', U.side === 'dark');
+
+  if (!playing) {
+    $('#unPills').innerHTML = '';
+    $('#unLobbyCards').innerHTML = r.variant === 'flip'
+      ? unoCard({ c: 'y', v: 'flip' }, { w: '14vh' }) + unoCard({ c: 'v', v: 'skipall' }, { w: '14vh' }) + unoCard({ c: 'k', v: 'wdc' }, { w: '14vh' })
+      : r.variant === 'nomercy'
+        ? unoCard({ c: 'k', v: 'wd10' }, { w: '14vh' }) + unoCard({ c: 'r', v: 'discall' }, { w: '14vh' }) + unoCard({ c: 'k', v: 'roulette' }, { w: '14vh' })
+        : unoCard({ c: 'r', v: '7' }, { w: '14vh' }) + unoCard({ c: 'g', v: 'rev' }, { w: '14vh' }) + unoCard({ c: 'k', v: 'w4' }, { w: '14vh' });
+    const online = st.players.filter(p => p.online);
+    $('#unLobbyT').textContent = `${V.name} • ${online.length} jogador${online.length === 1 ? '' : 'es'}`;
+    $('#unBubbles').innerHTML = online.map(p => `<div class="bub"><div class="av" style="border-color:${p.color};background:${p.color}26">${p.id === st.hostId ? '<span class="crown">👑</span>' : ''}${esc(p.avatar)}</div><b>${esc(p.name)}</b></div>`).join('');
+    const host = playerById(st, st.hostId);
+    $('#unLobbyHint').innerHTML = `${esc(V.desc)}<br>👑 <b>${esc(host ? host.name : 'O anfitrião')}</b> escolhe o modo e começa pelo celular • de 2 a 10 jogadores`;
+    $('#unRound').classList.add('hidden');
+    return;
+  }
+
+  // mesa
+  $('#unPills').innerHTML = colorPill(U.color) + `<span class="un-pill">${U.dir === 1 ? '↻ horário' : '↺ anti-horário'}</span>` + (r.variant === 'flip' ? `<span class="un-pill">${U.side === 'dark' ? '🌑 lado escuro' : '☀️ lado claro'}</span>` : '') + `<span class="un-pill">Rodada ${U.round}</span>`;
+  $('#unDir').classList.toggle('ccw', U.dir !== 1);
+  $('#unDeck').innerHTML = unoCard(U.deckBack, { w: '13vh', back: !U.deckBack, side: U.side === 'dark' ? 'light' : 'dark' }) + `<small>COMPRAR • ${U.deckCount}</small>`;
+  const topKey = `${JSON.stringify(U.top)}|${JSON.stringify(U.prev)}|${U.round}|${U.side}`;
+  if (topKey !== lastTopKey) {
+    $('#unPile').innerHTML = (U.prev ? unoCard(U.prev, { w: '15vh', cls: 'prev', side: U.side }) : '') + unoCard(U.top, { w: '15vh', cls: 'top', side: U.side });
+    lastTopKey = topKey;
+  }
+
+  // lugares em volta da mesa
+  const n = U.order.length;
+  $('#unSeats').innerHTML = U.order.map((id, i) => {
+    const p = playerById(st, id) || { name: '?', avatar: '❔', color: '#888' };
+    const ang = (150 + (i + .5) * 240 / n) * Math.PI / 180;
+    const x = 50 + 41 * Math.cos(ang); const y = 50 + 33 * Math.sin(ang);
+    const cnt = U.counts[id] || 0;
+    const out = U.out.includes(id);
+    const turn = U.phase === 'playing' && (U.awaiting ? U.awaiting.pid === id : U.cur === id);
+    let bubble = '';
+    if (out) bubble = '<span class="bubble bad">FORA</span>';
+    else if (U.catchable === id) bubble = '<span class="bubble bad">sem UNO!</span>';
+    else if (cnt === 1 && U.saidUno.includes(id)) bubble = '<span class="bubble">UNO!</span>';
+    return `<div class="seat ${turn ? 'turn' : ''} ${out ? 'out' : ''}" style="left:${x}%;top:${y}%"><div class="av" style="border-color:${p.color}">${esc(p.avatar)}${bubble}</div><b>${esc(p.name)}</b><div class="mini">${'<i></i>'.repeat(Math.min(cnt, 12))}</div><span class="n">🃏 ${cnt}${U.scores[id] ? ` • ${U.scores[id]} pts` : ''}</span></div>`;
+  }).join('');
+
+  // acumulado de compra
+  const pend = $('#unPending');
+  pend.classList.toggle('hidden', !U.pending);
+  if (U.pending) pend.textContent = `🔥 +${U.pending.n} acumulado!`;
+
+  // faixa da vez
+  const curId = U.awaiting ? U.awaiting.pid : U.cur;
+  const cp = playerById(st, curId) || {};
+  $('#unBanAv').textContent = cp.avatar || '';
+  const nm = `<span class="y">${esc(cp.name || '')}</span>`;
+  let txt = '';
+  if (U.phase !== 'playing') txt = '';
+  else if (U.awaiting && U.awaiting.type === 'color') txt = `🎨 ${nm} está escolhendo a nova cor`;
+  else if (U.awaiting && U.awaiting.type === 'swap') txt = `🔁 ${nm} escolhe com quem trocar de mão`;
+  else if (U.awaiting && U.awaiting.type === 'roulette') txt = `🎯 ${nm} escolhe a cor da roleta e compra até sair ela`;
+  else if (U.pending) txt = `🔥 ${nm}: devolva com outra carta de compra ou compre ${U.pending.n}`;
+  else txt = `Vez de ${nm} — jogue ${esc((UNO_CNAME[U.color] || '').toUpperCase())}${U.top && U.top.c !== 'k' ? ` ou ${esc(/^\d$/.test(U.top.v) ? U.top.v : (UNO_NAME[U.top.v] || ''))}` : ''}`;
+  $('#unBanText').innerHTML = txt;
+  $('#unBanner').style.background = `linear-gradient(90deg, ${UNO_COLORS[U.color] || '#444'}dd, ${UNO_COLORS[U.color] || '#444'}44)`;
+
+  // fim de rodada / partida
+  const box = $('#unRound');
+  if (U.phase === 'roundEnd' || U.phase === 'matchEnd') {
+    const w = playerById(st, U.result.winner) || {};
+    const champ = U.champion ? playerById(st, U.champion) : null;
+    const rows = U.players.slice().sort((a, b) => (U.scores[b] || 0) - (U.scores[a] || 0)).map((id, i) => {
+      const p = playerById(st, id) || {}; const sc = U.scores[id] || 0;
+      return `<tr><td>${i + 1}º ${esc(p.avatar || '')} ${esc(p.name || '')}</td><td><div class="bar"><i style="width:${Math.min(100, sc / r.goal * 100)}%"></i></div></td><td class="p">${sc}</td></tr>`;
+    }).join('');
+    box.innerHTML = champ
+      ? `<div class="kicker" style="font-size:3vh;letter-spacing:.3em;color:#ffd23f;font-weight:900">🏆 CAMPEÃO</div><div class="w"><span class="av">${esc(champ.avatar || '')}</span>${esc(champ.name || '')}</div><div class="hint">${esc(V.name)} • ${U.round} rodada${U.round > 1 ? 's' : ''}</div><table>${rows}</table>`
+      : `<div class="kicker" style="font-size:3vh;letter-spacing:.3em;color:#ffd23f;font-weight:900">FIM DA RODADA ${U.round}</div><div class="w"><span class="av">${esc(w.avatar || '')}</span>${esc(w.name || '')} venceu!</div><div style="font-size:3.4vh;font-weight:800">+${U.result.pts} pontos</div><table>${rows}</table><div class="hint" style="margin-top:2vh" id="unNext"></div>`;
+    box.classList.remove('hidden');
+  } else box.classList.add('hidden');
+}
+
+function onUnoFx(f) {
+  if (!ST) return;
+  const p = playerById(ST, f.pid) || {};
+  const nm = `${p.avatar || ''} ${p.name || ''}`;
+  switch (f.type) {
+    case 'u_play': if (f.extra) showToast(`⇊ ${nm} descartou mais ${f.extra} carta${f.extra > 1 ? 's' : ''}!`); beep(SND.flip); break;
+    case 'u_draw': if (f.n >= 2 && !f.self) { flash('😱', `+${f.n}!`, `${nm} compra ${f.n} cartas`, '#ff5a5f', 1800); beep(SND.wrong); } else if (f.self && f.n > 2) showToast(`${nm} comprou ${f.n} cartas`); break;
+    case 'u_skip': showToast(`⊘ ${nm} perdeu a vez`); break;
+    case 'u_skipall': flash('⊘', 'PULA TODOS!', `${nm} joga de novo`, '#ffd23f', 1600); break;
+    case 'u_rev': showToast(`⇄ ${nm} inverteu o sentido`); break;
+    case 'u_flip': flash('↕', 'VIROU!', f.side === 'dark' ? 'Agora é o lado escuro 🌑' : 'De volta ao lado claro ☀️', f.side === 'dark' ? '#7b2fb0' : '#f9b800', 2200); beep(SND.extra); break;
+    case 'u_uno': flash('📣', 'UNO!', nm, '#ffd23f', 1500); beep(SND.extra); break;
+    case 'u_caught': { const b = playerById(ST, f.by) || {}; flash('🚨', 'PEGO NO FLAGRA!', `${nm} esqueceu o UNO e compra 2 (${b.name || ''} viu)`, '#ff5a5f', 2600); beep(SND.lose); break; }
+    case 'u_swap': { const t = playerById(ST, f.target) || {}; flash('🔁', 'TROCA DE MÃO!', `${nm} ⇄ ${t.avatar || ''} ${t.name || ''}`, '#3d8bff', 2200); break; }
+    case 'u_rotate': flash('🔄', 'TODO MUNDO PASSA A MÃO!', 'Jogaram um 0', '#3d8bff', 2200); break;
+    case 'u_color': showToast(`🎨 ${nm} escolheu ${UNO_CNAME[f.color] || ''}`); break;
+    case 'u_roulette': flash('🎯', 'ROLETA!', `${nm} comprou ${f.n} até sair ${UNO_CNAME[f.color] || ''}`, '#ff5a5f', 2400); break;
+    case 'u_jumpin': flash('⚡', 'CORTOU!', `${nm} jogou fora da vez`, '#ffd23f', 1500); break;
+    case 'u_out': flash('💀', 'ESTÁ FORA!', `${nm} juntou 25 cartas`, '#ff5a5f', 2600); beep(SND.lose); break;
+    case 'u_auto': showToast(`🤖 ${nm} jogou no automático`); break;
+    case 'u_reshuffle': showToast('🔀 Monte embaralhado de novo'); break;
+    case 'u_roundEnd': confetti(40); beep(SND.correct); break;
+    case 'u_matchEnd': confetti(100); beep(SND.end); break;
+    case 'u_round': beep(SND.turn); break;
+  }
+}
+
+// contagem para a próxima rodada / tempo da vez
+setInterval(() => {
+  const U = ST && ST.uno;
+  if (!U) return;
+  const el = $('#unNext');
+  if (el && U.nextAt) el.textContent = `Próxima rodada em ${Math.max(0, Math.ceil((U.nextAt - serverTime()) / 1000))}s`;
+  const t = $('#unBanTime');
+  if (t) t.textContent = U.turnEndsAt ? `⏱️ ${Math.max(0, Math.ceil((U.turnEndsAt - serverTime()) / 1000))}s` : '';
+}, 250);

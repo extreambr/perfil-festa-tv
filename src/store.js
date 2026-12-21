@@ -15,6 +15,7 @@ const DEFAULTS = {
     showClueOnTV: true, // mostra o texto da dica no telão e nos celulares
     revealSeconds: 9,
   },
+  uno: { variant: 'classic', stack: false, sevenZero: false, jumpIn: false, goal: 500, turnSeconds: 0 },
   usedCards: [], // cartas já jogadas (evita repetir até acabar o baralho)
   games: [], // {at, mode, winner, teams:[{name, score}]}
 };

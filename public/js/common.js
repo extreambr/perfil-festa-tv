@@ -49,3 +49,14 @@ const DURATIONS = [
 const AREA_COLORS = ['#ff4d8d', '#3d8bff', '#22c37a', '#ff8a3d', '#a66bff', '#00b8c4', '#e0a800', '#ef5350', '#7cb342', '#8d6e63', '#5c6bc0', '#ec407a'];
 function areaColor(st, id) { const i = (st.areas || []).findIndex(a => a.id === id); return AREA_COLORS[(i < 0 ? 0 : i) % AREA_COLORS.length]; }
 const durationOf = (goal) => DURATIONS.find(d => d.goal === goal) || { icon: '🎯', name: 'Personalizada', goal };
+
+// jogos disponíveis no Game App TV
+const GAMES = [
+  { id: 'perfil', name: 'Perfil', icon: '❓', cls: 'g-perfil', color: 'linear-gradient(135deg,#ff4d8d,#a0105a)', desc: 'Adivinhe quem, o quê, onde ou quando com até 20 dicas.', short: 'Adivinhe com até 20 dicas', chips: ['👥 2 a 16', '🧠 Adivinhação'] },
+  { id: 'uno', name: 'UNO', icon: '🃏', cls: 'g-uno', color: 'linear-gradient(135deg,#e53935,#ff8f00)', desc: 'Descarte todas as cartas antes de todo mundo. Não esqueça de gritar UNO!', short: 'Descarte todas as cartas', chips: ['👥 2 a 10', '🃏 Cartas', '3 modos'] },
+];
+const UNO_VARIANTS = {
+  classic: { name: 'UNO Clássico', icon: '🃏', bg: '#e53935', desc: '108 cartas: números, +2, Pular, Inverter, Coringa e Coringa +4.' },
+  flip: { name: 'UNO Flip', icon: '🔄', bg: 'linear-gradient(135deg,#f9b800 50%,#7b2fb0 50%)', desc: 'Cartas de dois lados. O "Virar" leva todo mundo para o lado escuro: +5, Pular todos e Coringa que compra até sair a cor.' },
+  nomercy: { name: 'UNO Sem Piedade', icon: '💀', bg: '#1b1730', desc: '+6, +10, Roleta, Descartar tudo e Pular todos. Empilhar e 7-0 valem sempre. Com 25 cartas, está fora.' },
+};

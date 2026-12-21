@@ -1,11 +1,16 @@
-# Perfil Festa
+# Game App TV
 
-Jogo de adivinhação no estilo Perfil para festas. A TV é o tabuleiro e o celular de cada jogador é a carta.
-Funciona igual ao Karaokê Festa: o app roda sozinho na TV (Fire TV / Android TV), e os jogadores entram lendo o QR Code com o celular, no mesmo Wi-Fi.
+Central de jogos de festa para a TV (Fire TV / Android TV). Os jogadores entram lendo o QR Code com o celular, no mesmo Wi-Fi. Quem entra primeiro vira o **anfitrião** (👑) e escolhe o jogo; o controle remoto também escolhe (setas e OK).
 
-## Como se joga
+Jogos disponíveis:
+- **Perfil**: adivinhação com até 20 dicas (detalhes abaixo).
+- **UNO**: Clássico, Flip e Sem Piedade (detalhes no fim).
+
+Para trocar de jogo: botão **🎮 Trocar de jogo** no celular do anfitrião, ou **OK/Menu > Trocar de jogo** no controle.
+
+## Perfil: como se joga
 1. Abra o **Perfil Festa** na TV. Aparece o QR Code.
-2. Cada pessoa lê o QR Code, escolhe um bichinho, digita o nome e marca as **áreas de interesse** (Geografia, História, Esportes, Música, Cinema & TV, Ciência & Natureza, Brasil & Cultura, Comida & Bebida, Tecnologia). Quem não marcar nenhuma joga com todas.
+2. Cada pessoa lê o QR Code, escolhe um bichinho e digita o nome. Na sala do Perfil, cada um marca as **áreas de interesse** (Geografia, História, Esportes, Música, Cinema & TV, Ciência & Natureza, Brasil & Cultura, Comida & Bebida, Tecnologia, mais as da pasta online).
 3. Quem entrou primeiro vira o **anfitrião** (👑) e escolhe as regras no celular:
    - **Modo:** Individual, Duplas ou Grupos (de 2 a 8 grupos).
    - **Duração:** Curta (80 pontos), Média (150) ou Longa (250).
@@ -29,12 +34,6 @@ Funciona igual ao Karaokê Festa: o app roda sozinho na TV (Fire TV / Android TV
 - Se a pessoa abrir em outro navegador, basta entrar com o **mesmo nome**: ela recupera o lugar, o time e os pontos.
 - Se o leitor sair, o anfitrião passa a poder confirmar os palpites (sem ver a resposta) ou pular a carta.
 - Quem entra no meio do jogo vai para o time com menos gente (no modo individual, entra jogando sozinho).
-
-### Música do Spotify na TV
-1. Na TV, instale o app **Spotify** (pela loja da Amazon) e entre na conta uma vez.
-2. Abra o Perfil Festa normalmente.
-3. No celular, abra o Spotify, dê play e toque no ícone de **dispositivos** (embaixo do player). Escolha a TV / Fire TV.
-A música toca por trás do jogo e é controlada pelo celular. Se quiser ouvir só a música, desligue **🔊 Efeitos sonoros na TV** nas regras. O anfitrião tem um atalho "Abrir o Spotify" no celular.
 
 ### Controle remoto da TV
 - **OK** ou **Menu** abre o menu: pular carta, próxima carta, encerrar o jogo e voltar às regras.
@@ -91,3 +90,15 @@ Para cartas que devem vir em toda instalação, coloque o arquivo em `src/cartas
 - `public/player.html` + `js/player.js`: celular (entrada, sala de espera, carta do leitor e jogada).
 - `android/`: app da TV (Node embutido com nodejs-mobile + WebView), igual ao do Karaokê.
 - `.github/workflows/android-tv.yml`: gera e publica o APK.
+
+## UNO
+O anfitrião escolhe no celular:
+- **UNO Clássico** (regras oficiais): 108 cartas, 7 para cada um. Vale a mesma cor ou o mesmo número/símbolo. +2, Pular, Inverter (com 2 jogadores funciona como Pular), Coringa e Coringa +4 (só pode ser jogado se você não tiver a cor da mesa). Sem carta, compra 1; se ela servir, pode jogar ou passar.
+- **UNO Flip**: cartas de dois lados. No lado claro: +1, Pular, Inverter, Virar, Coringa e Coringa +2. O **Virar** vira a mesa, o monte e as mãos para o lado escuro: +5, Pular todos, Inverter, Virar, Coringa e Coringa que compra até sair a cor.
+- **UNO Sem Piedade** ("No Mercy"): 168 cartas com +2, +4, Pular, Pular todos, Inverter, Descartar tudo (sai junto tudo da mesma cor), Coringa inverte +4, Coringa +6, Coringa +10 e Roleta de cor (o próximo escolhe uma cor e compra até sair ela). Empilhar e 7-0 valem sempre, quem não tem jogada compra até achar uma, e quem junta **25 cartas está fora** da rodada.
+
+**Regras da casa** (opcionais no Clássico e no Flip): empilhar cartas de compra (devolve com uma igual ou maior), 7-0 (7 troca a mão com quem você escolher, 0 faz todo mundo passar a mão no sentido do jogo) e cortar a vez (carta idêntica à da mesa entra fora da vez).
+
+**UNO!**: com 2 cartas, toque em **📣 UNO!** antes de jogar (ou logo depois, com 1). Se esquecer, os outros veem o botão **🚨 Pegar no flagra!** e você compra 2.
+
+**Pontos**: quem zera a mão ganha os pontos das cartas que sobraram com os outros (números pelo valor, ações 20, coringas 50). Vence quem chegar primeiro à meta (200, 500 ou 1000). Se alguém cair ou demorar com o tempo ligado, o jogo joga por ele no automático.

@@ -2,15 +2,57 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Perfil Festa — Telão</title>
+<title>Game App TV — Telão</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/css/base.css?v=4">
-<link rel="stylesheet" href="/css/screen.css?v=4">
+<link rel="stylesheet" href="/css/base.css?v=5">
+<link rel="stylesheet" href="/css/screen.css?v=5">
+<link rel="stylesheet" href="/css/uno.css?v=5">
 </head>
 <body>
   <!-- fundo animado -->
   <div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="dots"></div></div>
   <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+
+  <!-- MENU DE JOGOS -->
+  <section class="view" id="vHome">
+    <div class="hm-top">
+      <div class="gicon"><div class="tvf"><span class="plus"></span><span class="btns"><i></i><i></i><i></i><i></i></span></div></div>
+      <div class="hm-word"><b>GAME APP <span>TV</span></b><small>ESCOLHA O JOGO DA FESTA</small></div>
+      <div class="hm-who" id="hmWho"></div>
+    </div>
+    <div class="hm-games" id="hmGames"></div>
+    <div class="hm-foot">
+      <div class="hint" id="hmHint">◀ ▶ escolha com o controle • OK para abrir</div>
+      <div class="hm-qr"><img src="/qr.svg" alt=""><div><b>Entre pelo celular</b><span id="hmUrl"></span><span id="hmHost"></span></div></div>
+    </div>
+  </section>
+
+  <!-- UNO -->
+  <section class="view" id="vUno">
+    <div class="un-top">
+      <div class="un-logo">🃏</div>
+      <div><b id="unTitle">UNO</b><div class="un-sub" id="unRules"></div></div>
+      <div class="un-pills" id="unPills"></div>
+    </div>
+    <div id="unLobby" class="un-lobby">
+      <div class="un-lobby-cards" id="unLobbyCards"></div>
+      <h2 id="unLobbyT">Quem vai jogar</h2>
+      <div class="bubbles" id="unBubbles"></div>
+      <div class="hostline" id="unLobbyHint"></div>
+    </div>
+    <div id="unTable" class="un-table-wrap">
+      <div class="felt"><div class="dirarrow" id="unDir">↻</div></div>
+      <div class="un-center">
+        <div class="un-deck" id="unDeck"></div>
+        <div class="un-pile" id="unPile"></div>
+      </div>
+      <div class="un-pending hidden" id="unPending"></div>
+      <div id="unSeats"></div>
+      <div class="un-banner" id="unBanner"><span class="av" id="unBanAv"></span><span id="unBanText"></span><span class="t" id="unBanTime"></span></div>
+    </div>
+    <div id="unRound" class="un-round hidden"></div>
+  </section>
 
   <!-- SALA DE ESPERA -->
   <section class="view" id="vLobby">
@@ -110,7 +152,8 @@
   </div></div>
 
 <script src="/socket.io/socket.io.js"></script>
-<script src="/js/common.js?v=4"></script>
-<script src="/js/screen.js?v=4"></script>
+<script src="/js/common.js?v=5"></script>
+<script src="/js/unocards.js?v=5"></script>
+<script src="/js/screen.js?v=5"></script>
 </body>
 </html>

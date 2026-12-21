@@ -9,6 +9,7 @@ const { Server } = require('socket.io');
 const QRCode = require('qrcode');
 const { Store } = require('./store');
 const { syncOnline } = require('./online');
+const { Uno } = require('./uno');
 const { loadDeck, parseDecks, matches, simplify, TYPES, LEVELS } = require('./cards');
 
 const uid = () => crypto.randomBytes(6).toString('hex');
@@ -97,6 +98,15 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     played: new Set(),
     winners: null,
   };
+  // ---------- Hub: qual jogo está aberto ----------
+  const HUB = { game: 'home' }; // home | perfil | uno
+  const uno = new Uno({
+    settings: D.uno,
+    onChange: () => broadcast(),
+    onFx: (t, d) => io.emit('fx', { type: 'u_' + t, ...d, at: now() }),
+    isOnline: (pid) => !!(P.get(pid) && P.get(pid).online),
+  });
+
   let timer = null;
   const setTimer = (ms, fn) => { clearTimeout(timer); timer = ms > 0 ? setTimeout(fn, ms) : null; };
 
@@ -403,6 +413,7 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     const lv = { facil: 0, medio: 0, dificil: 0 };
     for (const c of deck.cards) { counts[c.area] = (counts[c.area] || 0) + 1; lv[c.difficulty || 'medio']++; }
     return {
+      hub: { game: HUB.game }, uno: HUB.game === 'uno' ? uno.publicState() : null, unoSettings: D.uno,
       phase: G.phase, serverNow: now(), url: playerUrl(), platform,
       settings: S(), hostId: G.hostId, message: G.message, endsAt: G.endsAt,
       areas: deck.areas.map(a => ({ ...a, count: counts[a.id] || 0 })), deckSize: deck.cards.length, levelCounts: lv,
@@ -429,7 +440,7 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
     const readerOff = !!(R && !(P.get(R.readerId) && P.get(R.readerId).online));
     return {
       id: p.id, name: p.name, avatar: p.avatar, color: p.color, areas: p.areas, teamId: p.teamId,
-      isHost: G.hostId === pid, isReader,
+      isHost: G.hostId === pid, isReader, uno: HUB.game === 'uno' ? uno.privateFor(pid) : null,
       canJudge: !!R && (isReader || (G.hostId === pid && readerOff && R.readerTeamId !== null)),
       card: isReader && R ? {
         answer: R.card.answer, type: R.card.type, typeLabel: TYPES[R.card.type], area: R.card.area,
@@ -695,6 +706,57 @@ async function startServer({ dataDir, port = 3457, extraIPs = [], platform = 'tv
       const r = await syncCards();
       if (typeof cb === 'function') cb(r.error ? { error: r.error } : { ok: true });
     });
+    // --- Hub ---
+    socket.on('hub:select', (game, cb) => {
+      if (!isHost()) return reply(cb, 'Só o anfitrião escolhe o jogo.');
+      if (!['perfil', 'uno'].includes(game)) return reply(cb, 'Jogo desconhecido.');
+      if (HUB.game !== game) { toLobby(); uno.reset(); }
+      HUB.game = game;
+      fx('game', { game });
+      broadcast();
+      reply(cb);
+    });
+    socket.on('hub:home', (cb) => {
+      if (!isHost()) return reply(cb, 'Só o anfitrião troca de jogo.');
+      toLobby(); uno.reset();
+      HUB.game = 'home';
+      broadcast();
+      reply(cb);
+    });
+    socket.on('setAreas', (areas, cb) => {
+      const p = me(); if (!p) return reply(cb);
+      p.areas = (Array.isArray(areas) ? areas : []).filter(x => deck.areas.some(a => a.id === x));
+      broadcast(); reply(cb);
+    });
+
+    // --- UNO ---
+    const unoReply = (cb, err) => { reply(cb, err || null); };
+    socket.on('uno:settings', (patch = {}, cb) => {
+      if (!isHost()) return reply(cb, 'Só o anfitrião muda as regras.');
+      const s = D.uno;
+      if (['classic', 'flip', 'nomercy'].includes(patch.variant)) s.variant = patch.variant;
+      for (const k of ['stack', 'sevenZero', 'jumpIn']) if (patch[k] !== undefined) s[k] = !!patch[k];
+      if (patch.goal !== undefined) s.goal = Math.max(50, Math.min(5000, patch.goal | 0));
+      if (patch.turnSeconds !== undefined) s.turnSeconds = Math.max(0, Math.min(120, patch.turnSeconds | 0));
+      store.save(); broadcast(); reply(cb);
+    });
+    socket.on('uno:start', (cb) => {
+      if (!isHost()) return reply(cb, 'Só o anfitrião começa.');
+      if (HUB.game !== 'uno') return reply(cb, 'Abra o UNO primeiro.');
+      const err = uno.start(onlinePlayers().sort((a, b) => a.joinedAt - b.joinedAt).map(p => p.id));
+      broadcast(); reply(cb, err);
+    });
+    socket.on('uno:play', (cardId, cb) => { const p = me(); unoReply(cb, p ? uno.play(p.id, String(cardId)) : 'Entre no jogo.'); });
+    socket.on('uno:draw', (cb) => { const p = me(); unoReply(cb, p ? uno.draw(p.id) : 'Entre no jogo.'); });
+    socket.on('uno:pass', (cb) => { const p = me(); unoReply(cb, p ? uno.pass(p.id) : 'Entre no jogo.'); });
+    socket.on('uno:color', (c, cb) => { const p = me(); unoReply(cb, p ? uno.chooseColor(p.id, String(c)) : 'Entre no jogo.'); });
+    socket.on('uno:swap', (t, cb) => { const p = me(); unoReply(cb, p ? uno.chooseSwap(p.id, String(t)) : 'Entre no jogo.'); });
+    socket.on('uno:uno', (cb) => { const p = me(); unoReply(cb, p ? uno.sayUno(p.id) : 'Entre no jogo.'); });
+    socket.on('uno:catch', (t, cb) => { const p = me(); unoReply(cb, p ? uno.catchPlayer(p.id, String(t)) : 'Entre no jogo.'); });
+    socket.on('uno:next', (cb) => { if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.'); uno.next(); broadcast(); reply(cb); });
+    socket.on('uno:skip', (cb) => { if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.'); uno.skipTurn(); broadcast(); reply(cb); });
+    socket.on('uno:lobby', (cb) => { if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.'); uno.reset(); broadcast(); reply(cb); });
+
     socket.on('host:transfer', (pid, cb) => {
       if (!isHost()) return reply(cb, 'Só o anfitrião faz isso.');
       if (P.get(pid)) G.hostId = pid;

@@ -41,29 +41,39 @@ function renderJoin() {
   const taken = new Set(st.players.filter(p => !st.me || p.id !== st.me.id).map(p => p.avatar));
   if (!selAvatar || (taken.has(selAvatar) && (!st.me || st.me.avatar !== selAvatar))) selAvatar = (st.avatars || []).find(a => !taken.has(a)) || '🦊';
   $('#avatars').innerHTML = (st.avatars || []).map(a => `<button type="button" data-av="${a}" class="${a === selAvatar ? 'on' : ''}" ${taken.has(a) ? 'disabled' : ''}>${a}</button>`).join('');
-  $('#areas').innerHTML = st.areas.map(a => `<button type="button" data-a="${esc(a.id)}" class="${selAreas.has(a.id) ? 'on' : ''}"><span class="e">${esc(a.emoji)}</span><span>${esc(a.name)}<small>${a.count} cartas</small></span></button>`).join('');
-  $('#areaHint').textContent = selAreas.size ? `• ${selAreas.size} escolhida${selAreas.size > 1 ? 's' : ''}` : '• nenhuma = todas';
   $('#joinBtn').textContent = st.me ? 'Salvar ✔️' : 'Entrar no jogo 🎉';
 }
 $('#avatars').addEventListener('click', (e) => { const b = e.target.closest('button[data-av]'); if (b && !b.disabled) { selAvatar = b.dataset.av; renderJoin(); } });
+// áreas de interesse (na sala do Perfil)
+function renderAreas(st) {
+  $('#areas').innerHTML = st.areas.map(a => `<button type="button" data-a="${esc(a.id)}" class="${selAreas.has(a.id) ? 'on' : ''}"><span class="e">${esc(a.emoji)}</span><span>${esc(a.name)}<small>${a.count} cartas</small></span></button>`).join('');
+  $('#areaHint').textContent = selAreas.size ? `• ${selAreas.size} escolhida${selAreas.size > 1 ? 's' : ''}` : '';
+}
+function saveAreas() {
+  const all = ST ? ST.areas.map(a => a.id) : [];
+  const list = selAreas.size ? [...selAreas] : all;
+  LS.set('areas', list);
+  emit('setAreas', list);
+  renderAreas(ST);
+}
 $('#areas').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-a]');
   if (!b) return;
   const a = b.dataset.a;
   selAreas.has(a) ? selAreas.delete(a) : selAreas.add(a);
-  renderJoin();
+  saveAreas();
 });
 $('#allAreas').onclick = () => {
   const all = ST ? ST.areas.map(a => a.id) : [];
   selAreas = selAreas.size === all.length ? new Set() : new Set(all);
-  renderJoin();
+  saveAreas();
 };
 async function join() {
   const name = $('#name').value.trim();
   if (!name) { $('#joinErr').textContent = 'Digite seu nome.'; $('#name').focus(); return; }
   $('#joinErr').textContent = '';
   const all = ST ? ST.areas.map(a => a.id) : [];
-  const areas = selAreas.size ? [...selAreas] : all;
+  const areas = ST && ST.me ? ST.me.areas : (selAreas.size ? [...selAreas] : all);
   LS.set('name', name); LS.set('areas', areas); LS.set('avatar', selAvatar);
   selAreas = new Set(areas);
   const r = await emit('join', { name, areas, avatar: selAvatar });
@@ -71,7 +81,8 @@ async function join() {
 }
 $('#joinBtn').onclick = join;
 $('#name').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
-$('#editMe').onclick = () => { editing = true; if (ST && ST.me) { $('#name').value = ST.me.name; selAreas = new Set(ST.me.areas); selAvatar = ST.me.avatar; } render(); };
+$('#editMe').onclick = $('#editMe2').onclick = () => { editing = true; if (ST && ST.me) { $('#name').value = ST.me.name; selAvatar = ST.me.avatar; } render(); };
+$('#toGames').onclick = $('#hGames').onclick = () => { if (!ST || ST.phase === 'lobby' || confirm('Voltar ao menu de jogos? A partida atual termina.')) emit('hub:home'); };
 
 // ---------- Anfitrião: regras ----------
 const TIMES = [[0, '∞', 'sem limite'], [30, '30s', 'rápido'], [45, '45s', 'normal'], [60, '60s', 'calmo']];
@@ -87,8 +98,7 @@ $('#gPlus').onclick = () => emit('host:settings', { groups: (ST.settings.groups 
 $('#specials').onchange = (e) => emit('host:settings', { specials: e.target.checked });
 $('#showClue').onchange = (e) => emit('host:settings', { showClueOnTV: e.target.checked });
 $('#sfx').onchange = (e) => emit('host:settings', { sfx: e.target.checked });
-// abre o app do Spotify; se não abrir (iPhone sem o app, navegador que bloqueia), cai no site
-for (const a of [$('#spOpen'), $('#hMusic'), ...$$('.sp-any')]) a.addEventListener('click', () => { const t = Date.now(); setTimeout(() => { if (!document.hidden && Date.now() - t < 2500) location.href = 'https://open.spotify.com/'; }, 1500); });
+
 $('#startBtn').onclick = async () => { $('#startErr').textContent = ''; const r = await emit('host:start'); if (r.error) $('#startErr').textContent = r.error; };
 $('#goBtn').onclick = () => emit('host:go');
 $('#reshuffle').onclick = () => emit('host:start');
@@ -159,6 +169,19 @@ $('#cardx').addEventListener('click', (e) => { if (e.target.closest('.ans')) { s
 
 function onFx(f) {
   if (!ST || !ST.me) return;
+  if (f.type.startsWith('u_')) {
+    const meId = ST.me.id;
+    const who = playerById(ST, f.pid) || {};
+    if (f.type === 'u_caught') { if (f.pid === meId) { vibrate([300, 100, 300]); toast('🚨 Pegaram você sem gritar UNO! +2 cartas'); } else toast(`🚨 ${who.name || ''} foi pego sem gritar UNO!`); }
+    if (f.type === 'u_draw' && f.pid === meId && !f.self && f.n) { vibrate(200); toast(`😱 Você comprou ${f.n} cartas`); }
+    if (f.type === 'u_skip' && f.pid === meId) toast('⊘ Você perdeu a vez');
+    if (f.type === 'u_swap' && (f.pid === meId || f.target === meId)) { vibrate(120); toast('🔁 Sua mão foi trocada!'); }
+    if (f.type === 'u_rotate') toast('🔄 Todo mundo passou a mão!');
+    if (f.type === 'u_flip') toast(f.side === 'dark' ? '🌑 Virou para o lado escuro!' : '☀️ De volta ao lado claro!');
+    if (f.type === 'u_out' && f.pid === meId) toast('💀 Você juntou 25 cartas e está fora da rodada');
+    if (f.type === 'u_uno' && f.pid !== meId) toast(`📣 ${who.name || ''} gritou UNO!`);
+    return;
+  }
   const mine = f.teamId && f.teamId === ST.me.teamId;
   if (f.type === 'correct') { vibrate(mine ? [80, 60, 80, 60, 200] : 60); toast(mine ? `🎉 Acertaram! +${f.pts} pontos` : `${teamLabel(teamById(ST, f.teamId))} acertou: ${f.answer}`); }
   if (f.type === 'wrong' && mine) { vibrate(250); toast('❌ Não foi dessa vez.'); }
@@ -198,6 +221,14 @@ function race(box, st) {
 function renderTop(st) {
   const me = st.me;
   const t = teamById(st, me.teamId);
+  const game = st.hub ? st.hub.game : 'perfil';
+  if (game !== 'perfil') {
+    const U = st.uno;
+    const sub = game === 'home' ? 'Menu de jogos' : `${(UNO_VARIANTS[(U && U.rules && U.rules.variant) || 'classic'] || {}).name || 'UNO'}${U && U.scores && U.scores[me.id] !== undefined ? '' : ''}`;
+    const sc = game === 'uno' && U && U.scores && U.scores[me.id] !== undefined ? `<div class="sc">${U.scores[me.id]}<small>pontos</small></div>` : '';
+    $('#top').innerHTML = `<span class="av" style="border-color:${me.color};background:${me.color}30">${esc(me.avatar)}</span><div><div class="nm">${esc(me.name)} ${me.isHost ? '<span class="crown">👑</span>' : ''}</div><div class="tm" style="color:#cbbff5">${esc(sub)}</div></div>${sc}`;
+    return;
+  }
   $('#top').innerHTML = `<span class="av" style="border-color:${me.color};background:${me.color}30">${esc(me.avatar)}</span><div><div class="nm">${esc(me.name)} ${me.isHost ? '<span class="crown">👑</span>' : ''}</div>`
     + `<div class="tm" style="color:${t ? t.color : '#cbbff5'}">${t ? (t.solo ? 'Jogando sozinho' : 'Time ' + esc(teamLabel(t))) : 'Sala de espera'}</div></div>`
     + (t ? `<div class="sc">${t.score}<small>pontos</small></div>` : '');
@@ -207,15 +238,18 @@ function render() {
   if (!ST) return;
   const st = ST;
   const me = st.me;
-  const views = ['#vJoin', '#vLobby', '#vTeams', '#vGame', '#vReveal', '#vWait', '#vEnd'];
+  const views = ['#vJoin', '#vHome', '#vUno', '#vLobby', '#vTeams', '#vGame', '#vReveal', '#vWait', '#vEnd'];
+  const game = st.hub ? st.hub.game : 'perfil';
   let v = '#vJoin';
-  if (me && !editing) v = { lobby: '#vLobby', teams: '#vTeams', card: '#vGame', reveal: '#vReveal', waiting: '#vWait', end: '#vEnd' }[st.phase] || '#vLobby';
+  if (me && !editing) v = game === 'home' ? '#vHome' : game === 'uno' ? '#vUno' : ({ lobby: '#vLobby', teams: '#vTeams', card: '#vGame', reveal: '#vReveal', waiting: '#vWait', end: '#vEnd' }[st.phase] || '#vLobby');
   views.forEach(x => show(x, x === v));
   show('#top', !!me && !editing);
   if (v === '#vJoin') { renderJoin(); return; }
   renderTop(st);
   const host = me.isHost;
-  show('#hostbar', host && ['card', 'reveal', 'waiting'].includes(st.phase));
+  show('#hostbar', host && game === 'perfil' && ['card', 'reveal', 'waiting'].includes(st.phase));
+  if (game === 'home') return renderHome(st);
+  if (game === 'uno') return renderUno(st);
   show('#hSkip', st.phase === 'card');
   show('#hNext', ['reveal', 'waiting'].includes(st.phase));
 
@@ -229,13 +263,15 @@ function render() {
 
 function renderLobby(st) {
   const me = st.me;
+  selAreas = new Set(me.areas);
+  renderAreas(st);
   const host = me.isHost;
   const hostP = playerById(st, st.hostId);
   $('#wAv').textContent = me.avatar;
   $('#wAv').style.borderColor = me.color;
   $('#wAv').style.background = me.color + '30';
   $('#lobbyMsg').textContent = host ? 'Quando todos entrarem, escolha as regras e comece.' : `Aguardando ${hostP ? hostP.name : 'o anfitrião'} começar o jogo.`;
-  $('#myAreas').innerHTML = me.areas.map(a => { const x = areaById(st, a) || {}; return `<span class="chip">${esc(x.emoji || '')} ${esc(x.name || a)}</span>`; }).join('');
+  $('#myAreas').innerHTML = ''; void me.areas.map(a => { const x = areaById(st, a) || {}; return `<span class="chip">${esc(x.emoji || '')} ${esc(x.name || a)}</span>`; }).join('');
   show('#hostPanel', host);
   if (host) {
     const s = st.settings;
@@ -401,3 +437,222 @@ function tick() {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
+
+// =====================================================================
+// MENU DE JOGOS
+// =====================================================================
+let pickGame = 'uno';
+function playersGrid(st, sel) {
+  const me = st.me;
+  $(sel).innerHTML = st.players.filter(p => p.online).map(p => `<div class="pl" style="border:2px solid ${p.id === me.id ? p.color : 'transparent'}"><div class="av">${esc(p.avatar)}</div><b>${p.id === st.hostId ? '👑 ' : ''}${esc(p.name)}</b></div>`).join('');
+}
+function renderHome(st) {
+  const me = st.me;
+  const host = me.isHost;
+  const hostP = playerById(st, st.hostId);
+  $('#hAv').textContent = me.avatar; $('#hAv').style.borderColor = me.color; $('#hAv').style.background = me.color + '30';
+  $('#hMsg').textContent = host ? 'Escolha o jogo e toque em Abrir.' : `Aguardando ${hostP ? hostP.name : 'o anfitrião'} escolher o jogo.`;
+  $('#hTitle').textContent = host ? '🎮 Qual jogo vamos jogar?' : '🎮 Jogos disponíveis';
+  $('#hGamesList').innerHTML = GAMES.map(g => `<button type="button" class="it ${host && pickGame === g.id ? 'on' : ''}" data-g="${g.id}"><span class="ic" style="background:${g.color}">${g.icon}</span><span><b>${esc(g.name)}</b><small>${esc(g.short)} • ${esc(g.chips[0].replace('👥 ', ''))} jogadores</small></span>${host && pickGame === g.id ? '<span class="ck">✔️</span>' : ''}</button>`).join('')
+    + '<div class="it soon"><span class="ic" style="background:rgba(255,255,255,.1)">➕</span><span><b>Em breve</b><small>Novos jogos chegam com as atualizações</small></span></div>';
+  show('#hOpen', host);
+  const g = GAMES.find(x => x.id === pickGame);
+  $('#hOpen').textContent = `Abrir ${g ? g.name : ''} ▶`;
+  $('#hCount').textContent = st.players.filter(p => p.online).length;
+  playersGrid(st, '#hPlayers');
+}
+$('#hGamesList').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-g]');
+  if (!b || !ST || !ST.me || !ST.me.isHost) return;
+  pickGame = b.dataset.g; renderHome(ST);
+});
+$('#hOpen').onclick = () => emit('hub:select', pickGame);
+
+// =====================================================================
+// UNO
+// =====================================================================
+let uSel = null; // carta selecionada
+let uLastTurn = '';
+const UNO_GOALS = [[200, '⚡', 'Curta'], [500, '🎲', 'Normal'], [1000, '🍿', 'Longa']];
+const UNO_TIMES = [[0, '∞', 'sem limite'], [20, '20s', 'rápido'], [30, '30s', 'normal'], [60, '60s', 'calmo']];
+$('#uGoal').innerHTML = UNO_GOALS.map(g => `<button type="button" data-g="${g[0]}"><span class="i">${g[1]}</span>${g[2]}<small>${g[0]} pontos</small></button>`).join('');
+$('#uTime').innerHTML = UNO_TIMES.map(t => `<button type="button" data-t="${t[0]}"><span class="i" style="font-size:20px">${t[1]}</span><small>${t[2]}</small></button>`).join('');
+$('#uVariants').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (b) emit('uno:settings', { variant: b.dataset.v }); });
+$('#uGoal').addEventListener('click', (e) => { const b = e.target.closest('button[data-g]'); if (b) emit('uno:settings', { goal: Number(b.dataset.g) }); });
+$('#uTime').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) emit('uno:settings', { turnSeconds: Number(b.dataset.t) }); });
+$('#uStack').onchange = (e) => emit('uno:settings', { stack: e.target.checked });
+$('#uSeven').onchange = (e) => emit('uno:settings', { sevenZero: e.target.checked });
+$('#uJump').onchange = (e) => emit('uno:settings', { jumpIn: e.target.checked });
+$('#uStart').onclick = async () => { $('#uErr').textContent = ''; const r = await emit('uno:start'); if (r.error) $('#uErr').textContent = r.error; };
+$('#uGames').onclick = () => emit('hub:home');
+$('#uGames2').onclick = () => { if (confirm('Voltar ao menu de jogos? A partida de UNO termina.')) emit('hub:home'); };
+$('#uRules').onclick = () => { if (confirm('Voltar às regras do UNO? A partida termina.')) emit('uno:lobby'); };
+$('#uSkip').onclick = () => { if (confirm('Jogar no automático pela pessoa da vez?')) emit('uno:skip'); };
+$('#uDraw').onclick = () => { uSel = null; emit('uno:draw'); };
+$('#uPass').onclick = () => { uSel = null; emit('uno:pass'); };
+$('#uUno').onclick = () => { vibrate(80); emit('uno:uno'); };
+$('#uPlayBtn').onclick = () => { if (uSel) { const id = uSel; uSel = null; emit('uno:play', id); } };
+$('#uHand').addEventListener('click', (e) => {
+  const el = e.target.closest('[data-cid]');
+  if (!el || !ST || !ST.me || !ST.me.uno) return;
+  const c = ST.me.uno.hand.find(x => x.id === el.dataset.cid);
+  if (!c) return;
+  if (!c.ok) { toast(ST.me.uno.myTurn ? 'Essa carta não serve agora.' : 'Espere a sua vez.'); return; }
+  if (uSel === c.id) { uSel = null; emit('uno:play', c.id); vibrate(30); return; }
+  uSel = c.id; vibrate(15); renderUno(ST);
+});
+$('#uOps').addEventListener('click', (e) => { const b = e.target.closest('button[data-catch]'); if (b) { vibrate(60); emit('uno:catch', b.dataset.catch); } });
+$('#uModalBox').addEventListener('click', (e) => {
+  const c = e.target.closest('button[data-color]'); if (c) { emit('uno:color', c.dataset.color); return; }
+  const t = e.target.closest('button[data-swap]'); if (t) emit('uno:swap', t.dataset.swap);
+});
+$('#uEndHost').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  emit(b.dataset.act);
+});
+
+const sortHand = (h) => {
+  const order = { r: 0, y: 1, g: 2, b: 3, p: 4, t: 5, o: 6, v: 7, k: 9 };
+  const val = (v) => /^\d$/.test(v) ? Number(v) : 10 + (v.charCodeAt(0) % 20);
+  return h.slice().sort((a, b) => (order[a.face.c] - order[b.face.c]) || (val(a.face.v) - val(b.face.v)));
+};
+
+function renderUno(st) {
+  const me = st.me;
+  const U = st.uno || { phase: 'lobby', rules: {} };
+  const r = U.rules || {};
+  const host = me.isHost;
+  const lobby = U.phase === 'lobby';
+  show('#uLobby', lobby);
+  show('#uPlay', U.phase === 'playing');
+  show('#uEnd', U.phase === 'roundEnd' || U.phase === 'matchEnd');
+
+  if (lobby) {
+    const V = UNO_VARIANTS[r.variant] || UNO_VARIANTS.classic;
+    const hostP = playerById(st, st.hostId);
+    $('#uLobbyT').textContent = V.name;
+    $('#uLobbyMsg').textContent = host ? 'Escolha o tipo de jogo e as regras, depois distribua as cartas.' : `Aguardando ${hostP ? hostP.name : 'o anfitrião'} distribuir as cartas.`;
+    show('#uHost', host);
+    if (host) {
+      const s = st.unoSettings || {};
+      $('#uVariants').innerHTML = Object.entries(UNO_VARIANTS).map(([k, v]) => `<button type="button" class="it ${s.variant === k ? 'on' : ''}" data-v="${k}"><span class="ic" style="background:${v.bg}">${v.icon}</span><span><b>${esc(v.name)}</b><small>${esc(v.desc)}</small></span></button>`).join('');
+      const nm = s.variant === 'nomercy';
+      $('#uStack').checked = nm || !!s.stack; $('#uStack').disabled = nm;
+      $('#uSeven').checked = nm || !!s.sevenZero; $('#uSeven').disabled = nm;
+      $('#uJump').checked = !!s.jumpIn;
+      $('#uForced').textContent = nm ? 'No Sem Piedade, empilhar e 7-0 fazem parte das regras oficiais e ficam sempre ligados.' : '';
+      $$('#uGoal button').forEach(b => b.classList.toggle('on', Number(b.dataset.g) === s.goal));
+      $$('#uTime button').forEach(b => b.classList.toggle('on', Number(b.dataset.t) === s.turnSeconds));
+    }
+    $('#uCount').textContent = st.players.filter(p => p.online).length;
+    playersGrid(st, '#uPlayers');
+    show('#uModal', false);
+    return;
+  }
+
+  if (U.phase === 'roundEnd' || U.phase === 'matchEnd') return renderUnoEnd(st);
+
+  const mine = me.uno;
+  const V = UNO_VARIANTS[r.variant] || UNO_VARIANTS.classic;
+  show('#uHostbar', host);
+  show('#uSpect', !mine);
+  show('#uDock', !!mine);
+  const curId = U.awaiting ? U.awaiting.pid : U.cur;
+  const cp = playerById(st, curId) || {};
+  const nextP = playerById(st, U.order[(U.order.indexOf(U.cur) + U.dir + U.order.length) % U.order.length]) || {};
+
+  // situação
+  const st1 = $('#uStatus');
+  let text = ''; let sub = '';
+  st1.className = 'u-status';
+  if (mine && mine.out) { text = '💀 Você está fora desta rodada'; sub = 'Juntou 25 cartas. Volta na próxima!'; }
+  else if (mine && mine.choose) { text = mine.choose === 'swap' ? '🔁 Escolha com quem trocar' : '🎨 Escolha a cor'; st1.classList.add('mine'); }
+  else if (mine && mine.myTurn && U.pending) { text = `🔥 Devolva ou compre ${U.pending.n}!`; sub = 'Jogue uma carta de compra igual ou maior, ou toque em Comprar'; st1.classList.add('hot'); }
+  else if (mine && mine.myTurn && mine.drewId) { text = '🃏 Jogue a carta que comprou'; sub = r.variant === 'nomercy' ? 'No Sem Piedade, ela precisa ser jogada' : 'ou toque em Passar'; st1.classList.add('mine'); }
+  else if (mine && mine.myTurn) { text = '🎯 Sua vez!'; sub = `Jogue ${(UNO_CNAME[U.color] || '').toUpperCase()}${U.top.c !== 'k' ? ' ou ' + (/^\d$/.test(U.top.v) ? U.top.v : UNO_NAME[U.top.v]) : ''}, ou compre`; st1.classList.add('mine'); }
+  else { text = `Vez de ${cp.avatar || ''} ${cp.name || ''}`; sub = U.awaiting ? (U.awaiting.type === 'color' ? 'escolhendo a cor…' : U.awaiting.type === 'swap' ? 'escolhendo com quem trocar…' : 'escolhendo a cor da roleta…') : U.pending ? `🔥 +${U.pending.n} acumulado` : ''; }
+  if (U.turnEndsAt) sub += `${sub ? ' • ' : ''}⏱️ <span id="uTimer"></span>`;
+  st1.innerHTML = `${text}${sub ? `<small>${sub}</small>` : ''}`;
+  const turnKey = `${U.cur}|${U.awaiting ? U.awaiting.pid : ''}|${U.pending ? U.pending.n : ''}`;
+  if (turnKey !== uLastTurn) { uLastTurn = turnKey; if (mine && (mine.myTurn || mine.choose)) vibrate([90, 50, 90]); }
+
+  // mesa
+  $('#uTop').innerHTML = unoCard(U.top, { w: '66px', side: U.side });
+  $('#uInfo').innerHTML = `<b>${esc(unoName(U.top))}</b><span class="dot" style="background:${UNO_COLORS[U.color]}"></span>cor: ${esc(UNO_CNAME[U.color] || '')}<br>${U.dir === 1 ? '↻' : '↺'} depois: ${esc(nextP.avatar || '')} ${esc(nextP.name || '')}${r.variant === 'flip' ? `<br>${U.side === 'dark' ? '🌑 lado escuro' : '☀️ lado claro'}` : ''}<br>🂠 monte: ${U.deckCount}`;
+
+  // outros jogadores
+  $('#uOps').innerHTML = U.order.filter(id => id !== me.id).map(id => {
+    const p = playerById(st, id) || { name: '?', avatar: '❔' };
+    const cnt = U.counts[id] || 0;
+    const out = U.out.includes(id);
+    const tag = out ? '<span class="tag" style="background:#ff4d4d;color:#fff">FORA</span>' : (cnt === 1 && U.saidUno.includes(id)) ? '<span class="tag">UNO!</span>' : '';
+    const catchBtn = U.catchable === id ? `<button class="catch" data-catch="${esc(id)}" type="button">🚨 Pegar no flagra!</button>` : '';
+    return `<div class="u-op ${curId === id ? 'turn' : ''} ${out ? 'out' : ''}"><span>${esc(p.avatar)}</span><span>${esc(p.name)}</span>${tag}${catchBtn}<span class="c">${cnt}</span></div>`;
+  }).join('');
+
+  if (!mine) { show('#uModal', false); return; }
+
+  // mão
+  if (uSel && !mine.hand.some(c => c.id === uSel && c.ok)) uSel = null;
+  if (mine.drewId && !uSel) uSel = mine.drewId;
+  const hand = sortHand(mine.hand);
+  $('#uHand').innerHTML = hand.map(c => unoCard(c.face, { w: '84px', side: U.side, cls: `${c.ok ? 'glow' : 'dim'} ${uSel === c.id ? 'sel' : ''}` }).replace('<div class="uc', `<div data-cid="${c.id}" class="uc`)).join('');
+  const okN = mine.hand.filter(c => c.ok).length;
+  $('#uHint').textContent = mine.myTurn ? (okN ? `${okN} carta${okN > 1 ? 's' : ''} pode${okN > 1 ? 'm' : ''} ser jogada${okN > 1 ? 's' : ''} • toque duas vezes para jogar` : 'Nenhuma carta serve: compre') : okN ? '⚡ Você pode cortar a vez com a carta acesa!' : `${mine.hand.length} cartas na mão`;
+  show('#uPlayBtn', !!uSel);
+  if (uSel) { const c = mine.hand.find(x => x.id === uSel); $('#uPlayBtn').textContent = `Jogar ${c ? unoName(c.face) : ''} ▶`; }
+  $('#uDraw').disabled = !mine.canDraw;
+  $('#uDraw').textContent = U.pending && mine.myTurn ? `🂠 Comprar ${U.pending.n}` : '🂠 Comprar';
+  show('#uPass', mine.canPass);
+  show('#uDraw', !mine.canPass);
+  const n = mine.hand.length;
+  const said = U.saidUno.includes(me.id);
+  $('#uUno').disabled = n > 2 || said;
+  $('#uUno').textContent = said ? '✅ UNO gritado' : '📣 UNO!';
+  $('#uUno').classList.toggle('hot', !said && (n === 1 || (n === 2 && mine.myTurn)));
+
+  // escolhas (cor, troca, roleta)
+  const modal = $('#uModal');
+  if (mine.choose) {
+    const cols = UNO_SIDES[U.side === 'dark' ? 'dark' : 'light'];
+    let html = '';
+    if (mine.choose === 'swap') {
+      html = `<div style="font-size:40px">🔁</div><b>Trocar de mão com quem?</b><small class="muted">Você jogou um 7</small><div class="pl2">${U.order.filter(id => id !== me.id && !U.out.includes(id)).map(id => { const p = playerById(st, id) || {}; return `<button type="button" data-swap="${esc(id)}">${esc(p.avatar || '')} ${esc(p.name || '')}<span>${U.counts[id]} cartas</span></button>`; }).join('')}</div>`;
+    } else {
+      const title = mine.choose === 'roulette' ? '🎯 Roleta de cor!' : 'Escolha a nova cor';
+      const subt = mine.choose === 'roulette' ? 'Você vai comprar até sair a cor escolhida' : '';
+      html = `<div class="wheel" style="width:70px;height:70px;border-radius:50%;margin:0 auto;border:4px solid #fff;background:${unoWheel(U.side)}"></div><b>${title}</b>${subt ? `<small class="muted">${subt}</small>` : ''}<div class="q">${cols.map(c => `<button type="button" data-color="${c}" style="background:${UNO_COLORS[c]}">${UNO_CNAME[c]}</button>`).join('')}</div>`;
+    }
+    if (modal.dataset.k !== mine.choose + U.side) { $('#uModalBox').innerHTML = html; modal.dataset.k = mine.choose + U.side; }
+    modal.classList.remove('hidden');
+  } else { modal.classList.add('hidden'); modal.dataset.k = ''; }
+}
+
+function renderUnoEnd(st) {
+  const me = st.me;
+  const U = st.uno;
+  const r = U.rules;
+  show('#uModal', false);
+  const w = playerById(st, U.result.winner) || {};
+  const champ = U.champion ? playerById(st, U.champion) : null;
+  const iWon = U.result.winner === me.id;
+  const myRes = U.result.hands.find(h => h.pid === me.id);
+  $('#uEndBox').innerHTML = champ
+    ? `<div class="trophy">${U.champion === me.id ? '🏆' : '🎉'}</div><div class="muted" style="letter-spacing:.2em;font-weight:800">FIM DA PARTIDA</div><div class="who" style="font-size:26px">${esc(champ.avatar || '')} ${esc(champ.name || '')} é o campeão!</div>`
+    : `<div class="trophy">${iWon ? '🥳' : '🃏'}</div><div class="muted" style="letter-spacing:.2em;font-weight:800">FIM DA RODADA ${U.round}</div><div class="who" style="font-size:24px">${iWon ? 'Você venceu a rodada!' : `${esc(w.avatar || '')} ${esc(w.name || '')} venceu`}</div><div style="color:#ffd23f;font-weight:900">+${U.result.pts} pontos${!iWon && myRes ? ` <span class="muted" style="font-weight:600">(sua mão valia ${myRes.pts})</span>` : ''}</div><div class="muted" style="margin-top:6px" id="uNextIn"></div>`;
+  $('#uScores').innerHTML = `<h2>🏁 Placar • até ${r.goal}</h2>` + U.players.slice().sort((a, b) => (U.scores[b] || 0) - (U.scores[a] || 0)).map((id, i) => {
+    const p = playerById(st, id) || {};
+    return `<div class="uscore ${id === me.id ? 'me' : ''}"><span>${i + 1}º</span><span style="font-size:22px">${esc(p.avatar || '')}</span><span>${esc(p.name || '')}</span><b>${U.scores[id] || 0}</b></div>`;
+  }).join('');
+  show('#uEndHost', me.isHost);
+  $('#uEndHost').innerHTML = champ
+    ? `<button class="primary big" type="button" data-act="uno:start">🔁 Jogar de novo</button><button class="big" type="button" data-act="uno:lobby">⬅️ Regras do UNO</button><button class="ghost big" type="button" data-act="hub:home">🎮 Trocar de jogo</button>`
+    : `<button class="primary big" type="button" data-act="uno:next">▶️ Próxima rodada agora</button>`;
+}
+
+setInterval(() => {
+  const U = ST && ST.uno;
+  if (!U) return;
+  const t = $('#uTimer'); if (t && U.turnEndsAt) t.textContent = Math.max(0, Math.ceil((U.turnEndsAt - serverTime()) / 1000)) + 's';
+  const n = $('#uNextIn'); if (n && U.nextAt) n.textContent = `Próxima rodada em ${Math.max(0, Math.ceil((U.nextAt - serverTime()) / 1000))}s`;
+}, 250);

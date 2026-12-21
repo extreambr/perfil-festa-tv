@@ -1,0 +1,19 @@
+/* Cartas do UNO (visual próprio) */
+.uc { --w: 80px; width: var(--w); height: calc(var(--w) * 1.5); border-radius: calc(var(--w) * .14); position: relative; flex: none;
+  background: var(--cc); border: calc(var(--w) * .06) solid #fff; box-shadow: 0 calc(var(--w) * .08) calc(var(--w) * .18) rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: calc(var(--w) * .2);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; overflow: hidden; user-select: none; }
+.uc::before { content: ""; position: absolute; inset: 9%; border-radius: calc(var(--w) * .09); border: calc(var(--w) * .025) solid rgba(255,255,255,.35); }
+.uc .m { font-size: 3em; line-height: 1; text-shadow: 0 calc(var(--w) * .04) 0 rgba(0,0,0,.28); position: relative; letter-spacing: -.03em; }
+.uc .m.sm { font-size: 2.1em; }
+.uc .cn { position: absolute; font-size: .95em; line-height: 1; text-shadow: 0 1px 0 rgba(0,0,0,.3); }
+.uc .tl { top: 7%; left: 9%; }
+.uc .br { bottom: 7%; right: 9%; transform: rotate(180deg); }
+.uc .sub { position: absolute; bottom: 21%; left: 0; right: 0; text-align: center; font-size: .62em; letter-spacing: .08em; opacity: .95; }
+.uc.wild { background: radial-gradient(circle at 50% 40%, #2c2650, #14112a); }
+.uc .wh { width: 62%; aspect-ratio: 1; border-radius: 50%; border: calc(var(--w) * .05) solid #fff; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 calc(var(--w) * .02) rgba(0,0,0,.3); }
+.uc .m.wm { font-size: 2em; z-index: 1; text-shadow: 0 0 calc(var(--w) * .06) #000, 0 0 calc(var(--w) * .06) #000; }
+.uc.back { background: repeating-linear-gradient(45deg, #2a1b66 0 calc(var(--w) * .1), #3a2a85 calc(var(--w) * .1) calc(var(--w) * .2)); }
+.uc.back .bk { font-size: .9em; text-align: center; color: #ffd23f; line-height: 1.05; letter-spacing: .05em; transform: rotate(-20deg); text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.uc.dim { filter: brightness(.42) saturate(.55); }
+.uc.glow { box-shadow: 0 0 0 calc(var(--w) * .05) #ffd23f, 0 calc(var(--w) * .1) calc(var(--w) * .25) rgba(0,0,0,.5); }

@@ -2,11 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Perfil Festa</title>
+<title>Game App TV</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120a2e">
-<link rel="stylesheet" href="/css/base.css?v=4">
-<link rel="stylesheet" href="/css/player.css?v=4">
+<link rel="stylesheet" href="/css/base.css?v=5">
+<link rel="stylesheet" href="/css/player.css?v=5">
+<link rel="stylesheet" href="/css/uno.css?v=5">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
@@ -15,19 +16,95 @@
 
   <!-- Entrada -->
   <section id="vJoin" class="hidden">
-    <div class="brand"><div class="cardi">?</div><div><b>PERFIL</b><b class="y">FESTA</b></div></div>
-    <div class="tagline">Adivinhe quem, o quê, onde ou quando</div>
+    <div class="brand"><div class="gico"><div class="tvf"><span class="plus"></span><span class="btns"><i></i><i></i><i></i><i></i></span></div></div><div><b>GAME APP</b><b class="y">TV</b></div></div>
+    <div class="tagline">Jogos de festa na TV, com o celular na mão</div>
     <div class="panel">
       <span class="lbl">1. Escolha seu bichinho</span>
       <div class="avatars" id="avatars"></div>
       <span class="lbl">2. Seu nome</span>
       <input type="text" id="name" maxlength="20" autocomplete="nickname" placeholder="Como quer ser chamado?">
-      <span class="lbl">3. Áreas de interesse <span id="areaHint" style="text-transform:none;letter-spacing:0"></span></span>
-      <div class="areas" id="areas"></div>
-      <button class="ghost" id="allAreas" type="button" style="width:100%;margin-top:8px">✨ Marcar todas</button>
       <button class="primary big" id="joinBtn" type="button">Entrar no jogo 🎉</button>
       <div class="err" id="joinErr"></div>
     </div>
+  </section>
+
+  <!-- Menu de jogos -->
+  <section id="vHome" class="hidden">
+    <div class="panel welcome">
+      <div class="av" id="hAv"></div>
+      <b>Você está dentro!</b>
+      <div class="muted" id="hMsg" style="margin-top:4px"></div>
+      <button class="ghost" id="editMe2" style="margin-top:10px" type="button">✏️ Mudar bichinho ou nome</button>
+    </div>
+    <h2 id="hTitle">🎮 Jogos</h2>
+    <div class="glist" id="hGamesList"></div>
+    <button class="primary big hidden" id="hOpen" type="button">Abrir ▶</button>
+    <h2>Jogadores <span class="n" id="hCount"></span></h2>
+    <div class="plist" id="hPlayers"></div>
+  </section>
+
+  <!-- UNO -->
+  <section id="vUno" class="hidden">
+    <div id="uLobby">
+      <div class="panel welcome">
+        <div class="u-logo">🃏</div>
+        <b id="uLobbyT">UNO</b>
+        <div class="muted" id="uLobbyMsg" style="margin-top:4px"></div>
+      </div>
+      <div id="uHost" class="hidden">
+        <h2>Tipo de jogo</h2>
+        <div class="glist" id="uVariants"></div>
+        <div class="panel">
+          <span class="lbl" style="margin-top:0">Regras da casa</span>
+          <label class="switch"><span>➕ <b>Empilhar +2 e +4</b><br><small class="muted">Quem recebe pode devolver com outra carta de compra</small></span><input type="checkbox" id="uStack"></label>
+          <label class="switch"><span>🔁 <b>Regra 7-0</b><br><small class="muted">7: troca a mão com alguém • 0: todos passam a mão</small></span><input type="checkbox" id="uSeven"></label>
+          <label class="switch"><span>⚡ <b>Cortar a vez</b><br><small class="muted">Carta idêntica à da mesa entra fora da vez</small></span><input type="checkbox" id="uJump"></label>
+          <div class="muted" id="uForced" style="font-size:12px;margin-top:4px"></div>
+          <span class="lbl">Partida até</span>
+          <div class="choice c3" id="uGoal"></div>
+          <span class="lbl">Tempo por vez</span>
+          <div class="choice c4" id="uTime"></div>
+        </div>
+        <button class="primary big" id="uStart" type="button">🃏 Distribuir as cartas</button>
+        <div class="err" id="uErr"></div>
+        <button class="ghost big" id="uGames" type="button" style="margin-top:4px">🎮 Trocar de jogo</button>
+      </div>
+      <h2>Jogadores <span class="n" id="uCount"></span></h2>
+      <div class="plist" id="uPlayers"></div>
+    </div>
+
+    <div id="uPlay" class="hidden">
+      <div class="u-status" id="uStatus"></div>
+      <div class="u-table">
+        <div id="uTop"></div>
+        <div class="u-info" id="uInfo"></div>
+      </div>
+      <div class="u-ops" id="uOps"></div>
+      <div class="u-spect hidden" id="uSpect">👀 Você entra na próxima partida. Acompanhe pela TV!</div>
+      <div class="u-dock" id="uDock">
+        <div class="u-hint" id="uHint"></div>
+        <div class="u-hand" id="uHand"></div>
+        <div class="u-actions">
+          <button class="primary u-playbtn hidden" id="uPlayBtn" type="button">Jogar ▶</button>
+          <button class="u-draw" id="uDraw" type="button">🂠 Comprar</button>
+          <button class="u-pass hidden" id="uPass" type="button">⏭️ Passar</button>
+          <button class="u-uno" id="uUno" type="button">📣 UNO!</button>
+        </div>
+      </div>
+      <div class="hostbar hidden" id="uHostbar">
+        <button id="uSkip" type="button">⏭️ Pular vez</button>
+        <button id="uRules" type="button">⬅️ Regras</button>
+        <button id="uGames2" type="button">🎮 Jogos</button>
+      </div>
+    </div>
+
+    <div id="uEnd" class="hidden">
+      <div class="result" id="uEndBox"></div>
+      <div id="uScores"></div>
+      <div id="uEndHost" class="hidden"></div>
+    </div>
+
+    <div class="u-modal hidden" id="uModal"><div class="box" id="uModalBox"></div></div>
   </section>
 
   <!-- Sala de espera -->
@@ -37,19 +114,14 @@
       <b>Você está dentro!</b>
       <div class="muted" id="lobbyMsg" style="margin-top:4px"></div>
       <div class="chips" id="myAreas"></div>
-      <button class="ghost" id="editMe" style="margin-top:10px" type="button">✏️ Mudar bichinho, nome ou áreas</button>
+      <button class="ghost" id="editMe" style="margin-top:10px" type="button">✏️ Mudar bichinho ou nome</button>
     </div>
 
-    <h2>🎵 Música na TV</h2>
-    <div class="panel spotify">
-        <div class="sp-head"><span class="sp-logo">♫</span><div><b>Toque o Spotify na TV durante o jogo</b><small>O jogo continua na tela e a música toca junto.</small></div></div>
-        <ol class="steps">
-          <li>Na TV, instale o app <b>Spotify</b> e entre na sua conta <small>(só na primeira vez)</small>.</li>
-          <li>No celular, abra o Spotify e dê play numa música ou playlist.</li>
-          <li>Toque no ícone de <b>dispositivos</b> 🔈📺 (embaixo do player) e escolha a <b>TV / Fire TV</b>.</li>
-        </ol>
-        <a class="sp-btn" href="spotify:" id="spOpen">▶ Abrir o Spotify</a>
-        <small class="muted" style="display:block;text-align:center;margin-top:8px">O volume e as músicas são controlados pelo celular, no próprio Spotify.</small>
+    <div class="panel">
+      <span class="lbl" style="margin-top:0">❓ Suas áreas de interesse no Perfil <span id="areaHint" style="text-transform:none;letter-spacing:0"></span></span>
+      <div class="areas" id="areas"></div>
+      <button class="ghost" id="allAreas" type="button" style="width:100%;margin-top:8px">✨ Marcar todas</button>
+      <small class="muted" style="display:block;text-align:center;margin-top:6px">As cartas saem das áreas escolhidas por todos.</small>
     </div>
 
     <div id="hostPanel" class="hidden">
@@ -91,6 +163,7 @@
         <div id="deckList"></div>
       </div>
 
+      <button class="ghost big" id="toGames" type="button" style="margin-top:0">🎮 Trocar de jogo</button>
       <div id="startWrap">
         <button class="primary big" id="startBtn" type="button">🎲 Sortear times e começar</button>
         <div class="err" id="startErr"></div>
@@ -157,7 +230,6 @@
       <div class="clues" id="clues"></div>
     </div>
 
-    <a href="spotify:" class="sp-btn sp-any" style="font-size:15px;padding:11px">🎵 Tocar música na TV pelo Spotify</a>
     <h2>🏁 Corrida <span class="muted" style="font-size:13px;font-weight:600" id="goal1"></span></h2>
     <div class="race" id="race1"></div>
   </section>
@@ -188,11 +260,12 @@
     <button id="hNext" type="button">▶️ Próxima</button>
     <button id="hEnd" type="button">🏁 Encerrar</button>
     <button id="hLobby" type="button">⬅️ Regras</button>
-    <a id="hMusic" href="spotify:" class="spmini">🎵 Spotify</a>
+    <button id="hGames" type="button">🎮 Jogos</button>
   </div>
 </main>
 <script src="/socket.io/socket.io.js"></script>
-<script src="/js/common.js?v=4"></script>
-<script src="/js/player.js?v=4"></script>
+<script src="/js/common.js?v=5"></script>
+<script src="/js/unocards.js?v=5"></script>
+<script src="/js/player.js?v=5"></script>
 </body>
 </html>
